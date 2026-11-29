@@ -1,4 +1,4 @@
-import { apiRequest } from "./api"
+import { apiRequest, apiRequestAll } from "./api"
 
 export type OrderStatus = "PENDING" | "CONFIRMED" | "COMPLETED" | "CANCELLED"
 export type OrderPaymentStatus = "UNPAID" | "PAID"
@@ -62,7 +62,7 @@ function encodeId(id: string | number) {
 }
 
 export async function getOrders() {
-  return apiRequest<OrderRecord[]>(ORDERS_API_PATH)
+  return apiRequestAll<OrderRecord>(ORDERS_API_PATH)
 }
 
 export async function getOrderById(id: string) {

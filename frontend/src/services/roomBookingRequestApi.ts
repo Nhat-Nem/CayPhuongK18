@@ -1,4 +1,4 @@
-import { apiRequest } from "./api"
+import { apiRequest, apiRequestAll } from "./api"
 
 export type RoomBookingStatus =
   | "PENDING"
@@ -121,11 +121,7 @@ export async function createRoomBookingRequest(
 }
 
 export async function getRoomBookingRequests() {
-  const response = await apiRequest<
-    BackendRoomBookingRequest[] | { data?: BackendRoomBookingRequest[] }
-  >("/api/v1/room-booking-requests")
-
-  const rows = Array.isArray(response) ? response : response.data ?? []
+  const rows = await apiRequestAll<BackendRoomBookingRequest>("/api/v1/room-booking-requests")
   return rows.map(normalizeRecord)
 }
 

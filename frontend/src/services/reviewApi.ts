@@ -1,4 +1,4 @@
-import { apiRequest } from "./api"
+import { apiRequest, apiRequestAll } from "./api"
 
 export type ReviewRecord = {
   id: string
@@ -25,7 +25,7 @@ function encodeId(id: string | number) {
 
 /** GET /api/v1/reviews — danh sách đánh giá mới nhất trước. */
 export function getReviews(): Promise<ReviewRecord[]> {
-  return apiRequest<ReviewRecord[]>("/api/v1/reviews")
+  return apiRequestAll<ReviewRecord>("/api/v1/reviews")
 }
 
 /** GET /api/v1/reviews/featured — các đánh giá được phép hiển thị trên trang chủ. */

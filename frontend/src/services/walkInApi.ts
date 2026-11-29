@@ -1,4 +1,4 @@
-import { apiRequest } from "@/services/api"
+import { apiRequest, apiRequestAll } from "@/services/api"
 
 export type ServiceType = "Phòng nghỉ" | "Nhà hàng"
 export type GuestStatus = "Chờ tiếp nhận" | "Đang phục vụ" | "Hoàn tất"
@@ -81,9 +81,7 @@ function mapRecord(row: WalkInApiRecord): WalkInRecord {
 }
 
 export async function getWalkIns(): Promise<WalkInRecord[]> {
-  const rows = await apiRequest<WalkInApiRecord[]>(
-    "/api/v1/walk-in-visits",
-  )
+  const rows = await apiRequestAll<WalkInApiRecord>("/api/v1/walk-in-visits")
 
   return rows.map(mapRecord)
 }
