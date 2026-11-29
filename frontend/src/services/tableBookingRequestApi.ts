@@ -1,4 +1,4 @@
-import { apiRequest } from "@/services/api"
+import { apiRequest, apiRequestAll } from "@/services/api"
 
 export type TableBookingStatus =
   | "PENDING"
@@ -60,11 +60,7 @@ function normalizeStatus(value?: string): TableBookingStatus {
 
 /** GET /api/v1/table-booking-requests — backend trả danh sách mới nhất trước. */
 export async function getTableBookingRequests(): Promise<TableBookingRequestRecord[]> {
-  const response = await apiRequest<
-    BackendTableBookingRequest[] | { data?: BackendTableBookingRequest[] }
-  >("/api/v1/table-booking-requests")
-
-  const rows = Array.isArray(response) ? response : response.data ?? []
+  const rows = await apiRequestAll<BackendTableBookingRequest>("/api/v1/table-booking-requests")
   return rows.map(normalizeRecord)
 }
 

@@ -93,3 +93,26 @@ export async function apiRequest<T>(
 
   return response.json() as Promise<T>
 }
+
+type ApiPage<T> = {
+  data?: T[]
+  /** Backend walk-in-visits đang trả nhầm khóa "deta". */
+  deta?: T[]
+  meta?: { totalPages?: number }
+}
+
+/**
+ * Đọc hết các trang của một API danh sách ({ data, meta }); backend cũ trả thẳng mảng thì dùng luôn.
+ * shortcut: tải toàn bộ bản ghi để lọc/tìm kiếm phía trình duyệt, khi dữ liệu lên hàng nghìn dòng thì chuyển sang lọc và chia trang ở backend.
+ */
+export async function apiRequestAll<T>(path: string): Promise<T[]> {
+  const rows: T[] = []
+  const separator = path.includes("?") ? "&" : "?"
+
+  for (let page = 1; ; page += 1) {
+    const result = await apiRequest<T[] | ApiPage<T>>(`${path}${separator}page=${page}&limit=100`)
+    if (Array.isArray(result)) return result
+    rows.push(...(result.data ?? result.deta ?? []))
+    if (page >= (result.meta?.totalPages ?? 1)) return rows
+  }
+}
