@@ -74,7 +74,7 @@ export default function Footer() {
             <img src={`${A}cc92b.svg`} alt="" />
           </a>
           <a href="#zalo" aria-label="Zalo">
-            <img src={`${A}9d481.svg`} alt="" />
+            <img src={`${A}zalo-navy.svg`} alt="" />
           </a>
         </div>
       </div>

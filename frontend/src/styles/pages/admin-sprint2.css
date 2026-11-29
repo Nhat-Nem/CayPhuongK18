@@ -467,3 +467,76 @@
   text-transform: none;
   letter-spacing: 0;
 }
+
+/* Admin gallery (Quản lý hình ảnh) */
+.admin-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+  padding: 18px;
+}
+
+.admin-gallery-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #e2e1dc;
+  border-radius: 12px;
+  background: white;
+}
+
+.admin-gallery-card img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.admin-gallery-card.is-hidden img {
+  opacity: .45;
+}
+
+.admin-gallery-card-body {
+  display: grid;
+  gap: 4px;
+  padding: 12px 14px 0;
+}
+
+.admin-gallery-card-body strong {
+  color: #29323d;
+  font-size: .88rem;
+}
+
+.admin-gallery-card-body small {
+  color: #70767d;
+  font-size: .76rem;
+}
+
+.admin-gallery-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  padding: 12px 14px 14px;
+}
+
+.admin-gallery-card-actions .admin-secondary-button {
+  min-height: 34px;
+  padding: 0 12px;
+}
+
+.admin-gallery-card-actions .admin-icon-button {
+  margin-left: auto;
+}
+
+.admin-room-form .admin-gallery-active-check {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+}
+
+.admin-room-form .admin-gallery-active-check input {
+  width: 18px;
+  height: 18px;
+  min-height: 0;
+}

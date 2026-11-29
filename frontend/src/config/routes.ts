@@ -32,6 +32,7 @@ export const routes = {
   adminRoomBookings: "/admin/dat-phong",
   adminWalkIns: "/admin/khach-vang-lai",
   adminContact: "/admin/lien-he",
+  adminGallery: "/admin/hinh-anh",
 
   // Tuyển dụng
   adminRecruitments: "/admin/tuyen-dung",

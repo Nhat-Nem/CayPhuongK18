@@ -110,6 +110,14 @@ export default function AdminRoomLayout({
                 <span>☎</span> Thông tin liên hệ
               </a>
 
+              <p>HÌNH ẢNH</p>
+              <a
+                className={path === routes.adminGallery ? "active" : ""}
+                href={routes.adminGallery}
+              >
+                <span>▦</span> Quản lý hình ảnh
+              </a>
+
               <p>FEEDBACK</p>
               <a
                 className={path === routes.adminReviews ? "active" : ""}

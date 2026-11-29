@@ -1,13 +1,34 @@
 import { useEffect, useState } from "react"
-import { getDatabaseSiteImages, type DatabaseSiteImage } from "@/services/siteMediaApi"
+import { getPublicGallery } from "@/services/galleryApi"
+import { getDatabaseSiteImages } from "@/services/siteMediaApi"
+
+type AlbumImage = { id: string; src: string; alt: string }
+
+/** Ảnh do admin quản lý ở "Quản lý hình ảnh"; chưa có ảnh nào thì tạm dùng ảnh phòng và món ăn. */
+async function loadAlbumImages(): Promise<AlbumImage[]> {
+  const gallery = await getPublicGallery().catch(() => [])
+  if (gallery.length > 0) {
+    return gallery.map((image) => ({
+      id: `gallery-${image.id}`,
+      src: image.imageBase64,
+      alt: image.caption || "Không gian Cây Phượng K18",
+    }))
+  }
+  const rows = await getDatabaseSiteImages()
+  return rows.map((item) => ({
+    id: item.id,
+    src: item.src,
+    alt: `${item.title} — ${item.kind === "room" ? "phòng nghỉ" : "món ăn"}`,
+  }))
+}
 
 export default function ActivityAlbumMarquee() {
-  const [images, setImages] = useState<DatabaseSiteImage[]>([])
+  const [images, setImages] = useState<AlbumImage[]>([])
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
     let active = true
-    getDatabaseSiteImages()
+    loadAlbumImages()
       .then((rows) => {
         if (active) setImages(rows.slice(0, 12))
       })
@@ -52,7 +73,7 @@ export default function ActivityAlbumMarquee() {
                         className={`guest-album-photo guest-album-photo-${imageIndex % 3}`}
                         key={`album-photo-${rowIndex}-${copyIndex}-${item.id}`}
                       >
-                        <img src={item.src} alt={`${item.title} — ${item.kind === "room" ? "phòng nghỉ" : "món ăn"}`} loading="lazy" />
+                        <img src={item.src} alt={item.alt} loading="lazy" />
                       </figure>
                     ))}
                   </div>

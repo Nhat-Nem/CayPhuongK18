@@ -271,7 +271,7 @@ export default function ContactPage() {
 
             <article className="contact-method">
               <div className="contact-icon">
-                <img src={`${A}9d481.svg`} alt="" />
+                <img src={`${A}zalo-gray.svg`} alt="" />
               </div>
               <div>
                 <span>Zalo</span>
@@ -297,7 +297,7 @@ export default function ContactPage() {
 
             <article className="contact-method">
               <div className="contact-icon">
-                <img src={`${A}0a86e.svg`} alt="" />
+                <img src={`${A}messenger-gray.svg`} alt="" />
               </div>
               <div>
                 <span>Messenger</span>
