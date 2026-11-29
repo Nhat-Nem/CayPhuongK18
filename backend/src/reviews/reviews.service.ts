@@ -5,6 +5,7 @@ import { Review } from './entities/review.entity';
 import { Repository } from 'typeorm';
 import { CreateReviewDto } from './dto/create-review.dto';
 import { UpdateReviewFeatureDto } from './dto/update-review-featured.dto';
+import { QueryReviewDto } from './dto/query-review.dto';
 
 @Injectable()
 export class ReviewsService {
@@ -23,10 +24,27 @@ export class ReviewsService {
     }
 
     // Lay het
-    async findAll() {
-        return this.reviewRepository.find({
-            order: { createdAt: "DESC" }
+    async findAll(query: QueryReviewDto) {
+        const page = query.page || 1
+        const limit = Math.min(query.limit || 10, 100)
+
+        const [items, total] = await this.reviewRepository.findAndCount({
+            order: { createdAt: "DESC" },
+            skip: (page - 1) * limit,
+            take: limit
         })
+
+        return {
+            data: items,
+            meta: {
+                total, 
+                page, 
+                limit,
+                totalPages: Math.ceil(total / limit),
+                hasNextPage: page < Math.ceil(total / limit),
+                hasPreviousPage: page > 1
+            }
+        }
     }
 
     // Tao review

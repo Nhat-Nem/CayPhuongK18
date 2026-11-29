@@ -1,7 +1,8 @@
-import { Body, Controller, Get, Param, Patch, Post } from '@nestjs/common';
+import { Body, Controller, Get, Param, Patch, Post, Query } from '@nestjs/common';
 import { TableBookingRequestsService } from './table-booking-requests.service';
 import { CreateTableBookingRequestDto } from './dto/create-table-booking-request.dto';
 import { UpdateTableBookingStatusDto } from './dto/update-table-booking-status.dto';
+import { QueryTableBookingRequestDto } from './dto/query-table-booking-request.dto';
 
 @Controller('table-booking-requests')
 export class TableBookingRequestsController {
@@ -10,8 +11,8 @@ export class TableBookingRequestsController {
     ) {}
 
     @Get()
-    findAll() {
-        return this.tableBookingRequestService.findAll()
+    findAll(@Query() query: QueryTableBookingRequestDto) {
+        return this.tableBookingRequestService.findAll(query)
     }
 
     @Post()

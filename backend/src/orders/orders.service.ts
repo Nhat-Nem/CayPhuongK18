@@ -15,6 +15,7 @@ import { DataSource } from 'typeorm';
 import { OrdersLogger } from './orders.logger';
 import { Promotion, PromotionAppliesTo, PromotionStatus, PromotionType } from '../promotions/entities/promotion.entity';
 import { ApplyPromotionDto } from './dto/apply-promotion.dto';
+import { QueryOrdersDto } from './dto/query-orders.dto';
 
 @Injectable()
 export class OrdersService {
@@ -263,11 +264,32 @@ export class OrdersService {
     }
 
     // Xem danh sách đơn hàng
-    async findAll() {
-        return this.orderRepository.find({
-            relations: { items: { menuItem: true }, promotion: true },
-            order: { createdAt: "DESC" }
+    async findAll(query: QueryOrdersDto) {
+        const page = query.page || 1
+        const limit = Math.min(query.limit || 10, 100)
+
+        const [items, total] = await this.orderRepository.findAndCount({
+            relations: {
+                items: { menuItem: true },
+                promotion: true
+            },
+
+            order: { createdAt: "DESC" },
+            skip: (page - 1) * limit,
+            take: limit
         })
+
+        return {
+            data: items,
+            meta: {
+                total, 
+                page, 
+                limit, 
+                totalPages: Math.ceil(total / limit),
+                hasNextPage: page < Math.ceil(total / limit),
+                hasPreviousPage: page > 1
+            }
+        }
     }
 
     // Cap nhat trang thai

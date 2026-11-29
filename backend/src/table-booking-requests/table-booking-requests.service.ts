@@ -5,6 +5,7 @@ import { Repository } from 'typeorm';
 import { CreateTableBookingRequestDto } from './dto/create-table-booking-request.dto';
 import { TableBookingLogger } from './table-booking-requests.logger';
 import { UpdateTableBookingStatusDto } from './dto/update-table-booking-status.dto';
+import { QueryTableBookingRequestDto } from './dto/query-table-booking-request.dto';
 
 @Injectable()
 export class TableBookingRequestsService {
@@ -23,10 +24,27 @@ export class TableBookingRequestsService {
     }
 
     // Lấy all booking
-    async findAll() {
-        return this.tableBookingRequestRepository.find({
-            order: { createdAt: "DESC" }
+    async findAll(query: QueryTableBookingRequestDto) {
+        const page = query.page || 1
+        const limit = Math.min(query.limit || 10, 100)
+
+        const [items, total] = await this.tableBookingRequestRepository.findAndCount({
+            order: { createdAt: "DESC" },
+            skip: (page - 1) * limit,
+            take: limit
         })
+
+        return {
+            data: items,
+            meta: {
+                total,
+                page,
+                limit,
+                totalPages: Math.ceil(total / limit),
+                hasNextPage: page < Math.ceil(total / limit),
+                hasPreviousPage: page > 1
+            }
+        }
     }
 
     // Tạo Table Booking Request
