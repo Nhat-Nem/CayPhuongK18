@@ -1,10 +1,11 @@
-import { Body, Controller, Delete, Get, Param, Patch, Post, UseGuards } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Param, Patch, Post, Query, UseGuards } from '@nestjs/common';
 import { ReviewsService } from './reviews.service';
 import { CreateReviewDto } from './dto/create-review.dto';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { RolesGuard } from '../auth/guards/roles.guard';
 import { Roles } from '../auth/decorators/roles.decorator';
 import { UpdateReviewFeatureDto } from './dto/update-review-featured.dto';
+import { QueryReviewDto } from './dto/query-review.dto';
 
 @Controller('reviews')
 export class ReviewsController {
@@ -13,8 +14,8 @@ export class ReviewsController {
     ) {}
 
     @Get() 
-    findAll() {
-        return this.reviewService.findAll()
+    findAll(@Query() query: QueryReviewDto) {
+        return this.reviewService.findAll(query)
     }
 
     // Tao
