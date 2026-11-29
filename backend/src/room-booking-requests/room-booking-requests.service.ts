@@ -5,6 +5,7 @@ import { Repository } from 'typeorm';
 import { CreateRoomBookingRequestDto } from './dto/create-room-booking-request.dto';
 import { RoomBookingLogger } from './room-booking-requests.logger';
 import { RoomBookingRequestStatus } from './dto/update-room-booking-request-status.dto';
+import { QueryRoomBookingRequestDto } from './dto/query-room-booking-request.dto';
 
 @Injectable()
 export class RoomBookingRequestsService {
@@ -23,12 +24,27 @@ export class RoomBookingRequestsService {
     }
 
     // Lay het
-    async findAll() {
-        const requests = await this.roomBookingRequestRepository.find({
-            order: { createdAt: "DESC" }
+    async findAll(query: QueryRoomBookingRequestDto) {
+        const page = query.page || 1
+        const limit = Math.min(query.limit || 10, 100)
+
+        const [items, total] = await this.roomBookingRequestRepository.findAndCount({
+            order: { createdAt: "DESC" },
+            skip: (page - 1) * limit,
+            take: limit
         })
 
-        return requests
+        return {
+            data: items,
+            meta: {
+                total, 
+                page,
+                limit,
+                totalPages: Math.ceil(total / limit),
+                hasNextPage: page < Math.ceil(total / limit),
+                hasPreviousPage: page > 1
+            }
+        }
     }
 
     // Tao 
