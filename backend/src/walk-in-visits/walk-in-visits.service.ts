@@ -4,6 +4,7 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { WalkInVisit } from './entities/walk-in-visit.entity';
 import { Repository } from 'typeorm';
 import { CreateWalkInVisitDto } from './dto/create-walk-in-visit.dto';
+import { QueryWalkInVisitDto } from './dto/query-walk-in-visit.dto';
 
 @Injectable()
 export class WalkInVisitsService {
@@ -22,10 +23,27 @@ export class WalkInVisitsService {
     }
 
     // tim het
-    async findAll() {
-        return this.walkInVisitRepository.find({
-            order: {createdAt: "DESC"}
+    async findAll(query: QueryWalkInVisitDto) {
+        const page = query.page || 1
+        const limit = Math.min(query.limit || 10, 100)
+
+        const [items, total] = await this.walkInVisitRepository.findAndCount({
+            order: { createdAt: "DESC" },
+            skip: (page - 1) * limit,
+            take: limit
         })
+
+        return {
+            deta: items,
+            meta: {
+                total, 
+                page,
+                limit, 
+                totalPages: Math.ceil(total / limit),
+                hasNextPage: page < Math.ceil(total / limit),
+                hasPreviousPage: page > 1
+            }
+        }
     }
 
     // update

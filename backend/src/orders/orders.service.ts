@@ -280,12 +280,14 @@ export class OrdersService {
         })
 
         return {
-            items,
+            data: items,
             meta: {
                 total, 
                 page, 
                 limit, 
-                totalPages: Math.ceil(total / limit)
+                totalPages: Math.ceil(total / limit),
+                hasNextPage: page < Math.ceil(total / limit),
+                hasPreviousPage: page > 1
             }
         }
     }
