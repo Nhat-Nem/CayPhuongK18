@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react"
+import AdminPagination, { usePagination } from "@/components/admin/AdminPagination"
 import AdminRoomLayout from "@/components/admin/AdminRoomLayout"
 import { getAuthenticatedUser } from "@/utils/adminAuth"
 import { getOrders, type OrderRecord } from "@/services/orderApi"
@@ -351,6 +352,10 @@ export default function AdminRevenueReportPage() {
       ? hotelDailyRows
       : totalDailyRows
   const trendMaximum = Math.max(1, ...activeTrend.map((row) => row.revenue))
+  // Bảng chi tiết hiện 10 dòng mỗi trang; file Excel vẫn xuất đủ.
+  const foodPager = usePagination(foodRows)
+  const hotelPager = usePagination(paidRoomStays)
+  const totalPager = usePagination(totalDailyRows)
 
   const foodQuantity = foodRows.reduce((sum, row) => sum + row.quantitySold, 0)
   const uniqueRooms = new Set(paidRoomStays.map((stay) => String(stay.roomId))).size
@@ -609,11 +614,12 @@ export default function AdminRevenueReportPage() {
           foodRows.length === 0 ? (
             <div className="admin-room-empty"><strong>Chưa có doanh thu món ăn trong kỳ</strong></div>
           ) : (
+            <>
             <div className="admin-room-table-wrap">
               <table className="admin-room-table admin-revenue-table">
                 <thead><tr><th>Món ăn</th><th>Số lượng đã bán</th><th>Doanh thu</th></tr></thead>
                 <tbody>
-                  {foodRows.map((row) => (
+                  {foodPager.pageRows.map((row) => (
                     <tr key={row.menuItemId}>
                       <td><strong>{row.menuItemName}</strong><small className="admin-order-cell-subtext">Mã món: {row.menuItemId}</small></td>
                       <td>{new Intl.NumberFormat("vi-VN").format(row.quantitySold)}</td>
@@ -623,16 +629,19 @@ export default function AdminRevenueReportPage() {
                 </tbody>
               </table>
             </div>
+              <AdminPagination {...foodPager} />
+            </>
           )
         ) : activeTab === "hotel" ? (
           paidRoomStays.length === 0 ? (
             <div className="admin-room-empty"><strong>Chưa có doanh thu khách sạn trong kỳ</strong></div>
           ) : (
+            <>
             <div className="admin-room-table-wrap">
               <table className="admin-room-table admin-revenue-table">
                 <thead><tr><th>Lượt lưu trú</th><th>Phòng</th><th>Nhận phòng</th><th>Trả phòng</th><th>Thanh toán</th><th>Số đêm</th><th>Doanh thu</th></tr></thead>
                 <tbody>
-                  {paidRoomStays.map((stay) => (
+                  {hotelPager.pageRows.map((stay) => (
                     <tr key={String(stay.id)}>
                       <td><strong>#{stay.id}</strong></td>
                       <td><strong>{stay.room?.name || `Phòng #${stay.roomId}`}</strong><small className="admin-order-cell-subtext">{stay.room?.code || `ID ${stay.roomId}`}</small></td>
@@ -646,15 +655,18 @@ export default function AdminRevenueReportPage() {
                 </tbody>
               </table>
             </div>
+              <AdminPagination {...hotelPager} />
+            </>
           )
         ) : totalDailyRows.length === 0 ? (
           <div className="admin-room-empty"><strong>Chưa có doanh thu trong kỳ</strong></div>
         ) : (
+          <>
           <div className="admin-room-table-wrap">
             <table className="admin-room-table admin-revenue-table">
               <thead><tr><th>Ngày thanh toán</th><th>Món ăn</th><th>Khách sạn</th><th>Tổng doanh thu</th></tr></thead>
               <tbody>
-                {totalDailyRows.map((row) => (
+                {totalPager.pageRows.map((row) => (
                   <tr key={row.date}>
                     <td><strong>{formatDate(row.date)}</strong></td>
                     <td>{formatMoney(row.food)}</td>
@@ -665,6 +677,8 @@ export default function AdminRevenueReportPage() {
               </tbody>
             </table>
           </div>
+            <AdminPagination {...totalPager} />
+          </>
         )}
       </section>
 

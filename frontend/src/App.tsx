@@ -22,6 +22,7 @@ import AdminMenuPage from "@/pages/admin/AdminMenuPage"
 import AdminOrdersPage from "@/pages/admin/AdminOrdersPage"
 import AdminRevenueReportPage from "@/pages/admin/AdminRevenueReportPage"
 import AdminReviewsPage from "@/pages/admin/AdminReviewsPage"
+import AdminGalleryPage from "@/pages/admin/AdminGalleryPage"
 import AdminRoomBookingRequestsPage from "@/pages/admin/AdminRoomBookingRequestsPage"
 import AdminTableBookingRequestsPage from "@/pages/admin/AdminTableBookingRequestsPage"
 import AdminWalkInPage from "@/pages/admin/AdminWalkInPage"
@@ -84,6 +85,7 @@ export default function App() {
       [routes.adminRoomBookings]: "Tiếp nhận đặt phòng",
       [routes.adminWalkIns]: "Tiếp nhận khách vãng lai",
       [routes.adminContact]: "Quản lý liên hệ",
+      [routes.adminGallery]: "Quản lý hình ảnh",
       [routes.adminRecruitments]: "Quản lý tuyển dụng",
       [routes.adminRecruitmentCreate]: "Thêm tuyển dụng",
       [routes.adminRecruitmentEdit]: "Sửa tuyển dụng",
@@ -168,6 +170,9 @@ export default function App() {
     page = <AdminRevenueReportPage />
   }
   // Đánh giá khách hàng
+  else if (path === routes.adminGallery) {
+    page = <AdminGalleryPage />
+  }
   else if (path === routes.adminReviews) {
     page = <AdminReviewsPage />
   }
