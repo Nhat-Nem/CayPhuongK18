@@ -39,6 +39,12 @@ export class RoomStay {
     @Column({ name: 'walk_in_visit_id', type: "bigint", nullable: true, unique: true })
     walkInVisitId: string | null
 
+    @Column({ name: 'date_of_birth', type: 'date', nullable: true })
+    dateOfBirth: string | null;
+
+    @Column({ name: 'identity_number', type: 'varchar', length: 20, nullable: true })
+    identityNumber: string | null;
+
     @Column({ name: 'check_in_at', type: "datetime", default: () => 'CURRENT_TIMESTAMP' })
     checkInAt: Date
 
