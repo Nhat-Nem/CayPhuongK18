@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react"
 import AdminPagination, { usePagination } from "@/components/admin/AdminPagination"
 import AdminRoomLayout from "@/components/admin/AdminRoomLayout"
+import DateField from "@/components/common/DateField"
 import { getAuthenticatedUser } from "@/utils/adminAuth"
 import { getOrders, type OrderRecord } from "@/services/orderApi"
 import {
@@ -465,21 +466,19 @@ export default function AdminRevenueReportPage() {
         <div className="admin-revenue-filter-grid">
           <label>
             <span>TỪ NGÀY</span>
-            <input
-              type="date"
+            <DateField
               value={fromDate}
               max={toDate || undefined}
-              onChange={(event) => setFromDate(event.target.value)}
+              onChange={setFromDate}
               aria-label="Ngày bắt đầu báo cáo"
             />
           </label>
           <label>
             <span>ĐẾN NGÀY</span>
-            <input
-              type="date"
+            <DateField
               value={toDate}
               min={fromDate || undefined}
-              onChange={(event) => setToDate(event.target.value)}
+              onChange={setToDate}
               aria-label="Ngày kết thúc báo cáo"
             />
           </label>

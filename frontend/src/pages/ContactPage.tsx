@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent } from "react"
 import { A } from "@/config/assets"
 import Shell from "@/components/layout/Shell"
 import Hero from "@/components/common/Hero"
+import DateField from "@/components/common/DateField"
 import { createRoomBookingRequest } from "@/services/roomBookingRequestApi"
 import { createReview, createTableBookingRequest } from "@/services/contactFormsApi"
 import {
@@ -510,31 +511,31 @@ export default function ContactPage() {
                     <div className="form-row">
                       <label className="form-field">
                         <span>Ngày nhận phòng</span>
-                        <input
+                        <DateField
                           required
                           name="checkIn"
-                          type="date"
                           value={checkIn}
                           min={new Date().toISOString().slice(0, 10)}
-                          onChange={(event) => {
-                            setCheckIn(event.target.value)
+                          onChange={(value) => {
+                            setCheckIn(value)
                             setFormError("")
                           }}
+                          aria-label="Ngày nhận phòng"
                         />
                       </label>
 
                       <label className="form-field">
                         <span>Ngày trả phòng</span>
-                        <input
+                        <DateField
                           required
                           name="checkOut"
-                          type="date"
                           value={checkOut}
                           min={checkIn || undefined}
-                          onChange={(event) => {
-                            setCheckOut(event.target.value)
+                          onChange={(value) => {
+                            setCheckOut(value)
                             setFormError("")
                           }}
+                          aria-label="Ngày trả phòng"
                         />
                       </label>
                     </div>

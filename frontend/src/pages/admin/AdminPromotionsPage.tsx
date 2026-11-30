@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type ChangeEvent, type FormEvent } from "react"
 import AdminRoomLayout from "@/components/admin/AdminRoomLayout"
+import DateField from "@/components/common/DateField"
 import AdminFormModal from "@/components/admin/AdminFormModal"
 import {
   createPromotion,
@@ -373,22 +374,22 @@ export default function AdminPromotionsPage() {
 
           <label>
             <span>Bắt đầu *</span>
-            <input
+            <DateField
               required
-              type="date"
               value={form.startDate}
-              onChange={(event) => setForm((current) => ({ ...current, startDate: event.target.value }))}
+              onChange={(startDate) => setForm((current) => ({ ...current, startDate }))}
+              aria-label="Ngày bắt đầu"
             />
           </label>
 
           <label>
             <span>Kết thúc *</span>
-            <input
+            <DateField
               required
-              type="date"
               min={form.startDate || undefined}
               value={form.endDate}
-              onChange={(event) => setForm((current) => ({ ...current, endDate: event.target.value }))}
+              onChange={(endDate) => setForm((current) => ({ ...current, endDate }))}
+              aria-label="Ngày kết thúc"
             />
           </label>
 

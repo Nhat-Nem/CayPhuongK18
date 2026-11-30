@@ -27,9 +27,13 @@ export function getRoomStays() {
   return apiRequest<RoomStayRecord[]>("/api/v1/room-stays")
 }
 
-export type CheckInRoomStayPayload =
+/** Thông tin CCCD nhập lúc nhận phòng; dateOfBirth dạng YYYY-MM-DD. */
+export type CheckInIdentity = { identityNumber: string; dateOfBirth: string }
+
+export type CheckInRoomStayPayload = CheckInIdentity & (
   | { roomId: string; bookingRequestId: string }
   | { roomId: string; walkInVisitId: string }
+)
 
 export function checkInRoomStay(payload: CheckInRoomStayPayload) {
   return apiRequest<RoomStayRecord>("/api/v1/room-stays", {

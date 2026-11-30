@@ -440,34 +440,6 @@
   transform: none;
 }
 
-/* Required ID check before room check-in */
-.admin-s2-form .admin-checkin-id-check {
-  display: flex;
-  flex-direction: row;
-  align-items: flex-start;
-  gap: 10px;
-  padding: 12px 14px;
-  border: 1px solid #e2d7c0;
-  border-radius: 10px;
-  background: #fffaf0;
-  cursor: pointer;
-}
-
-.admin-s2-form .admin-checkin-id-check input {
-  width: 18px;
-  height: 18px;
-  min-height: 0;
-  margin: 1px 0 0;
-  flex: none;
-}
-
-.admin-s2-form .admin-checkin-id-check span {
-  color: #4a4f55;
-  font-size: .85rem;
-  text-transform: none;
-  letter-spacing: 0;
-}
-
 /* Admin gallery (Quản lý hình ảnh) */
 .admin-gallery-grid {
   display: grid;
