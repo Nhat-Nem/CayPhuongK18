@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState, type FormEvent } from "react"
 import AdminFormModal from "@/components/admin/AdminFormModal"
+import DateField from "@/components/common/DateField"
 import AdminPagination, { usePagination } from "@/components/admin/AdminPagination"
 import AdminRoomLayout from "@/components/admin/AdminRoomLayout"
 import { getMenuDishes, type MenuDish } from "@/services/menuStore"
@@ -828,22 +829,20 @@ export default function AdminOrdersPage() {
         <div className="admin-order-filters" aria-label="Bộ lọc đơn hàng">
           <label>
             <span>TỪ NGÀY</span>
-            <input
-              type="date"
+            <DateField
               value={startDate}
               max={endDate || undefined}
-              onChange={(event) => setStartDate(event.target.value)}
+              onChange={setStartDate}
               aria-label="Lọc đơn từ ngày"
             />
           </label>
 
           <label>
             <span>ĐẾN NGÀY</span>
-            <input
-              type="date"
+            <DateField
               value={endDate}
               min={startDate || undefined}
-              onChange={(event) => setEndDate(event.target.value)}
+              onChange={setEndDate}
               aria-label="Lọc đơn đến ngày"
             />
           </label>

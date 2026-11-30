@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState, type FormEvent } from "react"
 import AdminFormModal from "@/components/admin/AdminFormModal"
 import AdminPagination, { usePagination } from "@/components/admin/AdminPagination"
 import AdminRoomLayout from "@/components/admin/AdminRoomLayout"
+import DateField from "@/components/common/DateField"
 import type { RoomPrototype } from "@/data/roomPrototype"
 import { getRooms } from "@/services/roomApi"
 import {
@@ -227,7 +228,13 @@ export default function AdminRoomBookingRequestsPage() {
           setActionError("Chọn phòng còn trống để nhận khách.")
           return
         }
+        const formData = new FormData(event.currentTarget)
+        const identity = {
+          identityNumber: String(formData.get("identityNumber") ?? "").trim(),
+          dateOfBirth: String(formData.get("dateOfBirth") ?? ""),
+        }
         await checkInRoomStay({
+          ...identity,
           roomId: selectedRoomId,
           bookingRequestId: activeAction.record.id,
         })
@@ -491,9 +498,23 @@ export default function AdminRoomBookingRequestsPage() {
                 ))}
               </select>
             </label>
-            <label className="admin-s2-full admin-checkin-id-check">
-              <input type="checkbox" required />
-              <span>Đã kiểm tra CCCD/căn cước của khách và đối chiếu đúng họ tên.</span>
+            {/* Backend hiện chưa lưu hai trường này (bị bỏ qua khi gửi); khi backend thêm cột thì tự nhận đúng tên identityNumber, dateOfBirth. */}
+            <label className="admin-s2-full">
+              <span>Số CCCD/căn cước *</span>
+              <input
+                name="identityNumber"
+                required
+                inputMode="numeric"
+                autoComplete="off"
+                pattern="[0-9]{12}|[0-9]{9}"
+                title="CCCD gồm 12 chữ số (CMND cũ 9 chữ số)."
+                placeholder="Nhập 12 số trên CCCD của khách"
+              />
+            </label>
+            <label className="admin-s2-full">
+              <span>Ngày sinh *</span>
+              <DateField name="dateOfBirth" required max={new Date().toISOString().slice(0, 10)} aria-label="Ngày sinh" />
+              <small>Đối chiếu với giấy tờ và đúng họ tên khách trước khi nhận phòng.</small>
             </label>
             {actionError && <div className="admin-room-booking-modal-error admin-s2-full" role="alert">{actionError}</div>}
             <div className="admin-s2-form-actions admin-s2-full">
