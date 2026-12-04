@@ -121,7 +121,7 @@ export default function App() {
   if (path === routes.adminLogin) {
     page = (
       <AdminLoginPage
-        redirectTo={safeLoginRedirect}
+        {...(safeLoginRedirect ? { redirectTo: safeLoginRedirect } : {})}
         sessionExpired={loginQuery.get("session") === "expired"}
       />
     )

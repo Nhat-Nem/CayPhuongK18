@@ -1,0 +1,685 @@
+/* Contact page: a warm, focused layout scoped away from every other page. */
+.rustic-site .contact-page .contact-form-section {
+  position: relative;
+  padding-block: clamp(64px, 8vw, 112px);
+  background:
+    radial-gradient(circle at 8% 12%, color-mix(in oklab, var(--rustic-leaf) 9%, transparent), transparent 32%),
+    radial-gradient(circle at 92% 88%, color-mix(in oklab, var(--rustic-red) 6%, transparent), transparent 28%),
+    var(--rustic-paper);
+}
+
+.rustic-site .contact-page .contact-form-layout {
+  grid-template-columns: minmax(270px, 0.72fr) minmax(0, 1.45fr);
+  gap: clamp(28px, 4.5vw, 68px);
+  max-width: 1320px;
+}
+
+.rustic-site .contact-page .contact-form-intro {
+  top: 112px;
+  overflow: hidden;
+  padding: clamp(30px, 3.5vw, 48px);
+  border-radius: 24px;
+  background: var(--rustic-leaf);
+  color: var(--rustic-on-dark);
+  box-shadow: 0 24px 55px color-mix(in oklab, var(--rustic-ink) 16%, transparent);
+}
+
+.rustic-site .contact-page .contact-form-intro::after {
+  content: "";
+  position: absolute;
+  right: -76px;
+  bottom: -92px;
+  width: 230px;
+  height: 230px;
+  border: 1px solid color-mix(in oklab, var(--rustic-on-dark) 14%, transparent);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 30px color-mix(in oklab, var(--rustic-on-dark) 4%, transparent),
+    0 0 0 62px color-mix(in oklab, var(--rustic-on-dark) 3%, transparent);
+  pointer-events: none;
+}
+
+.rustic-site .contact-page .contact-form-intro .eyebrow {
+  color: color-mix(in oklab, var(--rustic-on-dark) 78%, var(--rustic-button-orange));
+}
+
+.rustic-site .contact-page .contact-form-intro .eyebrow::before {
+  background: currentColor;
+}
+
+.rustic-site .contact-page .contact-form-intro h2 {
+  margin: 16px 0 22px;
+  color: var(--rustic-on-dark);
+  font-size: clamp(2.35rem, 3.8vw, 3.65rem);
+  line-height: 1.06;
+  text-wrap: balance;
+}
+
+.rustic-site .contact-page .contact-form-intro > p:not(.eyebrow) {
+  position: relative;
+  z-index: 1;
+  color: color-mix(in oklab, var(--rustic-on-dark) 79%, transparent);
+  font-size: 0.96rem;
+  line-height: 1.75;
+}
+
+.rustic-site .contact-page .response-note {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  grid-template-columns: none;
+  align-items: center;
+  gap: 14px;
+  margin-top: 30px;
+  padding: 20px 0;
+  border-color: color-mix(in oklab, var(--rustic-on-dark) 18%, transparent);
+}
+
+.rustic-site .contact-page .response-note > svg {
+  width: 22px;
+  height: 22px;
+  color: color-mix(in oklab, var(--rustic-on-dark) 82%, var(--rustic-button-orange));
+}
+
+.rustic-site .contact-page .response-note > div {
+  display: grid;
+  gap: 4px;
+}
+
+.rustic-site .contact-page .response-note span {
+  color: color-mix(in oklab, var(--rustic-on-dark) 65%, transparent);
+  font-size: 0.75rem;
+}
+
+.rustic-site .contact-page .response-note strong {
+  color: var(--rustic-on-dark);
+  font-size: 0.9rem;
+}
+
+.rustic-site .contact-page .contact-intro-hotline {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-top: 20px;
+  padding: 15px 16px;
+  border: 1px solid color-mix(in oklab, var(--rustic-on-dark) 16%, transparent);
+  border-radius: 14px;
+  background: color-mix(in oklab, var(--rustic-on-dark) 8%, transparent);
+  color: var(--rustic-on-dark);
+  transition: background 0.2s, transform 0.2s;
+}
+
+.rustic-site .contact-page .contact-intro-hotline:is(:hover, :focus-visible) {
+  background: color-mix(in oklab, var(--rustic-on-dark) 14%, transparent);
+  color: var(--rustic-on-dark);
+  transform: translateY(-2px);
+}
+
+.rustic-site .contact-page .contact-intro-hotline > svg {
+  width: 21px;
+  height: 21px;
+}
+
+.rustic-site .contact-page .contact-intro-hotline > span {
+  display: grid;
+  gap: 3px;
+  color: color-mix(in oklab, var(--rustic-on-dark) 67%, transparent);
+  font-size: 0.72rem;
+}
+
+.rustic-site .contact-page .contact-intro-hotline strong {
+  color: var(--rustic-on-dark);
+  font-family: "Source Serif 4", Georgia, serif;
+  font-size: 1.18rem;
+  font-weight: 600;
+}
+
+.rustic-site .contact-page .contact-form-card {
+  padding: clamp(26px, 4vw, 52px);
+  border: 1px solid var(--rustic-line);
+  border-radius: 24px;
+  background: var(--rustic-surface);
+  box-shadow: 0 24px 60px color-mix(in oklab, var(--rustic-ink) 10%, transparent);
+}
+
+.rustic-site .contact-page .contact-form-card::before {
+  height: 4px;
+  background: var(--rustic-red);
+}
+
+.rustic-site .contact-page .request-options {
+  padding-bottom: 28px;
+  border-bottom-color: var(--rustic-line);
+}
+
+.rustic-site .contact-page .request-options legend {
+  color: var(--rustic-muted);
+  font-size: 0.72rem;
+}
+
+.rustic-site .contact-page .request-options > div {
+  gap: 10px;
+}
+
+.rustic-site .contact-page .request-options label {
+  min-height: 68px;
+  padding: 12px 14px;
+  border-color: var(--rustic-line);
+  border-radius: 12px;
+  background: var(--rustic-paper);
+  color: var(--rustic-muted);
+}
+
+.rustic-site .contact-page .request-options label:hover {
+  border-color: color-mix(in oklab, var(--rustic-red) 45%, var(--rustic-line));
+  color: var(--rustic-ink);
+}
+
+.rustic-site .contact-page .request-options label.active {
+  border-color: var(--rustic-red);
+  background: var(--rustic-red);
+  color: var(--rustic-on-dark);
+  box-shadow: 0 10px 24px color-mix(in oklab, var(--rustic-red) 20%, transparent);
+}
+
+.rustic-site .contact-page .request-options label.active .radio-mark {
+  background: var(--rustic-on-dark);
+  box-shadow: inset 0 0 0 3px var(--rustic-red);
+}
+
+.rustic-site .contact-page .request-options label:focus-within {
+  outline: 2px solid var(--rustic-button-orange);
+  outline-offset: 3px;
+}
+
+.rustic-site .contact-page .request-option-copy small {
+  color: var(--rustic-red);
+}
+
+.rustic-site .contact-page .request-options label.active .request-option-copy small {
+  color: color-mix(in oklab, var(--rustic-on-dark) 72%, transparent);
+}
+
+.rustic-site .contact-page .form-heading {
+  margin: 32px 0 28px;
+  padding-left: 0;
+}
+
+.rustic-site .contact-page .form-heading::before {
+  display: none;
+}
+
+.rustic-site .contact-page .form-heading-kicker {
+  color: var(--rustic-red);
+}
+
+.rustic-site .contact-page .form-heading h3 {
+  margin-bottom: 9px;
+  color: var(--rustic-ink);
+  font-size: clamp(1.8rem, 2.5vw, 2.35rem);
+}
+
+.rustic-site .contact-page .form-heading p {
+  color: var(--rustic-muted);
+  line-height: 1.65;
+}
+
+.rustic-site .contact-page .contact-form {
+  gap: 18px;
+}
+
+.rustic-site .contact-page .form-field {
+  gap: 7px;
+}
+
+.rustic-site .contact-page .form-field > span,
+.rustic-site .contact-page .rating-field legend {
+  color: var(--rustic-ink);
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.rustic-site .contact-page :is(.form-field input, .form-field select, .form-field textarea) {
+  min-height: 50px;
+  padding: 13px 15px;
+  border: 1px solid var(--rustic-line);
+  border-radius: 10px;
+  background: var(--rustic-surface);
+  color: var(--rustic-ink);
+  font-family: "Montserrat", sans-serif;
+  font-size: 0.84rem;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.rustic-site .contact-page .form-field textarea {
+  min-height: 132px;
+}
+
+.rustic-site .contact-page :is(.form-field input, .form-field select, .form-field textarea):focus {
+  border-color: var(--rustic-red);
+  background: var(--rustic-surface);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--rustic-red) 10%, transparent);
+}
+
+.rustic-site .contact-page .form-submit {
+  margin-top: 4px;
+  padding-top: 22px;
+  border-top: 1px solid var(--rustic-line);
+}
+
+.rustic-site .contact-page .form-submit p {
+  color: var(--rustic-muted);
+  line-height: 1.6;
+}
+
+.rustic-site .contact-page .form-submit button {
+  min-width: 230px;
+  min-height: 50px;
+  border-radius: 999px;
+  background: var(--rustic-red);
+  color: var(--rustic-on-dark);
+  font-size: 0.7rem;
+}
+
+.rustic-site .contact-page .form-submit button:is(:hover, :focus-visible) {
+  background: var(--rustic-button-orange);
+  color: var(--rustic-on-dark);
+}
+
+.rustic-site .contact-page .contact-form-error {
+  margin: 0;
+  padding: 13px 15px;
+  border: 1px solid color-mix(in oklab, var(--rustic-red) 22%, transparent);
+  border-radius: 10px;
+  background: color-mix(in oklab, var(--rustic-red) 6%, var(--rustic-surface));
+  color: var(--rustic-red-hover);
+  font-size: 0.8rem;
+  line-height: 1.55;
+}
+
+.rustic-site .contact-page .success {
+  border-radius: 16px;
+  background: var(--rustic-leaf-soft);
+  color: var(--rustic-leaf);
+}
+
+/* Contact details become independent cards, with the map given equal importance. */
+.rustic-site .contact-page .contact-overview {
+  padding-block: clamp(70px, 8vw, 116px);
+  background: var(--rustic-leaf-soft);
+}
+
+.rustic-site .contact-page .contact-overview-heading {
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 0.72fr);
+  gap: clamp(34px, 7vw, 100px);
+  max-width: 1320px;
+  margin: 0 auto 44px;
+}
+
+.rustic-site .contact-page .contact-overview-heading h2 {
+  margin-top: 13px;
+  color: var(--rustic-ink);
+  font-size: clamp(2.5rem, 4.2vw, 4rem);
+}
+
+.rustic-site .contact-page .contact-overview-heading > p {
+  align-self: end;
+  padding-left: 22px;
+  border-left: 2px solid color-mix(in oklab, var(--rustic-red) 48%, transparent);
+  color: var(--rustic-muted);
+  font-size: 0.96rem;
+  line-height: 1.75;
+}
+
+.rustic-site .contact-page .contact-info {
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+  gap: clamp(22px, 3vw, 38px);
+  max-width: 1320px;
+  min-height: 0;
+  margin: 0 auto;
+  overflow: visible;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.rustic-site .contact-page .contact-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
+  gap: 14px;
+  padding: 0;
+}
+
+.rustic-site .contact-page .contact-method {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) 34px;
+  grid-template-rows: auto 1fr;
+  gap: 18px 12px;
+  align-items: start;
+  min-width: 0;
+  padding: 22px;
+  border: 1px solid var(--rustic-line);
+  border-radius: 18px;
+  background: var(--rustic-surface);
+  box-shadow: 0 12px 28px color-mix(in oklab, var(--rustic-ink) 5%, transparent);
+  transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+.rustic-site .contact-page .contact-method:hover {
+  border-color: color-mix(in oklab, var(--rustic-red) 30%, var(--rustic-line));
+  box-shadow: 0 16px 34px color-mix(in oklab, var(--rustic-ink) 9%, transparent);
+  transform: translateY(-3px);
+}
+
+.rustic-site .contact-page .contact-method:first-child {
+  border-top: 1px solid var(--rustic-line);
+}
+
+.rustic-site .contact-page .contact-icon {
+  grid-column: 1;
+  grid-row: 1;
+  width: 46px;
+  height: 46px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--rustic-leaf-soft);
+  color: var(--rustic-leaf);
+}
+
+.rustic-site .contact-page .contact-icon > svg {
+  width: 22px;
+  height: 22px;
+}
+
+.rustic-site .contact-page .contact-icon img {
+  width: 23px;
+  height: 23px;
+  filter: none;
+}
+
+.rustic-site .contact-page .contact-method > div:nth-child(2) {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  gap: 6px;
+}
+
+.rustic-site .contact-page .contact-method > div:nth-child(2) > span {
+  color: var(--rustic-red);
+  font-size: 0.65rem;
+  font-weight: 700;
+}
+
+.rustic-site .contact-page .contact-method > div:nth-child(2) > a,
+.rustic-site .contact-page .contact-method > div:nth-child(2) > strong {
+  color: var(--rustic-ink) !important;
+  font-family: "Source Serif 4", Georgia, serif;
+  font-size: 1.08rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.rustic-site .contact-page .contact-method small {
+  color: var(--rustic-muted);
+  font-size: 0.72rem;
+  line-height: 1.45;
+}
+
+.rustic-site .contact-page .contact-method .contact-action {
+  grid-column: 3;
+  grid-row: 1;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--rustic-button-wood);
+  color: var(--rustic-on-dark);
+}
+
+.rustic-site .contact-page .contact-action > svg {
+  width: 16px;
+  height: 16px;
+}
+
+.rustic-site .contact-page .contact-method .contact-action:is(:hover, :focus-visible, :active) {
+  background: var(--rustic-button-orange);
+  color: var(--rustic-on-dark);
+  transform: none;
+}
+
+.rustic-site .contact-page .contact-method-primary {
+  border-color: var(--rustic-leaf);
+  background: var(--rustic-leaf);
+}
+
+.rustic-site .contact-page .contact-method-primary:first-child {
+  border-top-color: var(--rustic-leaf);
+}
+
+.rustic-site .contact-page .contact-method-primary .contact-icon {
+  background: color-mix(in oklab, var(--rustic-on-dark) 12%, transparent);
+  color: var(--rustic-on-dark);
+}
+
+.rustic-site .contact-page .contact-method-primary > div:nth-child(2) > span {
+  color: color-mix(in oklab, var(--rustic-on-dark) 72%, var(--rustic-button-orange));
+}
+
+.rustic-site .contact-page .contact-method-primary > div:nth-child(2) > a,
+.rustic-site .contact-page .contact-method-primary > div:nth-child(2) > strong {
+  color: var(--rustic-on-dark) !important;
+}
+
+.rustic-site .contact-page .contact-method-primary small {
+  color: color-mix(in oklab, var(--rustic-on-dark) 68%, transparent);
+}
+
+.rustic-site .contact-page .contact-method-primary .contact-action {
+  background: var(--rustic-on-dark);
+  color: var(--rustic-leaf);
+}
+
+.rustic-site .contact-page .contact-method-primary .contact-action:is(:hover, :focus-visible, :active) {
+  background: var(--rustic-button-orange);
+  color: var(--rustic-on-dark);
+}
+
+.rustic-site .contact-page .contact-method-address {
+  grid-column: 1 / -1;
+  grid-template-rows: auto;
+  align-items: center;
+}
+
+.rustic-site .contact-page .contact-method-address > div:nth-child(2) {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.rustic-site .contact-page .contact-map-wrap {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  padding: 10px;
+  border: 1px solid var(--rustic-line);
+  border-radius: 24px;
+  background: var(--rustic-surface);
+  box-shadow: 0 20px 45px color-mix(in oklab, var(--rustic-ink) 9%, transparent);
+}
+
+.rustic-site .contact-page .contact-map {
+  flex: 1;
+  width: 100%;
+  min-height: 520px;
+  border-radius: 16px;
+  object-fit: cover;
+}
+
+.rustic-site .contact-page .map-card {
+  z-index: 2;
+  left: 26px;
+  right: 26px;
+  bottom: 26px;
+  padding: 20px 22px;
+  border: 1px solid color-mix(in oklab, var(--rustic-line) 80%, transparent);
+  border-radius: 16px;
+  background: color-mix(in oklab, var(--rustic-surface) 94%, transparent);
+  box-shadow: 0 14px 35px color-mix(in oklab, var(--rustic-ink) 14%, transparent);
+}
+
+.rustic-site .contact-page .map-card > span {
+  color: var(--rustic-red);
+}
+
+.rustic-site .contact-page .map-card > strong {
+  color: var(--rustic-ink);
+  font-family: "Source Serif 4", Georgia, serif;
+  font-size: 1.2rem;
+}
+
+.rustic-site .contact-page .map-card > a {
+  gap: 9px;
+  padding: 11px 15px;
+  border-radius: 999px;
+  background: var(--rustic-red);
+  color: var(--rustic-on-dark);
+  font-size: 0.66rem;
+  white-space: nowrap;
+}
+
+.rustic-site .contact-page .map-card > a:is(:hover, :focus-visible) {
+  background: var(--rustic-button-orange);
+  color: var(--rustic-on-dark);
+  transform: none;
+}
+
+@media (max-width: 1050px) {
+  .rustic-site .contact-page .contact-form-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .rustic-site .contact-page .contact-form-intro {
+    position: relative;
+    top: auto;
+  }
+
+  .rustic-site .contact-page .contact-form-intro > p:not(.eyebrow) {
+    max-width: 620px;
+  }
+
+  .rustic-site .contact-page .contact-intro-hotline {
+    max-width: 320px;
+  }
+
+  .rustic-site .contact-page .contact-info {
+    grid-template-columns: 1fr;
+  }
+
+  .rustic-site .contact-page .contact-map {
+    min-height: 460px;
+  }
+}
+
+@media (max-width: 760px) {
+  .rustic-site .contact-page .contact-form-section,
+  .rustic-site .contact-page .contact-overview {
+    padding-block: 56px;
+  }
+
+  .rustic-site .contact-page .contact-form-intro {
+    padding: 30px 25px;
+    border-radius: 20px;
+  }
+
+  .rustic-site .contact-page .contact-form-intro h2 {
+    font-size: clamp(2.25rem, 11vw, 3.1rem);
+  }
+
+  .rustic-site .contact-page .contact-form-card {
+    padding: 28px 20px;
+    border-radius: 20px;
+  }
+
+  .rustic-site .contact-page .request-options label {
+    justify-content: center;
+    min-height: 54px;
+    padding: 10px 8px;
+    text-align: center;
+  }
+
+  .rustic-site .contact-page .request-options .radio-mark,
+  .rustic-site .contact-page .request-option-copy small {
+    display: none;
+  }
+
+  .rustic-site .contact-page .request-option-copy strong {
+    font-size: 0.72rem;
+  }
+
+  .rustic-site .contact-page .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .rustic-site .contact-page .form-submit {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 18px;
+  }
+
+  .rustic-site .contact-page .form-submit p {
+    max-width: none;
+  }
+
+  .rustic-site .contact-page .form-submit button {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .rustic-site .contact-page .contact-overview-heading {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    margin-bottom: 30px;
+  }
+
+  .rustic-site .contact-page .contact-overview-heading h2 {
+    font-size: clamp(2.35rem, 11vw, 3.2rem);
+  }
+
+  .rustic-site .contact-page .contact-overview-heading > p {
+    padding-left: 16px;
+    font-size: 0.9rem;
+  }
+
+  .rustic-site .contact-page .contact-details {
+    grid-template-columns: 1fr;
+  }
+
+  .rustic-site .contact-page .contact-method-address {
+    grid-column: auto;
+  }
+
+  .rustic-site .contact-page .contact-map-wrap {
+    border-radius: 20px;
+  }
+
+  .rustic-site .contact-page .contact-map {
+    min-height: 410px;
+  }
+
+  .rustic-site .contact-page .map-card {
+    left: 20px;
+    right: 20px;
+    bottom: 20px;
+    grid-template-columns: 1fr;
+    gap: 5px;
+    padding: 18px;
+  }
+
+  .rustic-site .contact-page .map-card > a {
+    grid-column: 1;
+    grid-row: auto;
+    justify-content: center;
+    margin-top: 10px;
+  }
+}

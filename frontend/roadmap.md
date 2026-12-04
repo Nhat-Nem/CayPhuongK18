@@ -1,0 +1,14 @@
+- [x] Dọn mục trống và nội dung quản trị trên trang chủ.
+- [x] Giữ lại các mục chưa có dữ liệu trên trang chủ, kèm thông báo tiếng Việt.
+- [x] Thay lỗi kỹ thuật bằng thông báo phù hợp cho khách.
+- [x] Chỉnh ảnh ẩm thực, chiều cao ảnh liên hệ và bỏ đánh giá mẫu.
+- [x] Kiểm tra trên máy tính và điện thoại.
+- [x] Redesign home page in a rustic countryside style
+- [x] Apply the same rustic style to the other customer pages
+- [x] Làm đẹp khu vực quản trị (admin & nhân viên) theo tông quán quê, giữ nguyên bố cục
+- [ ] Thiết kế lại phần trình bày quản trị cho cả admin và staff, giữ nguyên chức năng.
+- [ ] Bỏ viền trang phụ, sửa chữ chìm và kiểm tra chất lượng ảnh.
+- [ ] Kiểm tra giao diện mới trên máy tính và điện thoại.
+- [ ] Chuyển dữ liệu và tài khoản đăng nhập sang Lovable Cloud (chờ mã nguồn phía máy chủ)
+- [x] Bỏ khoảng viền trắng quanh banner và hoa dưới tiêu đề trên mọi trang có banner; kiểm tra máy tính và điện thoại.
+- [ ] Tăng độ rõ chữ quản trị, gom menu, thu gọn danh mục và phân biệt danh sách trống với lỗi tải.
