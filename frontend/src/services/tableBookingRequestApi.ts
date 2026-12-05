@@ -45,7 +45,9 @@ function normalizeRecord(row: BackendTableBookingRequest): TableBookingRequestRe
     note: row.note ?? null,
     status: normalizeStatus(row.status),
     createdAt: String(row.createdAt ?? row.created_at ?? ""),
-    updatedAt: row.updatedAt ?? row.updated_at,
+    ...((row.updatedAt ?? row.updated_at) !== undefined
+      ? { updatedAt: row.updatedAt ?? row.updated_at }
+      : {}),
   }
 }
 

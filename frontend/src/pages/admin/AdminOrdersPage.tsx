@@ -532,9 +532,9 @@ export default function AdminOrdersPage() {
 
     try {
       const created = await createOrder({
-        note: createForm.note.trim() || undefined,
-        tableNumber: tableNumber || undefined,
-        roomNumber: roomNumber || undefined,
+        ...(createForm.note.trim() ? { note: createForm.note.trim() } : {}),
+        ...(tableNumber ? { tableNumber } : {}),
+        ...(roomNumber ? { roomNumber } : {}),
       })
 
       let itemAddError = ""

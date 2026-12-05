@@ -30,7 +30,7 @@ export default function FoodAlbum() {
     setPage((nextPage + pages.length) % pages.length)
   }
 
-  const current = pages[page]
+  const current = pages[page]!
   const next = pages[(page + 1) % pages.length]
 
   return (

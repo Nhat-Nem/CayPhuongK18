@@ -89,7 +89,7 @@ function serializeSecondaryImages(images: string[]): string {
   if (cleaned.length === 0) return ""
 
   // Giữ tương thích dữ liệu cũ: 1 ảnh phụ vẫn lưu trực tiếp dưới dạng string.
-  if (cleaned.length === 1) return cleaned[0]
+  if (cleaned.length === 1) return cleaned[0] ?? ""
 
   return JSON.stringify(cleaned)
 }
@@ -122,20 +122,20 @@ function normalizeRoom(room: BackendRoom): RoomPrototype {
 function toBackendPayload(room: Partial<RoomPayload>) {
   const payload: Record<string, unknown> = {}
 
-  if (room.code !== undefined) payload.code = room.code
-  if (room.name !== undefined) payload.name = room.name
-  if (room.type !== undefined) payload.type = room.type
-  if (room.description !== undefined) payload.description = room.description
-  if (room.price !== undefined) payload.price = room.price
-  if (room.status !== undefined) payload.status = room.status
-  if (room.capacity !== undefined) payload.capacity = room.capacity
+  if (room.code !== undefined) payload["code"] = room.code
+  if (room.name !== undefined) payload["name"] = room.name
+  if (room.type !== undefined) payload["type"] = room.type
+  if (room.description !== undefined) payload["description"] = room.description
+  if (room.price !== undefined) payload["price"] = room.price
+  if (room.status !== undefined) payload["status"] = room.status
+  if (room.capacity !== undefined) payload["capacity"] = room.capacity
 
   if (room.primaryImage !== undefined) {
-    payload.image = room.primaryImage
+    payload["image"] = room.primaryImage
   }
 
   if (room.secondaryImages !== undefined) {
-    payload.secondaryImage = serializeSecondaryImages(room.secondaryImages)
+    payload["secondaryImage"] = serializeSecondaryImages(room.secondaryImages)
   }
 
   return payload

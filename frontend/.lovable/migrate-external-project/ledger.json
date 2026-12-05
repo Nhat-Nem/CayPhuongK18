@@ -1,0 +1,10 @@
+[
+ {"capability":"frontend code (customer + admin pages)","source":"frontend.zip","outcome":"migrate","status":"done","next_action":"none"},
+ {"capability":"images and styles","source":"public/assets, src/styles","outcome":"migrate","status":"done","next_action":"none"},
+ {"capability":"REST backend (rooms, menu, orders, bookings, reviews, recruitment, promotions, gallery, revenue, walk-ins, contact)","source":"Node/Express API at VITE_API_BASE_URL, not in archive","outcome":"migrate to Lovable Cloud","status":"pending","next_action":"user supplies backend source code"},
+ {"capability":"schema","source":"MongoDB (backend)","outcome":"migrate","status":"pending","next_action":"derive from backend source"},
+ {"capability":"records","source":"MongoDB","outcome":"migrate","status":"pending","next_action":"user exports collections as JSON/CSV"},
+ {"capability":"auth (ADMIN/STAFF accounts)","source":"backend JWT /api/v1/auth","outcome":"migrate to Lovable auth with roles","status":"pending","next_action":"needs backend + users export"},
+ {"capability":"Excel export (revenue report)","source":"exceljs","outcome":"keep","status":"done","next_action":"none"},
+ {"capability":"verification","source":"","outcome":"","status":"pending","next_action":"after backend migrated"}
+]

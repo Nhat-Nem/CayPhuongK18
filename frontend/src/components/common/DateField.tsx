@@ -9,8 +9,8 @@ type DateFieldProps = {
   value?: string
   onChange?: (value: string) => void
   name?: string
-  min?: string
-  max?: string
+  min?: string | undefined
+  max?: string | undefined
   required?: boolean
   disabled?: boolean
   placeholder?: string
@@ -140,10 +140,10 @@ export default function DateField({
             captionLayout="dropdown"
             formatters={{
               formatMonthDropdown: (month) => `Tháng ${month.getMonth() + 1}`,
-              formatWeekdayName: (weekday) => ["CN", "T2", "T3", "T4", "T5", "T6", "T7"][weekday.getDay()],
+              formatWeekdayName: (weekday) => ["CN", "T2", "T3", "T4", "T5", "T6", "T7"][weekday.getDay()] ?? "",
             }}
             selected={selected}
-            defaultMonth={selected ?? minDate ?? maxDate}
+            defaultMonth={selected ?? minDate ?? maxDate ?? today}
             startMonth={minDate ?? new Date(today.getFullYear() - 100, 0)}
             endMonth={maxDate ?? new Date(today.getFullYear() + 5, 11)}
             disabled={[...(minDate ? [{ before: minDate }] : []), ...(maxDate ? [{ after: maxDate }] : [])]}

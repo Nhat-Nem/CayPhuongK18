@@ -81,8 +81,8 @@ function nightsBetween(checkIn: string, checkOut: string | null) {
   const start = dateKey(checkIn)
   const end = dateKey(checkOut)
   if (!start || !end) return 0
-  const [sy, sm, sd] = start.split("-").map(Number)
-  const [ey, em, ed] = end.split("-").map(Number)
+  const [sy = 0, sm = 1, sd = 1] = start.split("-").map(Number)
+  const [ey = 0, em = 1, ed = 1] = end.split("-").map(Number)
   const difference = (Date.UTC(ey, em - 1, ed) - Date.UTC(sy, sm - 1, sd)) / 86400000
   return Math.max(1, Math.round(difference))
 }

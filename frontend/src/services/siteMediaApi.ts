@@ -36,7 +36,7 @@ function resolveDatabaseImage(value: string): string {
   const image = value.trim()
   if (!image.startsWith("/")) return image
 
-  const apiBase = String(import.meta.env.VITE_API_BASE_URL ?? "")
+  const apiBase = String(import.meta.env["VITE_API_BASE_URL"] ?? "")
     .trim()
     .replace(/\/api\/v1\/?$/i, "")
     .replace(/\/+$/, "")
