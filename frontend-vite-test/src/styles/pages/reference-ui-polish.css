@@ -1,0 +1,763 @@
+/* Visual polish copied from the provided frontend reference.
+   This file intentionally changes layout/styling only. */
+
+:root {
+  --page-content: 1440px;
+  --page-gutter: max(22px, calc((100vw - var(--page-content)) / 2));
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+/* Keep the brand and booking action on the same content grid as the pages. */
+.nav-shell {
+  max-width: var(--page-content);
+  grid-template-columns: 150px minmax(0, 1fr) 150px;
+  padding-inline: 20px;
+}
+
+/* Use one shared width for the header, page sections, and footer content. */
+.footer {
+  padding-inline: 0;
+}
+
+.footer-main,
+.footer-bottom {
+  width: min(100%, var(--page-content));
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+
+.home-section-heading {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  gap: clamp(28px, 4vw, 64px);
+}
+
+.home-section-heading h2 {
+  max-width: 760px;
+  font-size: clamp(2rem, 3.1vw, 3.15rem);
+  text-wrap: balance;
+}
+
+/* --- Reviews / testimonials --- */
+.testimonials-section {
+  background: #fbf8f1;
+}
+
+.testimonials-heading {
+  max-width: 960px;
+  margin: 0 auto 34px;
+  text-align: center;
+}
+
+.testimonials-heading h2 {
+  max-width: none;
+  margin: 0 0 16px;
+  color: #244535;
+  font-size: clamp(2rem, 3.15vw, 3.2rem);
+}
+
+.testimonials-heading > p {
+  max-width: 590px;
+  margin: 0 auto;
+  color: #676d70;
+}
+
+.reviews-overall {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  margin: 0 auto 48px;
+  color: #244535;
+}
+
+.reviews-overall > strong {
+  font-family: "Montserrat:SemiBold", sans-serif;
+  font-size: clamp(2.6rem, 4vw, 4.1rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -.05em;
+}
+
+.reviews-overall > strong small {
+  color: #676d70;
+  font-size: .38em;
+  letter-spacing: 0;
+}
+
+.reviews-overall > div {
+  padding-left: 22px;
+  border-left: 1px solid #d8cdb9;
+  text-align: left;
+}
+
+.reviews-overall-stars {
+  color: #c89b3c;
+  font-size: 1.05rem;
+  letter-spacing: .12em;
+}
+
+.reviews-overall p {
+  margin: 5px 0 0;
+  color: #676d70;
+  font-size: .78rem;
+}
+
+.testimonials-slider {
+  display: block;
+  max-width: var(--page-content);
+  margin: auto;
+}
+
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: clamp(18px, 2.2vw, 30px);
+}
+
+.testimonial-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 320px;
+  height: 100%;
+  padding: clamp(25px, 3vw, 38px);
+  border: 1px solid #ded6c8;
+  border-radius: 16px;
+  background: #fffefa;
+  box-shadow: 0 10px 28px #3b493e0c;
+  opacity: 1;
+  transform: none;
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+
+.testimonial-card:hover {
+  border-color: #3154404a;
+  box-shadow: 0 18px 38px #3b493e18;
+  transform: translateY(-5px);
+}
+
+.testimonial-stars {
+  color: #c89b3c;
+  font-size: .95rem;
+  letter-spacing: .08em;
+}
+
+.testimonial-text {
+  flex: 1;
+  max-width: none;
+  margin: 24px 0 30px;
+  color: #3d443f;
+  font-family: "Source Serif 4:Regular", serif;
+  font-size: 1.03rem;
+  font-style: normal;
+  line-height: 1.7;
+}
+
+.testimonial-card-footer {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 15px;
+  padding-top: 20px;
+  border-top: 1px solid #ebe4d8;
+}
+
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.testimonial-avatar {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #315440;
+  color: white;
+  font-family: "Montserrat:SemiBold", sans-serif;
+  font-size: .68rem;
+}
+
+.testimonial-author strong {
+  display: block;
+  overflow: hidden;
+  color: #244535;
+  font-family: "Montserrat:SemiBold", sans-serif;
+  font-size: .8rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.testimonial-author span {
+  display: block;
+  margin-top: 3px;
+  color: #8a8175;
+  font-size: .72rem;
+}
+
+.verified-guest {
+  flex-shrink: 0;
+  color: #58705f;
+  font-size: .68rem;
+  white-space: nowrap;
+}
+
+.verified-guest span {
+  display: inline-grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  margin-right: 4px;
+  border-radius: 50%;
+  background: #dfe8df;
+  color: #315440;
+  font-size: .6rem;
+}
+
+.slider-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 26px;
+}
+
+.slider-dots button {
+  width: 30px;
+  height: 4px;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: #70463a40;
+  cursor: pointer;
+  transition: width .25s, background .25s, transform .2s;
+}
+
+.slider-dots button:hover {
+  background: #70463a90;
+  transform: scaleY(1.5);
+}
+
+.slider-dots button.active {
+  width: 58px;
+  background: #23487a;
+}
+
+/* --- Make repeated homepage cards line up evenly --- */
+.card-grid,
+.bestseller-grid,
+.offer-grid,
+.blog-grid {
+  align-items: stretch;
+}
+
+.card-grid > *,
+.bestseller-grid > *,
+.offer-grid > *,
+.blog-grid > * {
+  box-sizing: border-box;
+  height: 100%;
+}
+
+/* --- Footer: brand stays horizontal and aligns with the three link columns --- */
+.footer {
+  padding: 0;
+  background: #f3e9d2;
+  color: #23487a;
+  font-size: .88rem;
+}
+
+/* Brand starts at the header logo, contact ends at the header booking button,
+   and the gaps between all four blocks are equal. */
+.footer-main {
+  display: flex;
+  justify-content: space-between;
+  gap: clamp(24px, 2vw, 36px);
+  align-items: flex-start;
+  padding: 64px 20px 48px;
+}
+
+.footer-main > * {
+  min-width: 0;
+}
+
+/* Content inside the contact column stays left-aligned. */
+.footer-main > .footer-contact {
+  width: fit-content;
+  max-width: 100%;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.footer-contact > * {
+  text-align: left;
+}
+
+.footer-brand {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+
+.footer-brand > div {
+  min-width: 0;
+}
+
+.footer-logo-wrap {
+  display: grid;
+  place-items: center;
+  width: 88px;
+  height: 88px;
+  border: 1px solid #70463a30;
+  border-radius: 50%;
+  background: #fff9;
+  box-shadow: 0 12px 35px #70463a14;
+  transition: transform .2s, box-shadow .2s;
+}
+
+.footer-logo-wrap:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 40px #70463a20;
+}
+
+.footer-logo {
+  width: 74px;
+  height: 74px;
+  object-fit: contain;
+}
+
+.footer-brand h2 {
+  margin: 0 0 7px;
+  color: #70463a;
+  font-family: "Montserrat:SemiBold", sans-serif;
+  font-size: 1.25rem;
+}
+
+.footer-brand p {
+  margin: 0 0 12px;
+  font-family: "Montserrat:Medium", sans-serif;
+  font-size: .72rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.footer-brand span {
+  display: block;
+  max-width: 250px;
+  color: #676d70;
+  line-height: 1.55;
+}
+
+.footer-column,
+.footer-contact {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 13px;
+}
+
+.footer-column h3,
+.footer-contact h3 {
+  margin: 4px 0 16px;
+  color: #70463a;
+  font-family: "Montserrat:SemiBold", sans-serif;
+  font-size: .82rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.footer-column a,
+.footer-contact a {
+  position: relative;
+  color: #555;
+  transition: color .2s, transform .2s;
+}
+
+.footer-column a:hover,
+.footer-contact a:hover {
+  color: #23487a;
+  transform: translateX(3px);
+}
+
+.footer-contact p {
+  margin: 0;
+  color: #555;
+}
+
+.footer-bottom {
+  min-height: 88px;
+  border-top: 1px solid #70463a26;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  padding: 0 20px;
+}
+
+.footer-bottom > p {
+  margin: 0;
+  color: #676d70;
+  font-size: .78rem;
+}
+
+.footer-social {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer-social > span {
+  margin-right: 7px;
+  color: #676d70;
+  font-size: .78rem;
+}
+
+.footer-social a {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid #23487a30;
+  border-radius: 50%;
+  background: #fff8;
+  transition: transform .2s, background .2s, border-color .2s;
+}
+
+.footer-social a:hover {
+  transform: translateY(-3px);
+  border-color: #23487a;
+  background: white;
+}
+
+.footer-social img {
+  width: 17px;
+  height: 17px;
+  object-fit: contain;
+}
+
+@media (max-width: 1050px) {
+  .testimonials-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .testimonials-grid .testimonial-card:nth-child(3) {
+    display: none;
+  }
+
+  .testimonial-card {
+    padding: 24px 20px;
+  }
+
+  .testimonial-card-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .footer-main {
+    flex-wrap: wrap;
+    gap: 28px 24px;
+    padding: 48px 20px 38px;
+  }
+
+  .footer-main > .footer-brand {
+    flex: 0 0 100%;
+  }
+
+  .nav-shell {
+    grid-template-columns: 1fr auto;
+  }
+
+  .footer-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+    justify-content: center;
+    gap: 14px;
+    padding: 20px 20px 84px;
+  }
+}
+
+@media (max-width: 700px) {
+  .reviews-overall {
+    gap: 15px;
+    margin-bottom: 34px;
+  }
+
+  .reviews-overall > div {
+    padding-left: 15px;
+  }
+
+  .testimonials-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .testimonial-card {
+    min-height: 300px;
+    padding: 25px;
+  }
+
+  .testimonials-grid .testimonial-card:nth-child(n + 2) {
+    display: none;
+  }
+
+  .footer {
+    padding: 0;
+  }
+
+  .nav-shell {
+    padding-inline: 20px;
+  }
+
+  .home-section-heading {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-main {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 26px 20px;
+    padding: 38px 20px 30px;
+  }
+
+  .footer-main > .footer-brand {
+    grid-column: 1 / -1;
+    max-width: none;
+  }
+
+  .footer-main > .footer-contact {
+    grid-column: 1 / -1;
+  }
+
+  .footer-brand {
+    grid-template-columns: 76px minmax(0, 1fr);
+    align-items: center;
+    gap: 14px;
+  }
+
+  .footer-logo-wrap {
+    width: 76px;
+    height: 76px;
+  }
+
+  .footer-logo {
+    width: 64px;
+    height: 64px;
+  }
+
+  .footer-bottom {
+    min-height: 0;
+    padding: 20px 20px 84px;
+    flex-direction: column-reverse;
+    align-items: flex-start;
+  }
+
+  .footer-social {
+    flex-wrap: wrap;
+  }
+
+  .footer-social > span {
+    width: 100%;
+    margin-bottom: 3px;
+  }
+}
+
+@media (max-width: 420px) {
+  .footer-main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .footer-main > .footer-brand,
+  .footer-main > .footer-contact {
+    grid-column: auto;
+  }
+}
+
+/* ==========================================================================
+   Shared alignment system for all public-facing pages
+   The header, main content, sliders and footer use the same 1440px frame.
+   Full-bleed hero/image sections remain full width by design.
+   ========================================================================== */
+
+@media (min-width: 701px) {
+  /* Header logo and booking action define the left/right content edges. */
+  .nav-shell {
+    width: min(
+      calc(100% - var(--page-gutter) - var(--page-gutter)),
+      var(--page-content)
+    );
+    max-width: var(--page-content);
+    padding-inline: 0;
+  }
+
+  /* All standard content sections share the same horizontal gutters. */
+  .section {
+    padding-left: var(--page-gutter);
+    padding-right: var(--page-gutter);
+  }
+
+  /* Full-width colored/split sections whose content uses its own padding. */
+  .vietnamese-about-copy {
+    padding-left: var(--page-gutter);
+  }
+
+  .room-row {
+    padding-left: var(--page-gutter);
+    padding-right: var(--page-gutter);
+  }
+
+  .story-opening-copy {
+    padding-right: var(--page-gutter);
+  }
+
+  .story-journey,
+  .careers-intro,
+  .careers-openings,
+  .careers-cta,
+  .career-detail-hero,
+  .career-detail-content,
+  .contact-overview,
+  .about-stats,
+  .booking-prototype-section {
+    padding-left: var(--page-gutter);
+    padding-right: var(--page-gutter);
+  }
+
+  /* The right side of the split food identity section meets the shared edge. */
+  .menu-identity-copy {
+    padding-right: var(--page-gutter);
+  }
+}
+
+/* Main content frames that previously used inconsistent 1200/1250/1320/1450px widths. */
+.bestseller-grid,
+.rooms-preview,
+.carousel,
+.blog-heading,
+.blog-grid,
+.food-album,
+.experience-slider-heading,
+.experience-slider,
+.map-wide,
+.testimonials-slider,
+.menu-heading,
+.menu-tabs,
+.tabs,
+.dish-grid,
+.menu-catalog,
+.about-section-heading,
+.feature-grid,
+.offers-heading,
+.offer-filters,
+.offers-showcase,
+.offer-detail-header,
+.offer-detail-visual,
+.offer-benefits,
+.offer-terms,
+.contact-form-layout,
+.booking-prototype-heading,
+.booking-prototype-layout,
+.dish-breadcrumb,
+.dish-detail-hero,
+.dish-ingredients,
+.related-dishes,
+.room-detail-header,
+.detail-columns,
+.detail-gallery-section {
+  width: 100%;
+  max-width: var(--page-content);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Keep the customer review form and career detail blocks on that same frame. */
+.review-submit-section {
+  width: min(
+    calc(100% - var(--page-gutter) - var(--page-gutter)),
+    var(--page-content)
+  );
+  max-width: var(--page-content);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Slider arrows and their track now sit inside the header's left/right guides. */
+.carousel {
+  grid-template-columns: 45px minmax(0, 1fr) 45px;
+}
+
+.testimonials-slider {
+  display: block;
+}
+
+/* Footer content edges match the header logo and booking button exactly. */
+.footer-main,
+.footer-bottom {
+  width: min(
+    calc(100% - var(--page-gutter) - var(--page-gutter)),
+    var(--page-content)
+  );
+  max-width: var(--page-content);
+  padding-left: 0;
+  padding-right: 0;
+}
+
+@media (max-width: 1050px) {
+  :root {
+    --page-gutter: 24px;
+  }
+
+  .footer-main,
+  .footer-bottom {
+    width: calc(100% - var(--page-gutter) - var(--page-gutter));
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
+
+@media (max-width: 700px) {
+  :root {
+    --page-gutter: 22px;
+  }
+
+  .nav-shell {
+    width: 100%;
+    max-width: none;
+    padding-left: var(--page-gutter);
+    padding-right: var(--page-gutter);
+  }
+
+  .section {
+    padding-left: var(--page-gutter);
+    padding-right: var(--page-gutter);
+  }
+
+  .review-submit-section {
+    width: calc(100% - var(--page-gutter) - var(--page-gutter));
+  }
+
+  .footer-main,
+  .footer-bottom {
+    width: calc(100% - var(--page-gutter) - var(--page-gutter));
+    padding-left: 0;
+    padding-right: 0;
+  }
+}

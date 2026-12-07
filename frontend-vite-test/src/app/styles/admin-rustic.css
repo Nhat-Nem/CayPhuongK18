@@ -1,0 +1,516 @@
+/* Rustic look for the admin & staff area: same palette as the customer pages, layout untouched. */
+
+/* ---------- Shell: sidebar, nav, topbar ---------- */
+.admin-room-app {
+  background: #fbf6ec;
+  color: #3b2c22;
+}
+
+.admin-room-sidebar {
+  background: #3e2a1c;
+  box-shadow: 10px 0 35px #3b2c2230;
+}
+
+.admin-room-brand > span {
+  background: #f3e9d2;
+  color: #8f3220;
+}
+
+.admin-room-brand small { color: #dcc6a6; }
+
+.admin-room-nav p { color: #d5b78e; }
+
+.admin-room-nav a { color: #e6d6bd; }
+
+.admin-room-nav a:hover,
+.admin-room-nav a.active {
+  background: #ffffff14;
+  color: #fff8ee;
+}
+
+.admin-room-nav a.active { box-shadow: inset 3px 0 #b2412b; }
+
+.admin-room-nav a span { color: #d9a06b; }
+
+.admin-room-logout {
+  border-color: #f0e3cc33;
+  color: #e6d6bd;
+}
+
+.admin-room-logout:hover {
+  background: #b2412b26;
+  color: #fff8ee;
+}
+
+.admin-room-sidebar-note {
+  border-color: #f0e3cc26;
+  background: #ffffff0d;
+}
+
+.admin-room-sidebar-note span { color: #ffd9a8; }
+.admin-room-sidebar-note small { color: #c9b193; }
+
+.admin-room-topbar h1 {
+  color: #4a3222;
+  font-family: "Source Serif 4", Georgia, serif;
+  font-weight: 600;
+  letter-spacing: -.01em;
+}
+
+.admin-room-eyebrow { color: #b2412b; }
+
+.admin-room-topbar > div:first-child > p:last-child { color: #7a6a58; }
+
+/* ---------- Buttons ---------- */
+.admin-primary-button {
+  border-color: #b2412b;
+  background: #b2412b;
+  color: #fff8ee;
+  border-radius: 999px;
+  box-shadow: 0 8px 20px #b2412b2e;
+}
+
+.admin-primary-button:hover {
+  background: #8f3220;
+  box-shadow: 0 12px 26px #8f322033;
+}
+
+.admin-secondary-button {
+  border-color: #8b6b4a4d;
+  background: #fffdf7;
+  color: #4a3222;
+  border-radius: 999px;
+}
+
+.admin-secondary-button:hover { border-color: #b2412b; color: #8f3220; }
+
+.admin-text-link { color: #8f3220; }
+.admin-text-link:hover { color: #b2412b; }
+
+.admin-icon-button {
+  border-color: #8b6b4a40;
+  background: #fffdf7;
+  color: #5c4634;
+}
+
+.admin-icon-button:hover {
+  border-color: #b2412b;
+  color: #8f3220;
+  background: #fbf3e6;
+}
+
+.admin-room-image-picker input[type="file"]::file-selector-button { background: #b2412b; }
+
+.admin-menu-category-actions button:focus-visible { outline-color: #b2412b; }
+
+.admin-form-modal-close:hover { color: #8f3220; }
+
+.admin-menu-category-edit { color: #8f3220; }
+
+.admin-order-quantity button { color: #8f3220; }
+.admin-order-quantity button:hover:not(:disabled) { background: #b2412b14; }
+
+.admin-room-booking-action-button { color: #8f3220; }
+
+/* ---------- Cards, panels, stats ---------- */
+.admin-room-stats article,
+.admin-s2-stats article,
+.admin-room-panel,
+.admin-room-form-card,
+.admin-s2-form-card,
+.admin-s2-table-card,
+.admin-contact-preview,
+.admin-recruitment-edit-card,
+.admin-gallery-card {
+  border-color: #8b6b4a2e;
+  background: #fffdf7;
+  box-shadow: 0 14px 32px -24px #3b2c22aa;
+}
+
+.admin-room-stats strong,
+.admin-s2-stats strong {
+  color: #4a3222;
+  font-family: "Source Serif 4", Georgia, serif;
+  font-weight: 600;
+}
+
+.admin-room-stats span,
+.admin-s2-stats span,
+.admin-room-stats small,
+.admin-s2-stats small { color: #8a7663; }
+
+.admin-s2-section-heading span,
+.admin-contact-preview-label { color: #b2412b; }
+
+.admin-s2-section-heading h2,
+.admin-contact-preview h2,
+.admin-room-form-heading h2,
+.admin-room-modal h2,
+.admin-order-items-heading h3,
+.admin-revenue-section-heading h2,
+.admin-recruitment-dialog h2,
+.admin-table-booking-message strong,
+.admin-table-booking-detail-grid strong {
+  color: #4a3222;
+  font-family: "Source Serif 4", Georgia, serif;
+  font-weight: 600;
+}
+
+.admin-room-form-heading > div > span { color: #b2412b; }
+
+/* ---------- Tables ---------- */
+.admin-room-table th,
+.admin-s2-table th {
+  color: #7a6753;
+  letter-spacing: .08em;
+}
+
+.admin-room-table td,
+.admin-s2-table td { color: #5c4634; }
+
+.admin-room-table tbody tr:hover,
+.admin-s2-table tbody tr:hover { background: #f7efe1; }
+
+.admin-room-table th,
+.admin-room-table td,
+.admin-s2-table th,
+.admin-s2-table td { border-bottom-color: #8b6b4a26; }
+
+.admin-room-cell strong,
+.admin-s2-table td strong,
+.admin-recruitment-table td:first-child strong,
+.admin-gallery-card-body strong { color: #3b2c22; }
+
+.admin-room-cell span,
+.admin-s2-table td small,
+.admin-gallery-card-body small { color: #8a7663; }
+
+/* ---------- Forms ---------- */
+.admin-room-search,
+.admin-room-toolbar select,
+.admin-s2-form input,
+.admin-s2-form select,
+.admin-s2-form textarea,
+.admin-contact-form input,
+.admin-room-booking-search input,
+.admin-table-booking-search input,
+.admin-order-filters input,
+.admin-order-filters select,
+.admin-revenue-filter-grid input,
+.admin-promotion-form input,
+.admin-promotion-form select,
+.admin-recruitment-form input,
+.admin-recruitment-form select,
+.admin-recruitment-form textarea,
+.admin-room-form input,
+.admin-room-form select,
+.admin-room-form textarea {
+  border-color: #8b6b4a55;
+  background: #fffdf7;
+  color: #3b2c22;
+}
+
+.admin-room-search > span,
+.admin-room-search input,
+.admin-room-toolbar select,
+.admin-s2-form label > span,
+.admin-contact-form label > span,
+.admin-room-booking-search > span,
+.admin-pagination { color: #7a6a58; }
+
+.admin-room-search input:focus,
+.admin-room-toolbar select:focus,
+.admin-s2-form input:focus,
+.admin-s2-form select:focus,
+.admin-s2-form textarea:focus,
+.admin-contact-form input:focus,
+.admin-room-booking-search input:focus,
+.admin-table-booking-search input:focus,
+.admin-order-filters input:focus,
+.admin-order-filters select:focus,
+.admin-revenue-filter-grid input:focus,
+.admin-promotion-form input:focus,
+.admin-promotion-form select:focus,
+.admin-recruitment-form input:focus,
+.admin-recruitment-form select:focus,
+.admin-recruitment-form textarea:focus,
+.admin-room-form input:focus,
+.admin-room-form select:focus,
+.admin-room-form textarea:focus,
+.admin-room-input-suffix:focus-within {
+  border-color: #b2412b;
+  box-shadow: 0 0 0 3px #b2412b1f;
+}
+
+.admin-s2-status {
+  border-color: #8b6b4a55;
+  background: #fffdf7;
+  color: #4a3222;
+}
+
+/* ---------- Notices, empty states, status pills ---------- */
+.admin-room-empty { color: #8a7663; }
+.admin-room-empty strong { color: #4a3222; }
+
+.admin-room-prototype-banner {
+  border-color: #d8c9aa;
+  background: #fdf6e6;
+  color: #6b5334;
+}
+
+.admin-room-booking-message,
+.admin-recruitment-api-note {
+  border-color: #8b6b4a55;
+  background: #fbf3e6;
+  color: #5c4634;
+}
+
+.admin-room-booking-modal-note { color: #7a6a58; }
+
+.admin-room-status.paused { background: #f4e9d8; color: #8c6750; }
+.admin-room-status.paused::before { background: #a77859; }
+
+.admin-room-booking-status { background: #f4e9d8; color: #8c6750; }
+
+.admin-room-booking-call,
+.admin-table-booking-call,
+.admin-table-booking-detail,
+.admin-contact-preview > a { color: #8f3220; }
+
+.admin-order-money,
+.admin-order-item-subtotal,
+.admin-order-payment-total strong,
+.admin-revenue-money,
+.admin-revenue-bar-row > strong,
+.admin-recruitment-salary {
+  color: #8f3220;
+  font-family: "Source Serif 4", Georgia, serif;
+}
+
+.admin-revenue-tab:hover { color: #8f3220; }
+
+.admin-revenue-tab.active {
+  border-color: #b2412b;
+  background: #b2412b;
+  box-shadow: 0 7px 18px #b2412b26;
+}
+
+.admin-revenue-bar-fill { background: linear-gradient(90deg, #b2412b, #d9a06b); }
+
+.admin-promotion-type { color: #8f3220; }
+
+/* ---------- Login page ---------- */
+.admin-login-page {
+  background: #fbf6ec;
+  color: #3b2c22;
+}
+
+.admin-login-visual {
+  background:
+    linear-gradient(150deg, #2a1c12e8, #4a3222b8),
+    url("../../imports/h2.jpg") center / cover no-repeat;
+}
+
+.admin-login-visual-copy > p { color: #ffd9a8; }
+
+.admin-login-visual-copy h1 {
+  color: #fff8ee;
+  font-family: "Source Serif 4", Georgia, serif;
+  font-weight: 600;
+  letter-spacing: -.015em;
+}
+
+.admin-login-visual-copy > span { color: #e6d6bd; }
+
+.admin-login-back { color: #7a6a58; }
+.admin-login-back:hover { color: #8f3220; }
+
+.admin-login-eyebrow { color: #b2412b; }
+
+.admin-login-card h2 {
+  color: #4a3222;
+  font-family: "Source Serif 4", Georgia, serif;
+  font-weight: 600;
+}
+
+.admin-login-intro { color: #7a6a58; }
+
+.admin-login-form label > span { color: #5c4634; }
+
+.admin-login-form input {
+  border-color: #8b6b4a55;
+  background: #fffdf7;
+  color: #3b2c22;
+}
+
+.admin-login-form input:focus {
+  border-color: #b2412b;
+  box-shadow: 0 0 0 3px #b2412b1f;
+}
+
+.admin-login-password button {
+  background: #f3e9d2;
+  color: #5c4634;
+}
+
+.admin-login-session-expired {
+  border-color: #d8c9aa;
+  background: #fdf6e6;
+  color: #6b5334;
+}
+
+.admin-login-submit {
+  border-radius: 999px;
+  background: #b2412b;
+  box-shadow: 0 12px 28px #b2412b2e;
+}
+
+.admin-login-submit:hover {
+  background: #8f3220;
+  box-shadow: 0 16px 34px #8f322033;
+}
+
+/* Compact, legible workspace shared by both roles; no data or permission changes. */
+.admin-room-app {
+  grid-template-columns: 264px minmax(0, 1fr);
+  background: var(--rustic-paper); color: var(--rustic-ink);
+  font-family: "Montserrat", sans-serif; font-size: .85rem; line-height: 1.6;
+}
+.admin-room-sidebar {
+  width: 264px; padding: 24px 16px 16px; background: var(--rustic-surface);
+  color: var(--rustic-ink); border-right: 1px solid var(--rustic-line); box-shadow: none;
+}
+.admin-room-brand { padding: 0 8px 22px; border-bottom-color: var(--rustic-line); }
+.admin-room-brand > span { width: 42px; height: 42px; flex-basis: 42px; border-radius: 8px; background: var(--rustic-leaf); color: var(--rustic-on-dark); }
+.admin-room-brand strong { color: var(--rustic-ink); font-size: .86rem; }
+.admin-room-brand small { color: var(--rustic-muted); font-family: "Montserrat", sans-serif; font-size: .7rem; }
+.admin-room-nav { margin: 16px 0 24px; gap: 4px; }
+.admin-room-nav p { margin: 14px 12px 3px; font-size: .6rem; letter-spacing: 0; color: var(--rustic-muted); }
+.admin-room-nav a { min-height: 40px; padding: 9px 12px; border-radius: 6px; font-size: .75rem; color: var(--rustic-muted); gap: 10px; }
+.admin-room-nav a svg { width: 17px; height: 17px; flex: 0 0 17px; stroke-width: 1.7; }
+.admin-room-nav a:hover { color: var(--rustic-leaf); background: var(--rustic-leaf-soft); transform: none; }
+.admin-room-nav a.active { color: var(--rustic-leaf); background: var(--rustic-leaf-soft); box-shadow: inset 3px 0 var(--rustic-leaf); font-weight: 600; transform: none; }
+.admin-room-logout { color: var(--rustic-muted); border: 1px solid var(--rustic-line); border-radius: 6px; flex-shrink: 0; }
+.admin-room-logout:hover { color: var(--rustic-red); background: var(--rustic-paper); }
+.admin-room-main { width: 100%; max-width: 1500px; padding: 0 36px 60px; box-sizing: border-box; }
+.admin-workspace-bar { display: flex; justify-content: space-between; align-items: center; gap: 20px; min-height: 76px; border-bottom: 1px solid var(--rustic-line); margin-bottom: 28px; color: var(--rustic-muted); font-size: .72rem; }
+.admin-workspace-bar > span > span { margin-inline: 10px; }
+.admin-workspace-user { display: flex; align-items: center; gap: 9px; }
+.admin-workspace-user svg { width: 30px; height: 30px; padding: 6px; border-radius: 50%; background: var(--rustic-leaf-soft); color: var(--rustic-leaf); }
+.admin-workspace-user strong { font-size: .72rem; font-weight: 500; color: var(--rustic-ink); }
+.admin-room-topbar { align-items: center; margin-bottom: 26px; gap: 20px; }
+.admin-room-topbar h1 { color: var(--rustic-ink); font-size: 2rem; letter-spacing: 0; line-height: 1.25; }
+.admin-room-eyebrow { color: var(--rustic-leaf); letter-spacing: 0; font-size: .65rem; margin-bottom: 6px; }
+.admin-room-topbar > div:first-child > p:last-child { color: var(--rustic-muted); font-family: "Montserrat", sans-serif; font-size: .78rem; max-width: 640px; line-height: 1.7; }
+.admin-primary-button, .admin-secondary-button, .admin-danger-button { border-radius: 6px; min-height: 40px; font-size: .75rem; box-shadow: none; white-space: normal; }
+.admin-primary-button { background: var(--rustic-red); border-color: var(--rustic-red); color: var(--rustic-on-dark); }
+.admin-primary-button:hover { background: var(--rustic-red-hover); box-shadow: none; transform: none; }
+.admin-secondary-button { background: var(--rustic-surface); color: var(--rustic-ink); border-color: var(--rustic-line); }
+.admin-secondary-button:hover { color: var(--rustic-leaf); border-color: var(--rustic-leaf); transform: none; }
+.admin-room-stats, .admin-s2-stats { gap: 16px; margin-bottom: 24px; }
+.admin-room-stats article, .admin-s2-stats article { position: relative; padding: 22px 24px; border-radius: 8px; border: 1px solid var(--rustic-line); background: var(--rustic-surface); box-shadow: none; }
+.admin-room-stats article::before, .admin-s2-stats article::before { content: ""; position: absolute; top: 22px; right: 22px; width: 8px; height: 8px; border-radius: 50%; background: var(--rustic-leaf); }
+.admin-room-stats article:nth-child(2)::before, .admin-s2-stats article:nth-child(2)::before { background: var(--rustic-red); }
+.admin-room-stats strong, .admin-s2-stats strong { font-family: "Montserrat", sans-serif; font-size: 2rem; font-weight: 600; color: var(--rustic-ink); margin: 8px 0 4px; }
+.admin-room-stats span, .admin-s2-stats span { color: var(--rustic-muted); font-size: .75rem; }
+.admin-room-stats small, .admin-s2-stats small { color: var(--rustic-muted); font-size: .68rem; }
+.admin-room-panel, .admin-room-form-card, .admin-s2-form-card, .admin-s2-table-card, .admin-contact-preview, .admin-recruitment-edit-card, .admin-gallery-card { border: 1px solid var(--rustic-line); border-radius: 8px; background: var(--rustic-surface); box-shadow: var(--rustic-shadow); }
+.admin-room-toolbar { padding: 18px 20px; border-bottom-color: var(--rustic-line); }
+.admin-room-search { min-width: 0; background: var(--rustic-paper); border-color: var(--rustic-line); border-radius: 6px; }
+.admin-room-app input, .admin-room-app select, .admin-room-app textarea { color: var(--rustic-ink); font-family: "Montserrat", sans-serif; font-size: .78rem; border-color: var(--rustic-line); border-radius: 6px; }
+.admin-room-app input::placeholder, .admin-room-app textarea::placeholder { color: var(--rustic-muted); opacity: 1; }
+.admin-room-app :is(input, select, textarea):focus-visible { outline-color: var(--rustic-leaf); }
+.admin-room-table, .admin-s2-table { font-family: "Montserrat", sans-serif; font-size: .78rem; }
+.admin-room-table th, .admin-s2-table th { padding-block: 14px; background: var(--rustic-paper); color: var(--rustic-muted); font-size: .65rem; letter-spacing: 0; }
+.admin-room-table td, .admin-s2-table td { padding-block: 16px; color: var(--rustic-ink); border-bottom-color: var(--rustic-line); }
+.admin-room-table tbody tr:hover, .admin-s2-table tbody tr:hover { background: var(--rustic-leaf-soft); }
+.admin-room-empty { padding: 48px 20px; color: var(--rustic-muted); font-size: .78rem; }
+.admin-room-empty strong { color: var(--rustic-ink); font-size: .88rem; }
+.admin-room-app :is(.admin-room-form-heading, .admin-s2-section-heading) h2 { font-size: 1.35rem; letter-spacing: 0; }
+.admin-revenue-tab.active, .admin-login-submit, .admin-room-image-picker input[type="file"]::file-selector-button { color: var(--rustic-on-dark); }
+.admin-mobile-menu { display: none; }
+@media (max-width: 1050px) {
+  .admin-room-app { grid-template-columns: 240px minmax(0, 1fr); }
+  .admin-room-sidebar { width: 240px; padding-inline: 12px; }
+  .admin-room-main { padding-inline: 24px; }
+}
+@media (max-width: 760px) {
+  .admin-room-app { display: block; }
+  .admin-room-sidebar { position: relative; width: 100%; height: auto; padding: 16px; border-right: 0; border-bottom: 1px solid var(--rustic-line); }
+  .admin-room-brand { padding: 0; border-bottom: 0; padding-right: 48px; }
+  .admin-mobile-menu { display: inline-flex; position: absolute; right: 16px; top: 20px; color: var(--rustic-ink); }
+  .admin-room-nav { display: none; }
+  .admin-room-nav.is-open { display: grid; grid-template-columns: 1fr; margin-bottom: 12px; }
+  .admin-room-nav.is-open p { display: block; }
+  .admin-room-logout { display: none; }
+  .admin-room-sidebar:has(.is-open) .admin-room-logout { display: flex; }
+  .admin-room-main { padding: 0 16px 40px; }
+  .admin-workspace-bar { min-height: 62px; margin-bottom: 20px; font-size: .65rem; gap: 10px; flex-wrap: wrap; }
+  .admin-workspace-user strong { max-width: 140px; overflow-wrap: anywhere; font-size: .65rem; }
+  .admin-room-topbar { align-items: flex-start; gap: 16px; }
+  .admin-room-topbar h1 { font-size: 1.65rem; }
+  .admin-room-stats, .admin-s2-stats { grid-template-columns: 1fr; gap: 10px; }
+  .admin-room-stats article, .admin-s2-stats article { padding: 16px 20px; }
+  .admin-room-stats strong, .admin-s2-stats strong { font-size: 1.6rem; }
+  .admin-room-toolbar { padding: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .admin-room-app *, .admin-room-app *::before, .admin-room-app *::after { transition: none; }
+}
+
+/* Readable everyday controls, with serif reserved for page titles. */
+.admin-room-app { font-size: .9375rem; }
+.admin-room-brand strong { font-size: .9375rem; }
+.admin-room-brand small { font-size: .75rem; }
+.admin-room-nav { gap: 3px; margin-block: 12px; }
+.admin-room-nav p { margin: 12px 12px 4px; font-size: .6875rem; font-weight: 600; }
+.admin-room-nav a { font-size: .8125rem; color: var(--rustic-ink); min-height: 39px; padding-block: 8px; }
+.admin-room-nav a.active { color: var(--rustic-leaf); }
+.admin-website-links { margin-top: 14px; border-top: 1px solid var(--rustic-line); padding-top: 12px; }
+.admin-website-links summary { display: flex; align-items: center; justify-content: space-between; cursor: pointer; padding: 8px 12px; font-size: .8125rem; color: var(--rustic-muted); list-style: none; }
+.admin-website-links summary::-webkit-details-marker { display: none; }
+.admin-website-links summary svg { width: 16px; height: 16px; }
+.admin-room-topbar > div:first-child > p:last-child { font-size: .875rem; }
+.admin-workspace-bar, .admin-workspace-user strong { font-size: .8125rem; }
+.admin-room-app :is(input, select, textarea),
+.admin-primary-button, .admin-secondary-button, .admin-danger-button,
+.admin-room-table, .admin-s2-table { font-size: .875rem; }
+.admin-room-table th, .admin-s2-table th { font-size: .75rem; font-weight: 600; color: var(--rustic-ink); }
+.admin-room-app :is(.admin-room-form, .admin-s2-form, .admin-menu-form, .admin-contact-form) label > span { font-family: "Montserrat", sans-serif; font-weight: 600; font-size: .8125rem; color: var(--rustic-ink); }
+.admin-room-app :is(.admin-room-form-heading, .admin-s2-section-heading) h2,
+.admin-room-modal h2, .admin-menu-category-summary h2 { font-family: "Montserrat", sans-serif; font-weight: 600; font-size: 1.125rem; }
+.admin-room-cell strong { font-size: .9375rem; }
+.admin-room-cell span, .admin-s2-table td small { color: var(--rustic-muted); font-size: .8125rem; }
+.admin-room-empty { font-size: .875rem; }
+.admin-room-empty strong { font-size: 1rem; }
+.admin-room-form-notice.error, .admin-room-booking-message.error, .admin-room-booking-modal-error, .admin-table-booking-message.is-error, .admin-room-app .booking-form-error { color: var(--rustic-red-hover); background: var(--rustic-paper); border-color: var(--rustic-line); font-family: "Montserrat", sans-serif; font-size: .875rem; overflow-wrap: anywhere; }
+.admin-menu-category-panel { margin-bottom: 18px; padding: 0; border: 0; border-bottom: 1px solid var(--rustic-line); border-radius: 0; background: transparent; }
+.admin-menu-category-summary { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 0; cursor: pointer; list-style: none; }
+.admin-menu-category-summary::-webkit-details-marker { display: none; }
+.admin-menu-category-summary h2 { display: flex; align-items: center; gap: 10px; color: var(--rustic-ink); margin: 0; }
+.admin-menu-category-summary h2 span { font-size: .75rem; color: var(--rustic-muted); font-weight: 500; }
+.admin-menu-category-summary > span { display: flex; align-items: center; gap: 8px; color: var(--rustic-leaf); font-size: .8125rem; }
+.admin-menu-category-summary svg { width: 16px; height: 16px; transition: transform .2s; }
+.admin-menu-category-panel[open] .admin-menu-category-summary svg { transform: rotate(180deg); }
+.admin-menu-category-panel[open] { padding-bottom: 18px; }
+.admin-menu-category-form { margin-top: 0; }
+.admin-menu-category-form input { background: var(--rustic-surface); }
+.admin-menu-category-list > div { min-width: 0; border-color: var(--rustic-line); border-radius: 6px; background: var(--rustic-surface); }
+.admin-menu-category-content strong { color: var(--rustic-ink); font-size: .8125rem; }
+.admin-menu-category-content small { color: var(--rustic-muted); font-size: .75rem; }
+.admin-menu-category-list > p { font-size: .8125rem; color: var(--rustic-muted); }
+.admin-menu-category-edit { color: var(--rustic-leaf); background: var(--rustic-leaf-soft); }
+.admin-menu-category-delete { color: var(--rustic-red); background: var(--rustic-paper); }
+.admin-menu-price { font-weight: 600; white-space: nowrap; }
+.admin-menu-table .admin-room-cell img { width: 64px; height: 64px; object-fit: cover; border-radius: 6px; flex-shrink: 0; }
+.admin-menu-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 48px 16px; text-align: center; white-space: normal; }
+.admin-menu-empty > svg { width: 28px; height: 28px; color: var(--rustic-leaf); }
+.admin-menu-empty strong { font-size: 1rem; color: var(--rustic-ink); }
+.admin-menu-empty p { max-width: 420px; color: var(--rustic-muted); margin: 0; font-size: .875rem; }
+.admin-menu-table:has(.admin-menu-empty) { min-width: 0; }
+.admin-room-app summary:focus-visible { outline: 2px solid var(--rustic-leaf); outline-offset: 4px; }
+@media (max-width: 760px) {
+  .admin-menu-category-summary { align-items: flex-start; }
+  .admin-menu-category-summary h2 { font-size: .9375rem; }
+  .admin-menu-category-summary > span { font-size: .75rem; }
+}

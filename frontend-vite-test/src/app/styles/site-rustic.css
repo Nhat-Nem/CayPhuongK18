@@ -1,0 +1,130 @@
+/* Rustic look for every customer page (inside Shell's <main class="rustic-site">). Home adds .rustic-home on top. */
+.rustic-site { background: #fbf6ec; color: #3b2c22; }
+.rustic-site h1, .rustic-site h2, .rustic-site h3 { font-family: "Source Serif 4", Georgia, serif; letter-spacing: -.01em; }
+.rustic-site h2, .rustic-site h3 { color: #4a3222; }
+.rustic-site .eyebrow { color: #b2412b; letter-spacing: .14em; }
+.rustic-site .section.white, .rustic-site .card { background: #fffdf7; }
+.rustic-site .section.olive { background: #e7ead6; }
+.rustic-site .card { border: 1px solid #8b6b4a2e; }
+.rustic-site .button-link, .rustic-site button[type="submit"], .rustic-site .primary-button, .rustic-site .btn-primary {
+  background: #b2412b; color: #fff8ee; border-color: #b2412b; border-radius: 999px;
+}
+.rustic-site .button-link:hover, .rustic-site button[type="submit"]:hover, .rustic-site .primary-button:hover, .rustic-site .btn-primary:hover { background: #8f3220; }
+.rustic-site a:not([class]) { color: #8f3220; }
+.rustic-site input, .rustic-site select, .rustic-site textarea { background: #fffdf7; border-color: #8b6b4a55; }
+.rustic-site input:focus, .rustic-site select:focus, .rustic-site textarea:focus { border-color: #b2412b; outline-color: #b2412b; }
+.rustic-site .page-hero::after, .rustic-site .hero::after { background: linear-gradient(180deg, #2a1c1240, #2a1c1299); }
+.rustic-site .career-data-notice, .rustic-site .offers-empty { background: #fffdf7; border: 1px dashed #8b6b4a66; color: #5c4634; }
+.rustic-site .experience-dots button.active, .rustic-site .testimonial-dots button.active { background: #b2412b; }
+.rustic-site .menu-identity, .rustic-site .careers-cta { background: #4a3222; }
+.rustic-site button.active, .rustic-site label.active { background: #b2412b; border-color: #b2412b; color: #fff8ee; }
+.rustic-site .contact-action { color: #8f3220; border-color: #8f322066; }
+.rustic-site a strong, .rustic-site .contact-action strong { color: inherit; }
+.rustic-site .not-found-code { color: #b2412b; }
+.rustic-site .not-found-secondary { color: #4a3222; border-color: #4a3222; }
+.rustic-site a:not([class]), .rustic-site a:not([class]) strong { color: #4a3222; }
+.rustic-site button.active { background: #4a3222 !important; border-color: #4a3222 !important; color: #fff8ee !important; }
+.rustic-site a[class=""], .rustic-site a[class=""] strong, .rustic-site strong[class=""] { color: #4a3222; }
+.rustic-site .dish-card::after { background: linear-gradient(90deg, #b2412b, #70463a, #915c37); }
+.rustic-site .contact-form-card::before { background: linear-gradient(90deg, #b2412b 0 33.33%, #70463a 33.33% 66.66%, #a8b89a 66.66%); }
+.rustic-site .contact-action a, .rustic-site .contact-action strong, .rustic-site a, .rustic-site .response-note strong, .rustic-site .offers-empty strong { color: #4a3222; }
+.rustic-site .button-link, .rustic-site .header-booking { color: #fff8ee; }
+.rustic-site .contact-method div > a, .rustic-site .contact-method div > strong { color: #4a3222 !important; }
+.rustic-site .contact-method .contact-action {
+  background: var(--rustic-button-wood);
+  border-color: var(--rustic-button-wood);
+  color: var(--rustic-on-dark);
+  transition: background .2s, border-color .2s;
+}
+.rustic-site .contact-method .contact-action:is(:hover, :focus-visible, :active) {
+  background: var(--rustic-button-orange);
+  border-color: var(--rustic-button-orange);
+  color: var(--rustic-on-dark);
+}
+.rustic-site .contact-method div > a:is(:hover, :focus-visible, :active) {
+  color: var(--rustic-button-orange) !important;
+}
+.rustic-site .contact-method a:focus-visible {
+  outline: 2px solid var(--rustic-button-orange);
+  outline-offset: 4px;
+}
+
+/* Page banners: edge-to-edge photos with sentence-case serif titles. */
+.rustic-site { background-color: #fbf6ec; }
+.rustic-site > .hero:not(.home-hero), .rustic-site .hero:not(.home-hero) {
+  min-height: clamp(260px, 30vw, 380px); margin: 0;
+  border-radius: 0; overflow: hidden; box-shadow: none; border: 0; outline: 0;
+}
+.rustic-site .hero:not(.home-hero) .hero-overlay { background: linear-gradient(180deg, #2a1c1230 0%, #2a1c12a6 100%); }
+.rustic-site .hero:not(.home-hero) h1 { text-transform: none; font-size: clamp(2.4rem, 5vw, 4.2rem); font-weight: 600; letter-spacing: -.015em; color: #fff8ee; margin: 6px 0; }
+.rustic-site .rs-kicker { display: inline-block; color: #ffd9a8; font-family: "Montserrat", sans-serif; font-size: .78rem; letter-spacing: .18em; text-transform: uppercase; }
+.rustic-site .hero:not(.home-hero) p { color: #f5e9d6; max-width: 680px; margin-inline: auto; }
+
+/* Sections line up with the header/footer gutter and alternate warm tones. */
+.rustic-site > section, .rustic-site > div > section { padding-inline: var(--page-gutter); }
+.rustic-site .section.sage, .rustic-site .section.olive { background: #e7ead6; }
+.rustic-site .section.centered { background: #f3ead8; }
+.rustic-site section + section { border-top: 1px dashed #8b6b4a33; }
+.rustic-site .card, .rustic-site .room-card, .rustic-site .offer-card, .rustic-site .contact-info, .rustic-site .contact-form-card, .rustic-site .career-card {
+  border-radius: 18px; box-shadow: 0 14px 32px -24px #3b2c22aa;
+}
+.rustic-site .eyebrow::before { background: #b2412b; }
+
+/* Text over photos / dark panels stays light and readable. */
+.rustic-site .story-closing > img { filter: brightness(.5) saturate(.9); }
+.rustic-site .story-closing > div::before { content: ""; position: absolute; inset: -40px -60px; z-index: -1; background: radial-gradient(ellipse at center, #1e140cb8 0%, #1e140c66 55%, transparent 78%); }
+.rustic-site .story-closing h2, .rustic-site .menu-identity h2, .rustic-site .careers-cta h2, .rustic-site .careers-cta h3 { color: #fff8ee; text-shadow: 0 2px 18px #000a; }
+.rustic-site .story-closing .eyebrow, .rustic-site .careers-cta .eyebrow { color: #ffd9a8; text-shadow: 0 1px 10px #000c; }
+.rustic-site .story-closing p, .rustic-site .careers-cta p { color: #fbf1e0; text-shadow: 0 1px 10px #000c; }
+.rustic-site .story-closing .button-link { background: #b2412b; color: #fff8ee; }
+
+/* Unframed customer pages; preserve the approved home presentation. */
+.rustic-site:not(:has(.rustic-home)) .hero:not(.home-hero) {
+  border: 0; outline: 0; box-shadow: none; border-radius: 0;
+  margin: 0;
+}
+.rustic-site:not(:has(.rustic-home)) section + section { border-top: 0; }
+.rustic-site:not(:has(.rustic-home)) :is(.career-data-notice, .offers-empty) { border: 0; }
+body:has(.rustic-site:not(:has(.rustic-home))) .site-header { box-shadow: none; border-bottom: 0; }
+.rustic-site .menu-reservation-note > a,
+.rustic-site .menu-reservation-note > a span {
+  color: var(--rustic-on-dark);
+}
+.rustic-site .menu-reservation-note > a { background: var(--rustic-red); border-radius: 6px; text-transform: none; font-size: .85rem; }
+.rustic-site .menu-reservation-note > a:hover { background: var(--rustic-red-hover); }
+.rustic-site :is(.menu-identity, .careers-cta, .story-closing) :is(.eyebrow, .script, p, strong, a:not(.button-link)) { color: var(--rustic-on-dark); }
+.rustic-site .hero:not(.home-hero) :is(h1, p, .hero-kicker) { color: var(--rustic-on-dark); }
+.rustic-site .hero:not(.home-hero) .hero-overlay { background: linear-gradient(180deg, color-mix(in oklab, var(--rustic-ink) 28%, transparent), var(--rustic-photo-shade)); }
+.rustic-site:not(:has(.rustic-home)) :is(.story-opening-image, .menu-identity-image) { min-height: 0; aspect-ratio: 1 / 1; align-self: center; }
+.rustic-site:not(:has(.rustic-home)) :is(.story-opening-image, .menu-identity-image) > img { display: block; position: absolute; inset: 0; }
+@media (max-width: 760px) {
+  .rustic-site:not(:has(.rustic-home)) :is(.story-opening-image, .menu-identity-image) { width: 100%; aspect-ratio: 4 / 3; }
+}
+
+/* Let the menu introduction use the full shared right gutter. */
+.rustic-site .menu-identity-copy {
+  padding-right: 0;
+}
+
+.rustic-site .menu-identity-copy h2 {
+  max-width: none;
+}
+
+.rustic-site .menu-identity-copy > .script {
+  font-size: clamp(3rem, 4vw, 4.2rem);
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+  .rustic-site .menu-identity-copy {
+    padding-right: var(--page-gutter);
+  }
+
+  .rustic-site .menu-identity-copy > .script {
+    font-size: clamp(2.8rem, 9vw, 3.6rem);
+    white-space: normal;
+    text-wrap: balance;
+  }
+}

@@ -1,0 +1,179 @@
+.admin-menu-table .admin-room-cell { min-width: 330px; }
+.admin-menu-table .admin-room-cell span {
+  max-width: 360px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* Keep the add/edit dish dialog compact without showing a tiny inner scrollbar.
+   Desktop can still scroll if content exceeds the viewport; the scrollbar is hidden.
+   On mobile, the backdrop owns vertical scrolling instead of the dialog. */
+.admin-menu-modal:not(.admin-menu-category-modal) {
+  width: min(100%, 680px);
+  max-height: calc(100vh - 40px);
+  max-height: calc(100dvh - 40px);
+  overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.admin-menu-modal:not(.admin-menu-category-modal)::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+@media (max-width: 760px) {
+  .admin-menu-modal:not(.admin-menu-category-modal) {
+    max-height: none;
+    overflow: visible;
+  }
+}
+.admin-menu-form { margin-top: 20px; }
+.admin-menu-form label { display: grid; gap: 7px; }
+.admin-menu-form label > span { color: #4d555d; font-family: "Montserrat:Medium", sans-serif; font-size: .74rem; }
+.admin-menu-form label > small { color: #999ea2; font-size: .68rem; }
+.admin-menu-form input,
+.admin-menu-form select,
+.admin-menu-form textarea {
+  width: 100%;
+  border: 1px solid #d8d9d5;
+  border-radius: 9px;
+  background: #fcfcfa;
+  color: #323a43;
+  outline: 0;
+}
+.admin-menu-form input,
+.admin-menu-form select { min-height: 44px; padding: 0 12px; }
+.admin-menu-form input[type="file"] { padding: 9px 12px; }
+.admin-menu-form textarea { min-height: 105px; padding: 12px; resize: vertical; }
+.admin-menu-preview { width: 100%; max-height: 210px; border-radius: 10px; object-fit: cover; }
+
+
+.admin-menu-category-panel {
+  margin-bottom: 22px;
+  padding: 22px;
+  border: 1px solid #e1e1dc;
+  border-radius: 14px;
+  background: #fff;
+}
+.admin-menu-category-form {
+  display: grid;
+  grid-template-columns: minmax(180px, .8fr) minmax(220px, 1.4fr) auto;
+  gap: 10px;
+  margin-top: 16px;
+}
+.admin-menu-category-form input {
+  min-height: 42px;
+  padding: 0 12px;
+  border: 1px solid #d8d9d5;
+  border-radius: 8px;
+  background: #fcfcfa;
+}
+.admin-menu-category-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 15px;
+}
+.admin-menu-category-list > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 170px;
+  padding: 9px 10px;
+  border: 1px solid #e0e2df;
+  border-radius: 9px;
+  background: #fafbf9;
+}
+.admin-menu-category-content {
+  display: grid;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+.admin-menu-category-content strong { color: #193d6b; font-size: .76rem; }
+.admin-menu-category-content small {
+  max-width: 210px;
+  overflow: hidden;
+  color: #8d9295;
+  font-size: .64rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.admin-menu-category-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.admin-menu-category-actions button {
+  display: grid;
+  place-items: center;
+  width: 29px;
+  height: 29px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: .95rem;
+  line-height: 1;
+  transition: transform .18s ease, filter .18s ease;
+}
+.admin-menu-category-actions button:hover {
+  transform: translateY(-1px);
+  filter: brightness(.97);
+}
+.admin-menu-category-actions button:focus-visible {
+  outline: 2px solid #23487a;
+  outline-offset: 2px;
+}
+.admin-menu-category-edit {
+  background: #e7edf5;
+  color: #23487a;
+}
+.admin-menu-category-delete {
+  background: #f4e7e4;
+  color: #8a3f35;
+}
+.admin-menu-category-modal {
+  width: min(100%, 560px);
+}
+.admin-menu-category-modal h2 {
+  margin-bottom: 8px;
+}
+@media (max-width: 850px) {
+  .admin-menu-category-form { grid-template-columns: 1fr; }
+}
+
+
+/* File picker custom button for menu images */
+.admin-menu-image-upload-field {
+  display: grid;
+  justify-items: start;
+  align-content: start;
+  gap: 9px;
+}
+.admin-menu-image-upload-label {
+  color: #4d555d;
+  font-family: "Montserrat:Medium", sans-serif;
+  font-size: .74rem;
+}
+.admin-menu-hidden-file-input {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+.admin-menu-upload-button {
+  min-height: 42px;
+}
+.admin-menu-image-upload-field > small {
+  color: #858b90;
+  font-size: .72rem;
+  line-height: 1.5;
+}
