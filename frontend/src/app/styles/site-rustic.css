@@ -100,3 +100,31 @@ body:has(.rustic-site:not(:has(.rustic-home))) .site-header { box-shadow: none; 
 @media (max-width: 760px) {
   .rustic-site:not(:has(.rustic-home)) :is(.story-opening-image, .menu-identity-image) { width: 100%; aspect-ratio: 4 / 3; }
 }
+
+/* Let the menu introduction use the full shared right gutter. */
+.rustic-site .menu-identity-copy {
+  padding-right: 0;
+}
+
+.rustic-site .menu-identity-copy h2 {
+  max-width: none;
+}
+
+.rustic-site .menu-identity-copy > .script {
+  font-size: clamp(3rem, 4vw, 4.2rem);
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+  .rustic-site .menu-identity-copy {
+    padding-right: var(--page-gutter);
+  }
+
+  .rustic-site .menu-identity-copy > .script {
+    font-size: clamp(2.8rem, 9vw, 3.6rem);
+    white-space: normal;
+    text-wrap: balance;
+  }
+}
