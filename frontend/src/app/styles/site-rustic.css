@@ -1,6 +1,6 @@
 /* Rustic look for every customer page (inside Shell's <main class="rustic-site">). Home adds .rustic-home on top. */
 .rustic-site { background: #fbf6ec; color: #3b2c22; }
-.rustic-site h1, .rustic-site h2, .rustic-site h3 { font-family: "Source Serif 4", Georgia, serif; letter-spacing: -.01em; }
+.rustic-site h1, .rustic-site h2, .rustic-site h3 { font-family: "Source Serif 4:SemiBold", Georgia, serif; font-weight: 600; letter-spacing: normal; font-kerning: normal; }
 .rustic-site h2, .rustic-site h3 { color: #4a3222; }
 .rustic-site .eyebrow { color: #b2412b; letter-spacing: .14em; }
 .rustic-site .section.white, .rustic-site .card { background: #fffdf7; }

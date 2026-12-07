@@ -21,7 +21,7 @@ export default function SocialRail() {
 
   useEffect(() => {
     const refresh = () => {
-      void getContactSettings().then(setContact)
+      void getContactSettings().then(setContact).catch(() => undefined)
     }
 
     refresh()

@@ -9,8 +9,8 @@
 @source "../src";
 @import "tw-animate-css";
 /* Original Cây Phượng K18 site styles */
-@import "./app/styles/fonts.css";
 @import "./app/styles/prototype-original.css";
+@import "./app/styles/fonts.css";
 @import "./app/styles/prototype-compat.css";
 @import "./app/styles/pages/booking.css";
 @import "./app/styles/pages/admin-login.css";

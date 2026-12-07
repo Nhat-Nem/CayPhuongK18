@@ -427,7 +427,7 @@ export default function AdminWalkInPage() {
               name="phone"
               type="tel"
               maxLength={15}
-              pattern="[0-9 +().-]{9,15}"
+              pattern="[0-9 +\(\)\-.]{9,15}"
               placeholder="09xx xxx xxx"
             />
           </label>
