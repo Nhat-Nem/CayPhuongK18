@@ -296,7 +296,7 @@ export default function AdminOrdersPage() {
         setError(err.message || "Không thể tải thực đơn.")
       })
       .finally(() => setLoadingMenu(false))
-  }, [])
+  }, [isAdmin])
 
   const employeesById = useMemo(
     () => new Map(staffUsers.map((user) => [String(user.id), user] as const)),

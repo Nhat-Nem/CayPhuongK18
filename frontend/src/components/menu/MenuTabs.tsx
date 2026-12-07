@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react"
+import { useCallback, useEffect, useMemo, useState } from "react"
 import DishCard from "@/components/menu/DishCard"
 import {
   getMenuCategories,
@@ -17,7 +17,7 @@ export default function MenuTabs() {
   const [error, setError] = useState("")
   const [showAllMobileCategories, setShowAllMobileCategories] = useState(false)
 
-  const refresh = async () => {
+  const refresh = useCallback(async () => {
     setLoading(true)
     setError("")
 
@@ -45,22 +45,24 @@ export default function MenuTabs() {
       )
       setCategories(categoryRows)
 
-      if (tab !== "all" && !categoryRows.some((category) => category.id === tab)) {
-        setTab("all")
-      }
+      setTab((currentTab) =>
+        currentTab !== "all" && !categoryRows.some((category) => category.id === currentTab)
+          ? "all"
+          : currentTab,
+      )
     } catch (err) {
       setError(err instanceof Error ? err.message : "Không thể tải thực đơn.")
     } finally {
       setLoading(false)
     }
-  }
+  }, [])
 
   useEffect(() => {
     void refresh()
     const handleUpdate = () => void refresh()
     window.addEventListener(MENU_UPDATED_EVENT, handleUpdate)
     return () => window.removeEventListener(MENU_UPDATED_EVENT, handleUpdate)
-  }, [])
+  }, [refresh])
 
   const visibleDishes = useMemo(() => {
     // Bỏ dấu để khách gõ "ga" vẫn ra "Gà".

@@ -35,9 +35,17 @@ function mapContact(row: ContactApiRecord): ContactSettings {
  * Backend:
  * GET /api/v1/contact
  */
-export async function getContactSettings(): Promise<ContactSettings> {
-  const row = await apiRequest<ContactApiRecord>("/api/v1/contact")
-  return mapContact(row)
+// Chân trang, nút gọi nhanh, thanh mạng xã hội và trang Liên hệ cùng đọc một lần gọi API.
+let contactRequest: Promise<ContactSettings> | null = null
+
+export function getContactSettings(): Promise<ContactSettings> {
+  contactRequest ??= apiRequest<ContactApiRecord>("/api/v1/contact")
+    .then(mapContact)
+    .catch((error: unknown) => {
+      contactRequest = null
+      throw error
+    })
+  return contactRequest
 }
 
 /**
@@ -61,6 +69,7 @@ export async function updateContactSettings(
   })
 
   const saved = mapContact(row)
+  contactRequest = Promise.resolve(saved)
 
   window.dispatchEvent(
     new CustomEvent(CONTACT_UPDATED_EVENT, {

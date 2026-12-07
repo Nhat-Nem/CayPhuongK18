@@ -2,11 +2,11 @@
 .rustic-home {
   --rh-paper: #f5ecdb; --rh-paper-2: #ede0c6; --rh-wood: #4a3222; --rh-ink: #3b2c22;
   --rh-red: #b2412b; --rh-red-dark: #8f3220; --rh-leaf: #55643a; --rh-muted: #6f5f50;
-  --rh-serif: "Source Serif 4", Georgia, serif; --rh-sans: "Montserrat", system-ui, sans-serif;
+  --rh-serif: "Source Serif 4:Regular", Georgia, serif; --rh-sans: "Montserrat", system-ui, sans-serif;
   background: var(--rh-paper); color: var(--rh-ink);
   background-image: radial-gradient(#8b6b4a14 1px, transparent 1px); background-size: 6px 6px;
 }
-.rustic-home h1, .rustic-home h2, .rustic-home h3 { font-family: var(--rh-serif); color: var(--rh-wood); font-weight: 600; text-transform: none; }
+.rustic-home h1, .rustic-home h2, .rustic-home h3 { font-family: "Source Serif 4:SemiBold", Georgia, serif; color: var(--rh-wood); font-weight: 600; letter-spacing: normal; font-kerning: normal; text-transform: none; }
 .rustic-home .eyebrow, .rh-kicker { font-family: var(--rh-sans); color: var(--rh-red); font-weight: 600; letter-spacing: .18em; font-size: .72rem; text-transform: uppercase; display: inline-flex; align-items: center; gap: 10px; }
 .rustic-home .eyebrow::before, .rh-kicker::before { content: ""; width: 26px; height: 2px; background: currentColor; border-radius: 2px; }
 .rustic-home .centered .eyebrow, .rustic-home .bestseller-heading .eyebrow { justify-content: center; }
@@ -117,7 +117,7 @@ body:has(.rustic-site) .footer-brand h2, body:has(.rustic-site) .footer-column h
 body:has(.rustic-site) .footer-brand p, body:has(.rustic-site) .footer-brand span, body:has(.rustic-site) .footer-contact p,
 body:has(.rustic-site) .footer-column a, body:has(.rustic-site) .footer-contact a, body:has(.rustic-site) .footer-bottom > p, body:has(.rustic-site) .footer-social > span { color: #e6d6bd; }
 body:has(.rustic-site) .footer-column a:hover, body:has(.rustic-site) .footer-contact a:hover { color: #fff; }
-body:has(.rustic-site) .footer-contact a[href^="tel"] { color: #fff; font-family: "Source Serif 4", Georgia, serif; font-size: 1.35rem; font-weight: 600; }
+body:has(.rustic-site) .footer-contact a[href^="tel"] { color: #fff; font-family: "Source Serif 4:Medium", Georgia, serif; font-size: 1.35rem; font-weight: 500; }
 body:has(.rustic-site) .footer-logo-wrap { background: #fffaf0; border-color: #f0e3cc44; }
 body:has(.rustic-site) .footer-bottom { border-top-color: #f0e3cc26; }
 body:has(.rustic-site) .footer-social a { background: #fffaf0; border-color: #f0e3cc55; }

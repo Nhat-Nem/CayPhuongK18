@@ -5,7 +5,7 @@ import { CONTACT_UPDATED_EVENT, defaultContactSettings, getContactSettings, getP
 export default function QuickPhone() {
   const [contact, setContact] = useState(defaultContactSettings)
   useEffect(() => {
-    const refresh = () => { void getContactSettings().then(setContact) }
+    const refresh = () => { void getContactSettings().then(setContact).catch(() => undefined) }
     refresh()
     window.addEventListener(CONTACT_UPDATED_EVENT, refresh)
     return () => window.removeEventListener(CONTACT_UPDATED_EVENT, refresh)

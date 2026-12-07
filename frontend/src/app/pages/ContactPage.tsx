@@ -57,7 +57,7 @@ export default function ContactPage() {
 
   useEffect(() => {
     const refresh = () => {
-      void getContactSettings().then(setContact)
+      void getContactSettings().then(setContact).catch(() => undefined)
     }
 
     refresh()
@@ -323,7 +323,7 @@ export default function ContactPage() {
                       name="phone"
                       type="tel"
                       autoComplete="tel"
-                      pattern="[0-9 +().-]{9,15}"
+                      pattern="[0-9 +\(\)\-.]{9,15}"
                       placeholder="Nhập số điện thoại"
                     />
                   </label>
