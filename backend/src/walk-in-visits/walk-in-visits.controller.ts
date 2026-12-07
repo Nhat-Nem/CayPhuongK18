@@ -1,6 +1,7 @@
-import { Body, Controller, Delete, Get, Param, ParseIntPipe, Patch, Post } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Param, ParseIntPipe, Patch, Post, Query } from '@nestjs/common';
 import { WalkInVisitsService } from './walk-in-visits.service';
 import { CreateWalkInVisitDto } from './dto/create-walk-in-visit.dto';
+import { QueryWalkInVisitDto } from './dto/query-walk-in-visit.dto';
 
 @Controller('walk-in-visits')
 export class WalkInVisitsController {
@@ -9,8 +10,8 @@ export class WalkInVisitsController {
     ) {}
 
     @Get()
-    findAll() {
-        return this.walkInService.findAll()
+    findAll(@Query() query: QueryWalkInVisitDto) {
+        return this.walkInService.findAll(query)
     }
 
     @Post()

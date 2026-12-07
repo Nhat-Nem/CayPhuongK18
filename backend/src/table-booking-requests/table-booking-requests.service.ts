@@ -5,6 +5,7 @@ import { Repository } from 'typeorm';
 import { CreateTableBookingRequestDto } from './dto/create-table-booking-request.dto';
 import { TableBookingLogger } from './table-booking-requests.logger';
 import { UpdateTableBookingStatusDto } from './dto/update-table-booking-status.dto';
+import { QueryTableBookingRequestDto } from './dto/query-table-booking-request.dto';
 
 @Injectable()
 export class TableBookingRequestsService {
@@ -23,12 +24,27 @@ export class TableBookingRequestsService {
     }
 
     // Lấy all booking
-    findAll() {
-        this.tableBookingLogger.log(`Get all table booking request at ${this.getCurrentTime()}`)
+    async findAll(query: QueryTableBookingRequestDto) {
+        const page = query.page || 1
+        const limit = Math.min(query.limit || 10, 100)
 
-        return this.tableBookingRequestRepository.find({
-            order: { createdAt: "DESC" }
+        const [items, total] = await this.tableBookingRequestRepository.findAndCount({
+            order: { createdAt: "DESC" },
+            skip: (page - 1) * limit,
+            take: limit
         })
+
+        return {
+            data: items,
+            meta: {
+                total,
+                page,
+                limit,
+                totalPages: Math.ceil(total / limit),
+                hasNextPage: page < Math.ceil(total / limit),
+                hasPreviousPage: page > 1
+            }
+        }
     }
 
     // Tạo Table Booking Request
@@ -37,9 +53,11 @@ export class TableBookingRequestsService {
             ...dto, status: TableBookingStatus.PENDING
         })
 
-        this.tableBookingLogger.log(`Create Table Booking Request successfully at ${this.getCurrentTime()}`)
+        const result = await this.tableBookingRequestRepository.save(request)
 
-        return this.tableBookingRequestRepository.save(request)
+        this.tableBookingLogger.log(`Create Table Booking Request ID ${result.id} successfully at ${this.getCurrentTime()}`)
+
+        return result
     }
 
     // update trang thai
@@ -52,10 +70,14 @@ export class TableBookingRequestsService {
             throw new NotFoundException("Table Booking Request Not Found")
         }
 
+        const oldStatus = request.status
+
         request.status = dto.status
 
-        this.tableBookingLogger.log(`Update Table Booking Request ${id} status to ${dto.status} at ${this.getCurrentTime()}`)
+        const result = await this.tableBookingRequestRepository.save(request)
 
-        return this.tableBookingRequestRepository.save(request)
+        this.tableBookingLogger.log(`Update Table Booking Request ID ${id} status from ${oldStatus} to ${dto.status} at ${this.getCurrentTime()}`)
+
+        return result
     }
 }

@@ -27,13 +27,25 @@ export class MenuItemsService {
   }
 
   // Tim het
-  async findAll() {
-    this.menuItemLogger.log(`Get all menu items successfully at ${this.getCurrentTime()}`)
-
-    return this.menuItemRepository.find({
+  async findAll(page: number = 1, limit: number = 10) {
+    const [items, total] = await this.menuItemRepository.findAndCount({
       relations: { category: true },
-      order: { createdAt: 'DESC' },
+      order: { createdAt: "DESC" },
+      skip: (page - 1) * limit,
+      take: limit
     });
+
+    return {
+      data: items,
+      meta: {
+        total, 
+        page, 
+        limit,
+        totalPages: Math.ceil(total / limit),
+        hasNextPage: page < Math.ceil(total / limit),
+        hasPreviousPage: page > 1
+      }
+    }
   }
 
   // Tim theo id
@@ -72,9 +84,11 @@ export class MenuItemsService {
       categoryId: category.id,
     });
 
-    this.menuItemLogger.log(`Create menu items successfully at ${this.getCurrentTime()}`)
+    const result = await this.menuItemRepository.save(item)
 
-    return this.menuItemRepository.save(item);
+    this.menuItemLogger.log(`Create menu items ID ${result.id} successfully at ${this.getCurrentTime()}`)
+
+    return result
   }
 
   // Sua
@@ -90,7 +104,8 @@ export class MenuItemsService {
         throw new BadRequestException('Category Not Found');
       }
 
-      item.categoryId = category.id;
+      item.category = category
+      item.categoryId = category.id
     }
 
     if (dto.name !== undefined) item.name = dto.name;
@@ -99,24 +114,58 @@ export class MenuItemsService {
     if (dto.ingredient !== undefined) item.ingredient = dto.ingredient;
     if (dto.image !== undefined) item.image = dto.image;
 
-    this.menuItemLogger.log(`Updaye menu item by id ${id} successfully at ${this.getCurrentTime()}`)
+    const result = await this.menuItemRepository.save(item)
 
-    return this.menuItemRepository.save(item);
+    this.menuItemLogger.log(`Update menu item ID ${id} successfully at ${this.getCurrentTime()}`)
+
+    return result
   }
 
   // Xoa
   async remove(id: string) {
-    const item = await this.findOne(id);
+    const item = await this.menuItemRepository.findOne({
+      where: { id },
+      withDeleted: true
+    });
 
-    this.menuItemLogger.log(`Delete menu item by id ${id} successfully at ${this.getCurrentTime()}`)
+   if (!item) {
+    throw new NotFoundException(`Menu Item Not Found`)
+   }
 
-    try {
-      await this.menuItemRepository.remove(item);
-      return { message: 'Delete menu item successfully' };
-    } catch {
-      throw new BadRequestException(
-        'Cannot delete a dish that is currently being used in an order or promotion.',
-      );
+   if (item.deletedAt) {
+    throw new BadRequestException(`Menu Item has already been deleted`)
+   }
+
+   await this.menuItemRepository.softDelete(id)
+
+   this.menuItemLogger.log(`Soft delete menu item ID ${id} successfully at ${this.getCurrentTime()}`)
+
+   return {
+      message: 'Delete menu item successfully'
+    };
+  }
+
+  // Restore
+  async restore(id: string) {
+    const item = await this.menuItemRepository.findOne({
+      where: { id },
+      withDeleted: true
+    })
+
+    if (!item) {
+      throw new NotFoundException(`Menu Items Not Found`)
+    }
+
+    if (!item.deletedAt) {
+      throw new BadRequestException(`Menu Items Not Found`)
+    }
+
+    await this.menuItemRepository.restore(id)
+
+    this.menuItemLogger.log(`Restore menu item ID ${id} successfully at ${this.getCurrentTime()}`)
+
+    return {
+      message: "Restore menu items successfully"
     }
   }
 }

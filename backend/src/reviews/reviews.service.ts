@@ -5,6 +5,7 @@ import { Review } from './entities/review.entity';
 import { Repository } from 'typeorm';
 import { CreateReviewDto } from './dto/create-review.dto';
 import { UpdateReviewFeatureDto } from './dto/update-review-featured.dto';
+import { QueryReviewDto } from './dto/query-review.dto';
 
 @Injectable()
 export class ReviewsService {
@@ -23,21 +24,38 @@ export class ReviewsService {
     }
 
     // Lay het
-    async findAll() {
-        this.reviewLogger.log(`Get all reviews successfully at ${this.getCurrentTime()}`)
+    async findAll(query: QueryReviewDto) {
+        const page = query.page || 1
+        const limit = Math.min(query.limit || 10, 100)
 
-        return this.reviewRepository.find({
-            order: { createdAt: "DESC" }
+        const [items, total] = await this.reviewRepository.findAndCount({
+            order: { createdAt: "DESC" },
+            skip: (page - 1) * limit,
+            take: limit
         })
+
+        return {
+            data: items,
+            meta: {
+                total, 
+                page, 
+                limit,
+                totalPages: Math.ceil(total / limit),
+                hasNextPage: page < Math.ceil(total / limit),
+                hasPreviousPage: page > 1
+            }
+        }
     }
 
     // Tao review
     async create(dto: CreateReviewDto) {
         const review = this.reviewRepository.create(dto)
 
-        this.reviewLogger.log(`Create review successfully at ${this.getCurrentTime()}`)
+        const result = await this.reviewRepository.save(review)
 
-        return this.reviewRepository.save(review)
+        this.reviewLogger.log(`Create review ID ${result.id} successfully at ${this.getCurrentTime()}`)
+
+        return result
     }
 
     // Xoa danh gia
@@ -52,7 +70,7 @@ export class ReviewsService {
 
         await this.reviewRepository.remove(review)
 
-        this.reviewLogger.log(`Delete review ${id} successfullt at ${this.getCurrentTime()}`)
+        this.reviewLogger.log(`Delete review ID ${id} successfullt at ${this.getCurrentTime()}`)
         
         return { message: "Xoa danh gia thanh cong" }
     }
@@ -67,11 +85,13 @@ export class ReviewsService {
             throw new NotFoundException("No reviews found")
         }
 
+        const oldStatus = review.isFeatured
+
         review.isFeatured = dto.isFeatured
 
-        await this.reviewRepository.save(review)
+        const result = await this.reviewRepository.save(review)
 
-        this.reviewLogger.log(`Update feature status of review ${id} successfully at ${this.getCurrentTime()}`)
+        this.reviewLogger.log(`Update feature status of review ID ${id} from ${oldStatus} to ${dto.isFeatured} successfully at ${this.getCurrentTime()}`)
         
         return review
     }

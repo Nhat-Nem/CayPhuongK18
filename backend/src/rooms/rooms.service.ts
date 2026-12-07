@@ -1,10 +1,11 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
 import { RoomsLogger } from './rooms.logger';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Room } from './entities/room.entity';
 import { Repository } from 'typeorm';
 import { CreateRoomDTO } from './dto/create-room.dto';
 import { UpdateRoomDTO } from './dto/update-room.dto';
+import { RoomStay, RoomStayStatus } from '../room-stays/entities/room-stay.entity';
 
 @Injectable()
 export class RoomsService {
@@ -24,8 +25,6 @@ export class RoomsService {
 
     // Lấy tất cả phòng
     async getAllRooms() {
-        // Log ra console -> LOG: Get all rooms...
-        this.roomsLogger.log(`Get all rooms at ${this.getCurrentTime()}`)
         return await this.roomRepository.find();
     }
 
@@ -37,9 +36,6 @@ export class RoomsService {
             throw new NotFoundException(`Room with id ${id} not found`)
         }
 
-        // Log ra console -> LOG: Get room 'id' ... 
-        this.roomsLogger.log(`Get room id ${id} successfully at ${this.getCurrentTime()}`)
-
         return room
     }
 
@@ -48,10 +44,12 @@ export class RoomsService {
     async createRoom(createRoomDto: CreateRoomDTO) {
         const room = this.roomRepository.create(createRoomDto)
 
-        // Log ra console -> LOG: Create room... 
-        this.roomsLogger.log(`Create room successfully at ${this.getCurrentTime()}`)
+        const result = await this.roomRepository.save(room)
 
-        return await this.roomRepository.save(room)
+        // Log ra console -> LOG: Create room... 
+        this.roomsLogger.log(`Create room ID ${result.id} successfully at ${this.getCurrentTime()}`)
+
+        return result
     }
 
     // Cập nhật phòng
@@ -70,7 +68,7 @@ export class RoomsService {
         const updatedRoom = await this.roomRepository.save(room);
 
         this.roomsLogger.log(
-            `Update room id ${id} successfully at ${this.getCurrentTime()}`
+            `Update room ID ${id} successfully at ${this.getCurrentTime()}`
         );
 
         return updatedRoom;
@@ -78,19 +76,60 @@ export class RoomsService {
 
     // Xóa phòng
     async deleteRoom(id: number) {
-        const room = await this.roomRepository.findOneBy({ id })
+        const room = await this.roomRepository.findOne({
+            where: { id },
+            withDeleted: true
+        })
 
         if (!room) {
             throw new NotFoundException(`Room with id ${id} not found`)
         }
 
-        await this.roomRepository.remove(room)
+        if (room.deletedAt) {
+            throw new BadRequestException(`Room has already been deleted`);
+        }
 
-        // Log ra console -> LOG: Delete room 'id' ... 
-        this.roomsLogger.log(`Delete room ${id} successfully at ${this.getCurrentTime()}`);
+        const activeStay = await this.roomRepository.manager
+            .getRepository(RoomStay)
+            .findOne({
+                where: {
+                    roomId: String(id),
+                    status: RoomStayStatus.CHECKED_IN
+                }
+            })
+
+        if (activeStay) {
+            throw new BadRequestException(`Cannot delete a room that is current occupied`)
+        }
+
+        await this.roomRepository.softDelete(id)
+        
+        this.roomsLogger.log(`Delete room ID ${id} successfully at ${this.getCurrentTime()}`);
 
         return {
             message: `Room with id ${id} deleted successfully`
         }
+    }
+
+    // Restore
+    async restoreRoom(id: number) {
+        const room = await this.roomRepository.findOne({
+            where: { id },
+            withDeleted: true
+        })
+
+        if (!room) {
+            throw new NotFoundException(`Room with id ${id} not found`)
+        }
+
+        if (!room.deletedAt) {
+            throw new BadRequestException(`Room is not deleted`)
+        }
+
+        await this.roomRepository.restore(id)
+
+        this.roomsLogger.log(`Restore ${id} successfully at ${this.getCurrentTime()}`)
+
+        return { message: `Room with id ${id} restored successfully` }
     }
 }

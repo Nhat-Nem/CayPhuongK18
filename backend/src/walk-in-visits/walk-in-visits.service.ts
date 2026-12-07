@@ -4,6 +4,7 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { WalkInVisit } from './entities/walk-in-visit.entity';
 import { Repository } from 'typeorm';
 import { CreateWalkInVisitDto } from './dto/create-walk-in-visit.dto';
+import { QueryWalkInVisitDto } from './dto/query-walk-in-visit.dto';
 
 @Injectable()
 export class WalkInVisitsService {
@@ -22,12 +23,27 @@ export class WalkInVisitsService {
     }
 
     // tim het
-    async findAll() {
-        this.walkInLogger.log(`GET all walk in visits at ${this.getCurrentTime()}`)
+    async findAll(query: QueryWalkInVisitDto) {
+        const page = query.page || 1
+        const limit = Math.min(query.limit || 10, 100)
 
-        return this.walkInVisitRepository.find({
-            order: {createdAt: "DESC"}
+        const [items, total] = await this.walkInVisitRepository.findAndCount({
+            order: { createdAt: "DESC" },
+            skip: (page - 1) * limit,
+            take: limit
         })
+
+        return {
+            deta: items,
+            meta: {
+                total, 
+                page,
+                limit, 
+                totalPages: Math.ceil(total / limit),
+                hasNextPage: page < Math.ceil(total / limit),
+                hasPreviousPage: page > 1
+            }
+        }
     }
 
     // update
@@ -45,12 +61,18 @@ export class WalkInVisitsService {
                 throw new BadRequestException("Trạng thái không hợp lệ")
             }
 
+            const oldStatus = visit.status
+
             visit.status = data.status
+
+            const result = await this.walkInVisitRepository.save(visit)
+
+            this.walkInLogger.log(`Update walk in visit ID ${id} status from ${oldStatus} to ${data.status} successfully at ${this.getCurrentTime()}`)
+
+            return result
         }
 
-        this.walkInLogger.log(`Update walk in visit successfully at ${this.getCurrentTime()}`)
-
-        return this.walkInVisitRepository.save(visit)
+        return visit
     }
 
     // xoa
@@ -61,7 +83,7 @@ export class WalkInVisitsService {
             throw new NotFoundException("Không tìm thấy lượt khách")
         }
 
-        this.walkInLogger.log(`Delete walk in visit successfully at ${this.getCurrentTime()}`)
+        this.walkInLogger.log(`Delete walk in visit ID ${id} successfully at ${this.getCurrentTime()}`)
 
         return { message: "Xoá thành công" }
     }
@@ -81,8 +103,10 @@ export class WalkInVisitsService {
             roomId: dto.serviceType === "ROOM" ? dto.roomId : null
         })
 
+        const result = await this.walkInVisitRepository.save(visit)
+
         this.walkInLogger.log(`Create Walk In Visit successfully at ${this.getCurrentTime()}`)
         
-        return this.walkInVisitRepository.save(visit)
+        return result
     }
 }

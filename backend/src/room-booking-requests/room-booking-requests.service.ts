@@ -5,6 +5,7 @@ import { Repository } from 'typeorm';
 import { CreateRoomBookingRequestDto } from './dto/create-room-booking-request.dto';
 import { RoomBookingLogger } from './room-booking-requests.logger';
 import { RoomBookingRequestStatus } from './dto/update-room-booking-request-status.dto';
+import { QueryRoomBookingRequestDto } from './dto/query-room-booking-request.dto';
 
 @Injectable()
 export class RoomBookingRequestsService {
@@ -23,12 +24,27 @@ export class RoomBookingRequestsService {
     }
 
     // Lay het
-    async findAll() {
-        this.roomBookingLogger.log(`Get all room booking request successfully at ${this.getCurrentTime()}`)
+    async findAll(query: QueryRoomBookingRequestDto) {
+        const page = query.page || 1
+        const limit = Math.min(query.limit || 10, 100)
 
-        return this.roomBookingRequestRepository.find({
-            order: { createdAt: "DESC" }
+        const [items, total] = await this.roomBookingRequestRepository.findAndCount({
+            order: { createdAt: "DESC" },
+            skip: (page - 1) * limit,
+            take: limit
         })
+
+        return {
+            data: items,
+            meta: {
+                total, 
+                page,
+                limit,
+                totalPages: Math.ceil(total / limit),
+                hasNextPage: page < Math.ceil(total / limit),
+                hasPreviousPage: page > 1
+            }
+        }
     }
 
     // Tao 
@@ -38,9 +54,11 @@ export class RoomBookingRequestsService {
             status: "PENDING"
         })
 
-        this.roomBookingLogger.log(`Create Room Booking Request successfully at ${this.getCurrentTime()}`)
+        const result = await this.roomBookingRequestRepository.save(request)
+
+        this.roomBookingLogger.log(`Create room booking request successfully at ${this.getCurrentTime()}`)
         
-        return this.roomBookingRequestRepository.save(request)
+        return result
     }
 
     // Cap nhat trang thai
@@ -62,7 +80,7 @@ export class RoomBookingRequestsService {
 
         const result = await this.roomBookingRequestRepository.save(request)
 
-        this.roomBookingLogger.log(`Update room booking request ${id} successfully at ${this.getCurrentTime()}`)
+        this.roomBookingLogger.log(`Update room booking request ${id} status to ${status} successfully at ${this.getCurrentTime()}`)
     
         return result
     }

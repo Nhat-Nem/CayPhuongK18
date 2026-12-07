@@ -1,4 +1,4 @@
-import { Controller, Get, Patch, Delete, Post, Body, Param, UseGuards } from '@nestjs/common';
+import { Controller, Get, Patch, Delete, Post, Body, Param, UseGuards, Query } from '@nestjs/common';
 import { OrdersService } from './orders.service';
 import { CreateOrderDto } from './dto/create-order.dto';
 import { AddOrderItemDto } from './dto/add-order-item.dto';
@@ -10,6 +10,8 @@ import { RolesGuard } from '../auth/guards/roles.guard';
 import { Roles } from '../auth/decorators/roles.decorator';
 import { UpdateOrderStatusDto } from './dto/update-order-status.dto';
 import { RecordOrderPaymentDto } from './dto/record-order-payment.dto';
+import { ApplyPromotionDto } from './dto/apply-promotion.dto';
+import { QueryOrdersDto } from './dto/query-orders.dto';
 
 @Controller('orders')
 export class OrdersController {
@@ -20,8 +22,8 @@ export class OrdersController {
     // Xem danh sách
     // GET /api/v1/orders
     @Get()
-    findAll() {
-        return this.ordersService.findAll()
+    findAll(@Query() query: QueryOrdersDto) {
+        return this.ordersService.findAll(query)
     }
 
     // Xem chi tiết một đơn hàng theo ID, bao gồm các món trong đơn
@@ -119,5 +121,31 @@ export class OrdersController {
         @Body() dto: RecordOrderPaymentDto 
     ) {
         return this.ordersService.recordPayment(id, dto)
+    }
+
+    // PATCH /api/v1/orders/:id/promotion
+    // Thêm promotion
+    @Patch(':id/promotion')
+    applyPromotion(
+        @Param('id') id: string,
+        @Body() dto: ApplyPromotionDto
+    ) { 
+        return this.ordersService.applyPromotion(id, dto)
+    }
+
+    // DELETE /api/v1/orders/:id/promotion
+    // Xoa promotion
+    @Delete(":id/promotion")
+    removePromotion(@Param('id') id: string) {
+        return this.ordersService.removePromotion(id)
+    }
+
+    // DELETE /api/v1/orders/:id
+    // Soft Delete đơn hàng
+    @Delete(":id")
+    @UseGuards(JwtAuthGuard, RolesGuard)
+    @Roles("ADMIN")
+    remove(@Param("id") id: string) {
+        return this.ordersService.remove(id)
     }
 }
