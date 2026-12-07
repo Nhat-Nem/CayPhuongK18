@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from "react"
-import { BedDouble, Utensils, ClipboardList, ChartNoAxesCombined, CalendarDays, ContactRound, Phone, Images, Star, BriefcaseBusiness, Tags, ArrowUpRight, LogOut, Menu, X, UserRound } from "lucide-react"
+import { BedDouble, Utensils, ClipboardList, ChartNoAxesCombined, CalendarDays, ContactRound, Phone, Images, Star, BriefcaseBusiness, Tags, ArrowUpRight, ChevronDown, LogOut, Menu, X, UserRound } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { routes } from "@/app/config/routes"
 import { getAuthenticatedUser, logoutAdmin } from "@/app/utils/adminAuth"
@@ -152,7 +152,7 @@ export default function AdminRoomLayout({
           )}
 
           <details className="admin-website-links">
-          <summary>Xem website <ArrowUpRight aria-hidden="true" /></summary>
+          <summary>Xem website <ChevronDown aria-hidden="true" /></summary>
           <a href={routes.rooms}>
             <ArrowUpRight aria-hidden="true" /> Xem trang phòng
           </a>

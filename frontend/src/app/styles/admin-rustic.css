@@ -470,6 +470,8 @@
 .admin-website-links summary { display: flex; align-items: center; justify-content: space-between; cursor: pointer; padding: 8px 12px; font-size: .8125rem; color: var(--rustic-muted); list-style: none; }
 .admin-website-links summary::-webkit-details-marker { display: none; }
 .admin-website-links summary svg { width: 16px; height: 16px; }
+.admin-website-links summary svg { transition: transform .2s; transform: rotate(180deg); }
+.admin-website-links[open] summary svg { transform: none; }
 .admin-room-topbar > div:first-child > p:last-child { font-size: .875rem; }
 .admin-workspace-bar, .admin-workspace-user strong { font-size: .8125rem; }
 .admin-room-app :is(input, select, textarea),
