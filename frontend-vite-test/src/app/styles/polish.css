@@ -1,0 +1,49 @@
+/* Site-wide visual polish layered over the original design. Loaded last. */
+:root { color: #4a4f52; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; }
+body { line-height: 1.65; }
+h1, h2, h3 { letter-spacing: -0.01em; text-wrap: balance; }
+p { text-wrap: pretty; }
+
+/* Shorter hero images so content shows sooner */
+.hero { min-height: clamp(340px, 38vw, 560px); }
+.home-hero { min-height: min(680px, calc(100dvh - 120px)); }
+.hero-overlay { background: linear-gradient(180deg, #11182740 0%, #11182766 55%, #111827a6 100%); }
+.hero h1 { letter-spacing: -0.02em; line-height: 1.08; text-shadow: 0 2px 18px #0000004d; }
+.hero p { text-shadow: 0 1px 10px #00000059; }
+.hero-actions a { border-radius: 999px; text-transform: none; font-size: .9rem; letter-spacing: .01em; }
+
+/* Calmer labels: less shouting uppercase */
+.eyebrow, .hero-kicker, .service-card-copy > span, .experience-slide-copy > span { letter-spacing: .14em; font-size: .74rem; }
+.button-link, .vietnamese-about-button, .header-booking, .service-card-copy strong { text-transform: none; letter-spacing: .01em; font-size: .85rem; }
+.button-link { padding: 11px 26px; border-radius: 999px; box-shadow: 0 8px 20px #23487a26; }
+.button-link:hover { transform: translateY(-1px); }
+
+/* Tighter, more even vertical rhythm */
+.section { padding-top: clamp(56px, 7vw, 104px); padding-bottom: clamp(56px, 7vw, 104px); }
+.service-gateway { padding-top: clamp(56px, 7vw, 104px); padding-bottom: clamp(56px, 7vw, 104px); }
+.service-card { min-height: 500px; border-radius: 18px; }
+.vietnamese-about, .vietnamese-about-image { min-height: 620px; }
+.room-row { min-height: 0; padding-top: 72px; padding-bottom: 72px; }
+.menu-section { min-height: 0; }
+.menu-identity, .menu-identity-image { min-height: 600px; }
+.experience-slide { min-height: 440px; height: min(56vw, 620px); }
+
+/* Softer, consistent cards */
+.dish-card, .testimonial-card { border-radius: 18px; }
+.dish-card { min-height: 0; transition: transform .25s ease, box-shadow .25s ease; }
+.dish-card:hover { transform: translateY(-3px); box-shadow: 0 22px 44px #70463a24; }
+.photo-collage img, .room-photos img { border-radius: 14px; }
+
+/* Empty / loading notices read as quiet inline notes, not big blank areas */
+.career-data-notice, .offers-empty { grid-column: 1 / -1; justify-self: center; width: 100%; box-sizing: border-box; margin: 8px auto 0; max-width: 560px; padding: 18px 22px; border: 1px dashed #70463a40; border-radius: 14px; background: #fffdf8; color: #70463a; text-align: center; font-size: .95rem; }
+
+input, select, textarea { font-family: inherit; }
+:focus-visible { outline: 2px solid #23487a; outline-offset: 2px; }
+
+@media (max-width: 760px) {
+  .hero { min-height: 300px; }
+  .home-hero { min-height: min(560px, calc(100dvh - 90px)); }
+  .service-card { min-height: 420px; }
+  .vietnamese-about, .vietnamese-about-image, .menu-identity, .menu-identity-image { min-height: 0; }
+  .room-row { padding-top: 48px; padding-bottom: 48px; }
+}

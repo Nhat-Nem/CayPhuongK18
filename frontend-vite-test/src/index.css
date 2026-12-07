@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+/* Public/customer-facing UI: exact visual source from the original prototype. */
+@import "./styles/prototype-original.css";
+
+/* Small compatibility additions for dynamic API-backed room data. */
+@import "./styles/prototype-compat.css";
+
+/* Sprint 2 booking page has no equivalent screen in the original prototype. */
+@import "./styles/pages/booking.css";
+
+/* Admin screens are project additions and intentionally remain separate. */
+@import "./styles/pages/admin-login.css";
+@import "./styles/pages/admin-rooms.css";
+@import "./styles/pages/admin-sprint2.css";
+@import "./styles/pages/admin-table-bookings.css";
+
+/* Recruitment UI */
+@import "./styles/pages/admin-recruitment.css";
+@import "./styles/pages/recruitment.css";
+
+/* Admin menu UI */
+@import "./styles/pages/admin-menu.css";
+
+/* Room images: 1 main + up to 4 secondary images, carousel max 5. */
+@import "./styles/pages/room-images-5.css";
+
+/* Promotions UI */
+@import "./styles/pages/promotions.css";
+@import "./styles/pages/admin-promotions.css";
+
+/* Visual alignment from the supplied frontend reference. */
+@import "./styles/pages/reference-ui-polish.css";
+@import "./styles/pages/not-found.css";
+
+/* Order management frontend prototype */
+@import "./styles/pages/admin-orders.css";
+
+/* Sprint 6 · Customer and admin review UI */
+@import "./styles/pages/reviews.css";
+@import "./styles/pages/admin-reviews.css";
+
+/* Sprint 7 · Revenue reporting UI (ADMIN and STAFF) */
+@import "./styles/pages/admin-revenue-reports.css";
