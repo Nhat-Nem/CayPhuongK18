@@ -3,7 +3,11 @@ import { useEffect, useMemo, useState, type FormEvent } from "react"
 import AdminFormModal from "@/app/components/admin/AdminFormModal"
 import AdminPagination, { usePagination } from "@/app/components/admin/AdminPagination"
 import AdminRoomLayout from "@/app/components/admin/AdminRoomLayout"
+import CallCustomerLink from "@/app/components/admin/CallCustomerLink"
+import AdminWalkInPage from "@/app/pages/admin/AdminWalkInPage"
+import { routes } from "@/app/config/routes"
 import DateField from "@/app/components/common/DateField"
+import { vatOf } from "@/app/utils/vat"
 import type { RoomPrototype } from "@/app/data/roomPrototype"
 import { getRooms } from "@/app/services/roomApi"
 import {
@@ -81,6 +85,20 @@ function roomChoicesForRequest(
   return matching.length ? matching : available
 }
 
+/** Phòng khớp hạng khách đã chọn (form khách lưu tên phòng vào roomType). */
+function roomForRequest(record: RoomBookingRequestRecord, rooms: RoomPrototype[]) {
+  const requested = record.roomType.trim().toLocaleLowerCase("vi")
+  return rooms.find((room) =>
+    [room.name, room.type, room.code].some((value) => value.trim().toLocaleLowerCase("vi") === requested),
+  )
+}
+
+function bookedNights(record: RoomBookingRequestRecord) {
+  return record.checkIn && record.checkOut
+    ? calendarNights(`${record.checkIn}T00:00:00`, `${record.checkOut}T00:00:00`)
+    : 0
+}
+
 type RoomBookingAction =
   | { kind: "check-in"; record: RoomBookingRequestRecord }
   | { kind: "check-out"; record: RoomBookingRequestRecord; stay: RoomStayRecord }
@@ -100,6 +118,11 @@ export default function AdminRoomBookingRequestsPage() {
   const [paymentMethod, setPaymentMethod] = useState<RoomStayPaymentMethod>("CASH")
   const [actionLoading, setActionLoading] = useState(false)
   const [actionError, setActionError] = useState("")
+  // Khách vãng lai (thuê phòng trực tiếp) nằm chung trang; link cũ /admin/khach-vang-lai mở thẳng tab này.
+  const [view, setView] = useState<"booked" | "walk-in">(
+    window.location.pathname.replace(/\/+$/, "") === routes.adminWalkIns ? "walk-in" : "booked",
+  )
+  const [walkInSignal, setWalkInSignal] = useState(0)
 
   const loadData = async () => {
     setLoading(true)
@@ -283,22 +306,55 @@ export default function AdminRoomBookingRequestsPage() {
 
   const servingCount = records.filter((record) => record.status === "SERVING").length
 
+  // Tiền phòng dự kiến khi trả phòng (giống cách backend đếm đêm) và VAT cộng thêm.
+  const checkoutAmount = activeAction?.kind === "check-out"
+    ? calendarNights(activeAction.stay.checkInAt, new Date()) * Number(activeAction.stay.roomPrice)
+    : 0
+  const checkoutVat = vatOf(checkoutAmount)
+
   return (
     <AdminRoomLayout
       eyebrow="TIẾP NHẬN"
-      title="Tiếp nhận form Đặt phòng"
-      subtitle="Xác nhận yêu cầu, chọn phòng khi khách đến và ghi nhận thanh toán khi trả phòng. Doanh thu lấy từ giá phòng và chỉ tăng sau khi thanh toán."
+      title="Tiếp nhận đặt phòng"
+      subtitle="Xác nhận yêu cầu đặt phòng, tiếp nhận khách vãng lai, chọn phòng khi khách đến và ghi nhận thanh toán khi trả phòng."
       primaryAction={
-        <button
-          className="admin-primary-button"
-          type="button"
-          onClick={() => void loadData()}
-          disabled={loading}
-        >
-          {loading ? "Đang tải..." : "↻ Làm mới"}
-        </button>
+        <div className="admin-table-booking-actions">
+          {view === "booked" && (
+            <button
+              className="admin-secondary-button"
+              type="button"
+              onClick={() => void loadData()}
+              disabled={loading}
+            >
+              {loading ? "Đang tải..." : "↻ Làm mới"}
+            </button>
+          )}
+          <button
+            className="admin-primary-button"
+            type="button"
+            onClick={() => {
+              setView("walk-in")
+              setWalkInSignal((current) => current + 1)
+            }}
+          >
+            + Tiếp nhận khách vãng lai
+          </button>
+        </div>
       }
     >
+      <div className="admin-room-booking-tabs" role="tablist" aria-label="Loại khách">
+        <button type="button" role="tab" aria-selected={view === "booked"} className={view === "booked" ? "active" : ""} onClick={() => setView("booked")}>
+          Khách đặt trước
+        </button>
+        <button type="button" role="tab" aria-selected={view === "walk-in"} className={view === "walk-in" ? "active" : ""} onClick={() => setView("walk-in")}>
+          Khách vãng lai
+        </button>
+      </div>
+
+      {view === "walk-in" ? (
+        <AdminWalkInPage embedded createSignal={walkInSignal} />
+      ) : (
+      <>
       <section className="admin-s2-stats">
         <article>
           <span>Tổng form đặt phòng</span>
@@ -392,16 +448,19 @@ export default function AdminRoomBookingRequestsPage() {
                       <strong>{record.customerPhone || "—"}</strong>
                       {record.customerEmail && <small>{record.customerEmail}</small>}
                       {record.customerPhone && (
-                        <a
-                          className="admin-room-booking-call"
-                          href={`tel:${record.customerPhone}`}
-                        >
+                        <CallCustomerLink className="admin-room-booking-call" phone={record.customerPhone}>
                           Gọi khách
-                        </a>
+                        </CallCustomerLink>
                       )}
                     </td>
                     <td>
                       <strong>{record.roomType || "—"}</strong>
+                      {roomForRequest(record, rooms) && (
+                        <small>
+                          {formatMoney(roomForRequest(record, rooms)!.price)}/đêm
+                          {bookedNights(record) > 0 && ` · ${bookedNights(record)} đêm = ${formatMoney(roomForRequest(record, rooms)!.price * bookedNights(record))}`}
+                        </small>
+                      )}
                     </td>
                     <td>
                       <strong>{record.guests ?? "—"}</strong>
@@ -541,8 +600,16 @@ export default function AdminRoomBookingRequestsPage() {
                   <span>{calendarNights(`${activeAction.record.checkIn}T00:00:00`, `${activeAction.record.checkOut}T00:00:00`)} đêm</span>
                 </p>
               )}
+              <p>
+                <span>Tiền phòng</span>
+                <span>{formatMoney(checkoutAmount)}</span>
+              </p>
+              <p>
+                <span>VAT 8%</span>
+                <span>+{formatMoney(checkoutVat)}</span>
+              </p>
               <p className="admin-order-payment-total">
-                Thành tiền dự kiến: <strong>{formatMoney(calendarNights(activeAction.stay.checkInAt, new Date()) * Number(activeAction.stay.roomPrice))}</strong>
+                Thành tiền dự kiến: <strong>{formatMoney(checkoutAmount + checkoutVat)}</strong>
               </p>
             </div>
             <label className="admin-s2-full">
@@ -578,6 +645,18 @@ export default function AdminRoomBookingRequestsPage() {
               <div><span>Số điện thoại</span><strong>{selectedRecord.customerPhone || "—"}</strong></div>
               <div><span>Email</span><strong>{selectedRecord.customerEmail || "—"}</strong></div>
               <div><span>Hạng phòng</span><strong>{selectedRecord.roomType || "—"}</strong></div>
+              <div>
+                <span>Giá phòng</span>
+                <strong>{roomForRequest(selectedRecord, rooms) ? `${formatMoney(roomForRequest(selectedRecord, rooms)!.price)}/đêm` : "—"}</strong>
+              </div>
+              <div>
+                <span>Tạm tính theo ngày đặt (chưa VAT)</span>
+                <strong>
+                  {roomForRequest(selectedRecord, rooms) && bookedNights(selectedRecord) > 0
+                    ? `${bookedNights(selectedRecord)} đêm · ${formatMoney(roomForRequest(selectedRecord, rooms)!.price * bookedNights(selectedRecord))}`
+                    : "—"}
+                </strong>
+              </div>
               <div><span>Số khách</span><strong>{selectedRecord.guests ?? "—"}</strong></div>
               <div><span>Ngày nhận</span><strong>{formatDate(selectedRecord.checkIn)}</strong></div>
               <div><span>Ngày trả</span><strong>{formatDate(selectedRecord.checkOut)}</strong></div>
@@ -589,13 +668,15 @@ export default function AdminRoomBookingRequestsPage() {
               <p>{selectedRecord.note?.trim() || "Khách không để lại ghi chú."}</p>
             </div>
             {selectedRecord.customerPhone && (
-              <a className="admin-primary-button admin-table-booking-call-button" href={`tel:${selectedRecord.customerPhone}`}>
+              <CallCustomerLink className="admin-primary-button admin-table-booking-call-button" phone={selectedRecord.customerPhone}>
                 Gọi khách hàng
-              </a>
+              </CallCustomerLink>
             )}
           </div>
         )}
       </AdminFormModal>
+      </>
+      )}
     </AdminRoomLayout>
   )
 }

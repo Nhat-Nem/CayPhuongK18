@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from "react"
-import { BedDouble, Utensils, ClipboardList, ChartNoAxesCombined, CalendarDays, ContactRound, Phone, Images, Star, BriefcaseBusiness, Tags, ArrowUpRight, ChevronDown, LogOut, Menu, X, UserRound } from "lucide-react"
+import { BedDouble, Utensils, ClipboardList, ChartNoAxesCombined, CalendarDays, Phone, Images, Star, BriefcaseBusiness, Tags, ArrowUpRight, ChevronDown, LogOut, Menu, X, UserRound } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { routes } from "@/app/config/routes"
 import { getAuthenticatedUser, logoutAdmin } from "@/app/utils/adminAuth"
@@ -96,16 +96,10 @@ export default function AdminRoomLayout({
                 <CalendarDays aria-hidden="true" /> Tiếp nhận đặt bàn
               </a>
               <a
-                className={path === routes.adminRoomBookings ? "active" : ""}
+                className={path === routes.adminRoomBookings || path === routes.adminWalkIns ? "active" : ""}
                 href={routes.adminRoomBookings}
               >
                 <BedDouble aria-hidden="true" /> Tiếp nhận đặt phòng
-              </a>
-              <a
-                className={path === routes.adminWalkIns ? "active" : ""}
-                href={routes.adminWalkIns}
-              >
-                <ContactRound aria-hidden="true" /> Tiếp nhận khách vãng lai
               </a>
               <a
                 className={path === routes.adminContact ? "active" : ""}

@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState, type FormEvent } from "react"
 import AdminFormModal from "@/app/components/admin/AdminFormModal"
 import AdminPagination, { usePagination } from "@/app/components/admin/AdminPagination"
 import AdminRoomLayout from "@/app/components/admin/AdminRoomLayout"
+import { vatOf } from "@/app/utils/vat"
 import DateField from "@/app/components/common/DateField"
 import type { RoomPrototype } from "@/app/data/roomPrototype"
 import { getRooms } from "@/app/services/roomApi"
@@ -17,8 +18,6 @@ import {
   createWalkIn,
   deleteWalkIn,
   getWalkIns,
-  updateWalkIn,
-  type GuestStatus,
   type ServiceType,
   type WalkInRecord,
 } from "@/app/services/walkInApi"
@@ -43,12 +42,26 @@ type WalkInRoomAction =
   | { kind: "check-in"; record: WalkInRecord }
   | { kind: "check-out"; record: WalkInRecord; stay: RoomStayRecord }
 
-export default function AdminWalkInPage() {
+// Giống backend khi trả phòng: đếm theo ngày lịch, tối thiểu 1 đêm.
+function nightsSince(checkInAt: string) {
+  const day = (date: Date) => new Date(date.getFullYear(), date.getMonth(), date.getDate()).getTime()
+  return Math.max(1, Math.round((day(new Date()) - day(new Date(checkInAt))) / 86400000))
+}
+
+type AdminWalkInPageProps = {
+  /** Hiển thị bên trong trang Tiếp nhận đặt phòng (không tự bọc layout). */
+  embedded?: boolean
+  /** Mỗi lần tăng thì mở form tiếp nhận (nút ở trang cha). */
+  createSignal?: number
+}
+
+/** Khách vãng lai chỉ dành cho phòng nghỉ; khách nhà hàng ghi ở Tiếp nhận đặt bàn. */
+export default function AdminWalkInPage({ embedded = false, createSignal = 0 }: AdminWalkInPageProps) {
   const [rooms, setRooms] = useState<RoomPrototype[]>([])
   const [roomStays, setRoomStays] = useState<RoomStayRecord[]>([])
   const [rows, setRows] = useState<WalkInRecord[]>([])
   const [showForm, setShowForm] = useState(false)
-  const [service, setService] = useState<ServiceType>("Phòng nghỉ")
+  const service: ServiceType = "Phòng nghỉ"
   const [query, setQuery] = useState("")
   const [error, setError] = useState("")
   const [roomDataError, setRoomDataError] = useState("")
@@ -68,7 +81,7 @@ export default function AdminWalkInPage() {
     ])
 
     if (walkInResult.status === "fulfilled") {
-      setRows([...walkInResult.value].sort(compareWalkInsNewestFirst))
+      setRows(walkInResult.value.filter((item) => item.service === "Phòng nghỉ").sort(compareWalkInsNewestFirst))
     } else {
       setError(walkInResult.reason instanceof Error
         ? walkInResult.reason.message
@@ -93,13 +106,19 @@ export default function AdminWalkInPage() {
     void loadData()
   }, [])
 
+  useEffect(() => {
+    if (createSignal === 0) return
+    setError("")
+    setShowForm(true)
+  }, [createSignal])
+
   const filteredRows = useMemo(() => {
     const keyword = query.trim().toLocaleLowerCase("vi")
 
     return rows.filter(
       (item) =>
         !keyword ||
-        [item.code, item.fullName, item.phone, item.service, item.note ?? ""]
+        [item.code, item.fullName, item.phone, item.note ?? ""]
           .join(" ")
           .toLocaleLowerCase("vi")
           .includes(keyword),
@@ -136,8 +155,12 @@ export default function AdminWalkInPage() {
 
   const closeForm = () => {
     setShowForm(false)
-    setService("Phòng nghỉ")
     setError("")
+  }
+
+  const roomName = (roomId: number | null) => {
+    const room = rooms.find((item) => item.id === roomId)
+    return room ? `${room.name} · ${room.code}` : "—"
   }
 
   const addGuest = async (event: FormEvent<HTMLFormElement>) => {
@@ -168,23 +191,11 @@ export default function AdminWalkInPage() {
       })
 
       setShowForm(false)
-      setService("Phòng nghỉ")
       await loadData()
     } catch (err) {
       setError(err instanceof Error ? err.message : "Không thể tiếp nhận khách")
     } finally {
       setSaving(false)
-    }
-  }
-
-  const setStatus = async (id: number, status: GuestStatus) => {
-    try {
-      await updateWalkIn(id, { status })
-      await loadData()
-    } catch (err) {
-      setError(
-        err instanceof Error ? err.message : "Không thể cập nhật trạng thái",
-      )
     }
   }
 
@@ -254,24 +265,13 @@ export default function AdminWalkInPage() {
     }
   }
 
-  return (
-    <AdminRoomLayout
-      eyebrow="TIẾP NHẬN TRỰC TIẾP"
-      title="Tiếp nhận khách vãng lai"
-      subtitle="Ghi nhận khách đến trực tiếp, không có lịch đặt trước."
-      primaryAction={
-        <button
-          className="admin-primary-button"
-          type="button"
-          onClick={() => {
-            setError("")
-            setShowForm(true)
-          }}
-        >
-          + Tiếp nhận khách
-        </button>
-      }
-    >
+  const checkoutAmount = activeRoomAction?.kind === "check-out"
+    ? nightsSince(activeRoomAction.stay.checkInAt) * Number(activeRoomAction.stay.roomPrice)
+    : 0
+  const checkoutVat = vatOf(checkoutAmount)
+
+  const content = (
+    <>
       <section className="admin-s2-stats">
         <article>
           <span>Tổng lượt ghi nhận</span>
@@ -321,7 +321,7 @@ export default function AdminWalkInPage() {
               <tr>
                 <th>Mã</th>
                 <th>Khách hàng</th>
-                <th>Dịch vụ</th>
+                <th>Phòng</th>
                 <th>Số khách</th>
                 <th>Ghi chú</th>
                 <th>Trạng thái</th>
@@ -338,27 +338,13 @@ export default function AdminWalkInPage() {
                     <strong>{item.fullName}</strong>
                     <small>{item.phone}</small>
                   </td>
-                  <td>{item.service}</td>
+                  <td>{roomName(item.roomId)}</td>
                   <td>{item.guests}</td>
                   <td>{item.note || "—"}</td>
                   <td>
-                    {item.service === "Phòng nghỉ" ? (
-                      <span className={`admin-room-booking-status status-${item.status === "Đang phục vụ" ? "serving" : item.status === "Hoàn tất" ? "completed" : "pending"}`}>
-                        {item.status}
-                      </span>
-                    ) : (
-                      <select
-                        className="admin-s2-status"
-                        value={item.status}
-                        onChange={(event) =>
-                          void setStatus(item.id, event.target.value as GuestStatus)
-                        }
-                      >
-                        <option value="Chờ tiếp nhận">Chờ tiếp nhận</option>
-                        <option value="Đang phục vụ">Đang phục vụ</option>
-                        <option value="Hoàn tất">Hoàn tất</option>
-                      </select>
-                    )}
+                    <span className={`admin-room-booking-status status-${item.status === "Đang phục vụ" ? "serving" : item.status === "Hoàn tất" ? "completed" : "pending"}`}>
+                      {item.status === "Đang phục vụ" ? "Đang lưu trú" : item.status}
+                    </span>
                   </td>
                   <td>
                     <div className="admin-room-booking-row-actions">
@@ -410,7 +396,7 @@ export default function AdminWalkInPage() {
       <AdminFormModal
         open={showForm}
         eyebrow="BIỂU MẪU TIẾP NHẬN"
-        title="Ghi nhận khách vãng lai"
+        title="Tiếp nhận khách vãng lai (phòng nghỉ)"
         size="wide"
         onClose={closeForm}
       >
@@ -430,19 +416,6 @@ export default function AdminWalkInPage() {
               pattern="[0-9 +\(\)\-.]{9,15}"
               placeholder="09xx xxx xxx"
             />
-          </label>
-
-          <label>
-            <span>Dịch vụ *</span>
-            <select
-              value={service}
-              onChange={(event) =>
-                setService(event.target.value as ServiceType)
-              }
-            >
-              <option value="Phòng nghỉ">Phòng nghỉ</option>
-              <option value="Nhà hàng">Nhà hàng</option>
-            </select>
           </label>
 
           <label>
@@ -554,6 +527,19 @@ export default function AdminWalkInPage() {
             <p className="admin-room-booking-modal-note admin-s2-full">
               {activeRoomAction.stay.room?.name || `Phòng #${activeRoomAction.stay.roomId}`} · {formatMoney(Number(activeRoomAction.stay.roomPrice))}/đêm. Hệ thống tính tiền theo số đêm lưu trú và ghi doanh thu sau khi xác nhận thanh toán.
             </p>
+            <div className="admin-order-payment-summary admin-s2-full">
+              <p>
+                <span>Tiền phòng ({nightsSince(activeRoomAction.stay.checkInAt)} đêm)</span>
+                <span>{formatMoney(checkoutAmount)}</span>
+              </p>
+              <p>
+                <span>VAT 8%</span>
+                <span>+{formatMoney(checkoutVat)}</span>
+              </p>
+              <p className="admin-order-payment-total">
+                Thành tiền dự kiến: <strong>{formatMoney(checkoutAmount + checkoutVat)}</strong>
+              </p>
+            </div>
             <label className="admin-s2-full">
               <span>Phương thức thanh toán</span>
               <select value={paymentMethod} onChange={(event) => setPaymentMethod(event.target.value as RoomStayPaymentMethod)}>
@@ -572,6 +558,30 @@ export default function AdminWalkInPage() {
           </form>
         ) : null}
       </AdminFormModal>
+    </>
+  )
+
+  if (embedded) return content
+
+  return (
+    <AdminRoomLayout
+      eyebrow="TIẾP NHẬN TRỰC TIẾP"
+      title="Tiếp nhận khách vãng lai"
+      subtitle="Khách đến thuê phòng trực tiếp, không đặt trước."
+      primaryAction={
+        <button
+          className="admin-primary-button"
+          type="button"
+          onClick={() => {
+            setError("")
+            setShowForm(true)
+          }}
+        >
+          + Tiếp nhận khách vãng lai
+        </button>
+      }
+    >
+      {content}
     </AdminRoomLayout>
   )
 }

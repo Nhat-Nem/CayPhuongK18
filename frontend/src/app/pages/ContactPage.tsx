@@ -39,6 +39,12 @@ function getInitialRequestType(): RequestType {
   return "Đặt phòng"
 }
 
+// Khung giờ nhận khách của nhà hàng, mỗi 30 phút.
+const TABLE_TIME_SLOTS = Array.from({ length: 24 }, (_, index) => {
+  const minutes = 10 * 60 + index * 30
+  return `${String(Math.floor(minutes / 60)).padStart(2, "0")}:${String(minutes % 60).padStart(2, "0")}`
+})
+
 export default function ContactPage() {
   const [contact, setContact] = useState(defaultContactSettings)
   const [sent, setSent] = useState(false)
@@ -49,6 +55,7 @@ export default function ContactPage() {
   const [roomId, setRoomId] = useState<number | "">("")
   const [checkIn, setCheckIn] = useState("")
   const [checkOut, setCheckOut] = useState("")
+  const [arrivalDate, setArrivalDate] = useState("")
   const [loadingRooms, setLoadingRooms] = useState(true)
   const [submitting, setSubmitting] = useState(false)
   const [formError, setFormError] = useState("")
@@ -101,7 +108,7 @@ export default function ContactPage() {
       description:
         "Chia sẻ thời gian, số lượng khách và mong muốn của bạn để chúng tôi chuẩn bị bàn chu đáo.",
       placeholder:
-        "Ví dụ: Ngày giờ dùng bữa, số lượng khách, vị trí bàn hoặc món ăn quan tâm...",
+        "Ví dụ: Vị trí bàn mong muốn, dịp đặc biệt hoặc món ăn quan tâm...",
       button: "Gửi yêu cầu đặt bàn",
     },
     "Đặt phòng": {
@@ -174,11 +181,23 @@ export default function ContactPage() {
 
         setSubmittedBookingCode(`DP-${String(booking.id).padStart(6, "0")}`)
       } else if (requestType === "Đặt bàn") {
+        const arrivalTime = String(form.get("arrivalTime") ?? "")
+        if (!arrivalDate || !arrivalTime) {
+          throw new Error("Vui lòng chọn ngày và giờ đến.")
+        }
+        const arrivalAt = `${arrivalDate}T${arrivalTime}:00+07:00`
+        if (new Date(arrivalAt).getTime() < Date.now()) {
+          throw new Error("Thời gian đến phải sau thời điểm hiện tại.")
+        }
+
         const booking = await createTableBookingRequest({
           customerName: fullName,
           customerPhone: phone,
           customerEmail: email,
           note: message,
+          arrivalAt,
+          guestCount: Number(form.get("tableGuests") ?? 1),
+          customerType: "BOOKED",
         })
 
         setSubmittedBookingCode(
@@ -413,6 +432,40 @@ export default function ContactPage() {
                       </label>
                     </div>
                   </>
+                )}
+
+                {requestType === "Đặt bàn" && (
+                  <div className="form-row">
+                    <label className="form-field">
+                      <span>Ngày đến</span>
+                      <DateField
+                        required
+                        name="arrivalDate"
+                        value={arrivalDate}
+                        min={new Date().toISOString().slice(0, 10)}
+                        onChange={(value) => {
+                          setArrivalDate(value)
+                          setFormError("")
+                        }}
+                        aria-label="Ngày đến"
+                      />
+                    </label>
+
+                    <label className="form-field">
+                      <span>Giờ đến</span>
+                      <select required name="arrivalTime" defaultValue="">
+                        <option value="" disabled>Chọn giờ</option>
+                        {TABLE_TIME_SLOTS.map((slot) => (
+                          <option key={slot} value={slot}>{slot}</option>
+                        ))}
+                      </select>
+                    </label>
+
+                    <label className="form-field">
+                      <span>Số lượng khách</span>
+                      <input required name="tableGuests" type="number" min="1" max="50" placeholder="Số khách" />
+                    </label>
+                  </div>
                 )}
 
                 {requestType === "Feedback" && (

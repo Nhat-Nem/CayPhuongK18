@@ -18,6 +18,11 @@ export interface TableBookingRequestRecord {
   status: TableBookingStatus
   createdAt: string
   updatedAt?: string
+  // Các trường dưới đây backend chưa lưu: frontend đã gửi sẵn, có dữ liệu khi backend thêm cột cùng tên.
+  arrivalAt: string | null
+  guestCount: number | null
+  tableNumber: string | null
+  customerType: "BOOKED" | "WALK_IN"
 }
 
 type BackendTableBookingRequest = {
@@ -29,6 +34,14 @@ type BackendTableBookingRequest = {
   status?: string
   createdAt?: string
   updatedAt?: string
+  arrivalAt?: string | null
+  guestCount?: number | string | null
+  tableNumber?: string | null
+  customerType?: string | null
+  arrival_at?: string | null
+  guest_count?: number | string | null
+  table_number?: string | null
+  customer_type?: string | null
   // Hỗ trợ dữ liệu snake_case nếu backend đổi serializer, không thay đổi payload/API.
   customer_name?: string
   customer_phone?: string
@@ -47,6 +60,10 @@ function normalizeRecord(row: BackendTableBookingRequest): TableBookingRequestRe
     status: normalizeStatus(row.status),
     createdAt: String(row.createdAt ?? row.created_at ?? ""),
     updatedAt: row.updatedAt ?? row.updated_at,
+    arrivalAt: row.arrivalAt ?? row.arrival_at ?? null,
+    guestCount: row.guestCount ?? row.guest_count ? Number(row.guestCount ?? row.guest_count) : null,
+    tableNumber: row.tableNumber ?? row.table_number ?? null,
+    customerType: String(row.customerType ?? row.customer_type ?? "").toUpperCase() === "WALK_IN" ? "WALK_IN" : "BOOKED",
   }
 }
 
@@ -65,15 +82,17 @@ export async function getTableBookingRequests(): Promise<TableBookingRequestReco
   return rows.map(normalizeRecord)
 }
 
+/** Khi xác nhận hoặc nhận khách tại bàn thì gửi kèm số bàn đã xếp. */
 export async function updateTableBookingRequestStatus(
   id: string,
   status: TableBookingStatus,
+  tableNumber?: string,
 ): Promise<TableBookingRequestRecord> {
   const response = await apiRequest<BackendTableBookingRequest>(
     `/api/v1/table-booking-requests/${encodeURIComponent(id)}`,
     {
       method: "PATCH",
-      body: JSON.stringify({ status }),
+      body: JSON.stringify({ status, tableNumber }),
     },
   )
 

@@ -26,7 +26,6 @@ import AdminReviewsPage from "@/app/pages/admin/AdminReviewsPage"
 import AdminGalleryPage from "@/app/pages/admin/AdminGalleryPage"
 import AdminRoomBookingRequestsPage from "@/app/pages/admin/AdminRoomBookingRequestsPage"
 import AdminTableBookingRequestsPage from "@/app/pages/admin/AdminTableBookingRequestsPage"
-import AdminWalkInPage from "@/app/pages/admin/AdminWalkInPage"
 import AdminContactPage from "@/app/pages/admin/AdminContactPage"
 import AdminLoginPage from "@/app/pages/admin/AdminLoginPage"
 import AdminRecruitmentsPage from "@/app/pages/admin/AdminRecruitmentsPage"
@@ -185,8 +184,9 @@ export default function App() {
   else if (path === routes.adminRoomBookings) {
     page = <AdminRoomBookingRequestsPage />
   }
+  // Khách vãng lai đã gộp vào Tiếp nhận đặt phòng (mở sẵn tab Khách vãng lai).
   else if (path === routes.adminWalkIns) {
-    page = <AdminWalkInPage />
+    page = <AdminRoomBookingRequestsPage />
   }
   else if (path === routes.adminContact) {
     page = <AdminContactPage />

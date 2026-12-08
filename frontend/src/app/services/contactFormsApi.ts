@@ -1,10 +1,20 @@
 import { apiRequest } from "./api"
 
+/**
+ * Backend hiện chỉ lưu tên, SĐT, email, ghi chú; các trường còn lại được gửi sẵn
+ * (bị bỏ qua cho tới khi backend thêm cột cùng tên).
+ */
 export interface CreateTableBookingPayload {
   customerName: string
   customerPhone: string
   customerEmail?: string
   note?: string
+  /** Thời điểm khách đến, ISO có múi giờ +07:00. */
+  arrivalAt?: string
+  guestCount?: number
+  /** BOOKED: khách đặt trước qua website; WALK_IN: khách đến quán không đặt trước. */
+  customerType?: "BOOKED" | "WALK_IN"
+  tableNumber?: string
 }
 
 export interface CreateReviewPayload {
@@ -27,6 +37,10 @@ export function createTableBookingRequest(payload: CreateTableBookingPayload) {
       customerPhone: payload.customerPhone,
       customerEmail: payload.customerEmail || undefined,
       note: payload.note || undefined,
+      arrivalAt: payload.arrivalAt,
+      guestCount: payload.guestCount,
+      customerType: payload.customerType ?? "BOOKED",
+      tableNumber: payload.tableNumber,
     }),
   })
 }
