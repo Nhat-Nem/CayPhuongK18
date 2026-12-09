@@ -470,6 +470,8 @@
 .admin-website-links summary { display: flex; align-items: center; justify-content: space-between; cursor: pointer; padding: 8px 12px; font-size: .8125rem; color: var(--rustic-muted); list-style: none; }
 .admin-website-links summary::-webkit-details-marker { display: none; }
 .admin-website-links summary svg { width: 16px; height: 16px; }
+.admin-website-links summary svg { transition: transform .2s; transform: rotate(180deg); }
+.admin-website-links[open] summary svg { transform: none; }
 .admin-room-topbar > div:first-child > p:last-child { font-size: .875rem; }
 .admin-workspace-bar, .admin-workspace-user strong { font-size: .8125rem; }
 .admin-room-app :is(input, select, textarea),
@@ -514,3 +516,12 @@
   .admin-menu-category-summary h2 { font-size: .9375rem; }
   .admin-menu-category-summary > span { font-size: .75rem; }
 }
+
+/* Tiếp nhận: nhóm nút ở đầu trang, tab loại khách, nhãn loại khách */
+.admin-table-booking-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.admin-room-booking-tabs { display: inline-flex; gap: 4px; margin: 0 0 18px; padding: 4px; border: 1px solid var(--rustic-line); border-radius: 999px; background: var(--rustic-paper, #fff); }
+.admin-room-booking-tabs button { padding: 8px 18px; border: 0; border-radius: 999px; background: transparent; color: var(--rustic-muted); font: inherit; font-size: .875rem; cursor: pointer; }
+.admin-room-booking-tabs button.active { background: var(--rustic-leaf); color: var(--rustic-on-dark); }
+.admin-table-booking-type { display: inline-block; margin-top: 4px; padding: 2px 8px; border-radius: 999px; font-size: .72rem; font-weight: 600; }
+.admin-table-booking-type.type-booked { background: #e7f1fb; color: #23487a; }
+.admin-table-booking-type.type-walk-in { background: #f9eeda; color: #8a5a12; }

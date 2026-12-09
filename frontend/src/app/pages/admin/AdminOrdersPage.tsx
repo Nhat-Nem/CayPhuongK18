@@ -5,6 +5,7 @@ import AdminFormModal from "@/app/components/admin/AdminFormModal"
 import DateField from "@/app/components/common/DateField"
 import AdminPagination, { usePagination } from "@/app/components/admin/AdminPagination"
 import AdminRoomLayout from "@/app/components/admin/AdminRoomLayout"
+import { vatOf } from "@/app/utils/vat"
 import { getMenuDishes, type MenuDish } from "@/app/services/menuStore"
 import { getStaffDirectory, type StaffDirectoryUser } from "@/app/services/userApi"
 import {
@@ -193,7 +194,8 @@ table{width:100%;border-collapse:collapse;margin-top:8px}th,td{padding:6px 4px;b
 <tbody>
 <tr class="sum"><td colspan="3">Tạm tính</td><td class="n">${formatMoney(total + discount)}</td></tr>
 ${discount > 0 ? `<tr class="sum"><td colspan="3">Ưu đãi${order.promotionName ? ` (${escapeHtml(order.promotionName)})` : ""}</td><td class="n">-${formatMoney(discount)}</td></tr>` : ""}
-<tr class="sum total"><td colspan="3">TỔNG THANH TOÁN</td><td class="n">${formatMoney(total)}</td></tr>
+<tr class="sum"><td colspan="3">VAT 8%</td><td class="n">+${formatMoney(vatOf(total))}</td></tr>
+<tr class="sum total"><td colspan="3">TỔNG THANH TOÁN</td><td class="n">${formatMoney(total + vatOf(total))}</td></tr>
 </tbody></table>
 <p class="thanks">Cảm ơn quý khách và hẹn gặp lại!</p>
 </body></html>`
@@ -747,6 +749,7 @@ export default function AdminOrdersPage() {
   const paymentDiscount = Number(paymentOrder?.discountAmount || 0)
   const paymentTotal = Number(paymentOrder?.totalAmount || 0)
   const paymentSubtotal = paymentTotal + paymentDiscount
+  const paymentVat = vatOf(paymentTotal)
   // Ưu đãi đã gắn với đơn nhưng không còn trong danh sách đang áp dụng (ví dụ vừa hết hạn) vẫn được hiển thị.
   const appliedPromotionMissing = Boolean(
     paymentOrder?.promotionId &&
@@ -1389,12 +1392,12 @@ export default function AdminOrdersPage() {
               </select>
             </label>
             <div className="admin-order-payment-summary">
+              <p>
+                <span>Tạm tính</span>
+                <span>{formatMoney(paymentSubtotal)}</span>
+              </p>
               {paymentDiscount > 0 && (
                 <>
-                  <p>
-                    <span>Tạm tính</span>
-                    <span>{formatMoney(paymentSubtotal)}</span>
-                  </p>
                   <p className="admin-order-payment-discount">
                     <span>
                       Ưu đãi{paymentOrder.promotionName ? ` ${paymentOrder.promotionName}` : ""}
@@ -1406,8 +1409,12 @@ export default function AdminOrdersPage() {
                   </p>
                 </>
               )}
+              <p>
+                <span>VAT 8%</span>
+                <span>+{formatMoney(paymentVat)}</span>
+              </p>
               <p className="admin-order-payment-total">
-                Tổng tiền cần thanh toán: <strong>{formatMoney(paymentTotal)}</strong>
+                Tổng tiền cần thanh toán: <strong>{formatMoney(paymentTotal + paymentVat)}</strong>
               </p>
             </div>
             {paymentError && <div className="admin-room-form-notice error">⚠ {adminMessage(paymentError)}</div>}

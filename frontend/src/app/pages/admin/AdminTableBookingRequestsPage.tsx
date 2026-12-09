@@ -1,8 +1,10 @@
 import { adminMessage } from "@/app/components/admin/adminMessage"
-import { useEffect, useMemo, useState } from "react"
+import { useEffect, useMemo, useState, type FormEvent } from "react"
 import AdminFormModal from "@/app/components/admin/AdminFormModal"
 import AdminPagination, { usePagination } from "@/app/components/admin/AdminPagination"
 import AdminRoomLayout from "@/app/components/admin/AdminRoomLayout"
+import CallCustomerLink from "@/app/components/admin/CallCustomerLink"
+import { createTableBookingRequest } from "@/app/services/contactFormsApi"
 import {
   getTableBookingRequests,
   updateTableBookingRequestStatus,
@@ -40,6 +42,24 @@ function availableStatusOptions(status: TableBookingStatus): TableBookingStatus[
   return [status, ...(next[status] ?? [])]
 }
 
+// shortcut: danh sách bàn cố định B01–B20; khi backend có bảng quản lý bàn thì lấy từ API.
+const TABLE_NUMBERS = Array.from({ length: 20 }, (_, index) => `B${String(index + 1).padStart(2, "0")}`)
+
+function isToday(value: string | null) {
+  if (!value) return false
+  const date = new Date(value)
+  return !Number.isNaN(date.getTime()) && date.toDateString() === new Date().toDateString()
+}
+
+/** Ngày khách đến; yêu cầu cũ chưa có thời gian đến thì tính theo lúc gửi. */
+function visitDate(request: TableBookingRequestRecord) {
+  return request.arrivalAt ?? request.createdAt
+}
+
+function customerTypeLabel(request: TableBookingRequestRecord) {
+  return request.customerType === "WALK_IN" ? "Vãng lai" : "Đặt trước"
+}
+
 function formatRequestCode(id: string) {
   return `DB-${id.padStart(6, "0")}`
 }
@@ -65,6 +85,12 @@ export default function AdminTableBookingRequestsPage() {
   const [statusError, setStatusError] = useState("")
   const [selectedRequest, setSelectedRequest] =
     useState<TableBookingRequestRecord | null>(null)
+  const [assigning, setAssigning] = useState<TableBookingRequestRecord | null>(null)
+  const [assignTable, setAssignTable] = useState("")
+  const [walkInOpen, setWalkInOpen] = useState(false)
+  const [walkInTable, setWalkInTable] = useState("")
+  const [formSaving, setFormSaving] = useState(false)
+  const [formError, setFormError] = useState("")
 
   const loadRequests = async () => {
     setLoading(true)
@@ -108,11 +134,86 @@ export default function AdminTableBookingRequestsPage() {
     (request) => request.status === "PENDING",
   ).length
 
+  // Thống kê trong ngày: bỏ yêu cầu đã hủy.
+  const todayRequests = requests.filter((request) =>
+    request.status !== "CANCELLED" && isToday(visitDate(request)),
+  )
+  const todayGuests = todayRequests.reduce((sum, request) => sum + (request.guestCount ?? 0), 0)
+  const todayWalkIns = todayRequests.filter((request) => request.customerType === "WALK_IN").length
+  const busyTables = new Set(
+    requests
+      .filter((request) => (request.status === "CONFIRMED" || request.status === "SERVING") && request.tableNumber)
+      .map((request) => request.tableNumber as string),
+  )
+
+  const openAssign = (request: TableBookingRequestRecord) => {
+    setFormError("")
+    setAssignTable(request.tableNumber ?? TABLE_NUMBERS.find((table) => !busyTables.has(table)) ?? "")
+    setAssigning(request)
+  }
+
+  // Backend chưa trả lại số bàn, nên giữ số bàn vừa chọn trên màn hình.
+  const keepTable = (updated: TableBookingRequestRecord, tableNumber: string) => ({
+    ...updated,
+    tableNumber: updated.tableNumber ?? tableNumber,
+  })
+
+  const confirmWithTable = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    if (!assigning || !assignTable) return
+    setFormSaving(true)
+    setFormError("")
+    try {
+      const updated = keepTable(await updateTableBookingRequestStatus(assigning.id, "CONFIRMED", assignTable), assignTable)
+      setRequests((current) => current.map((item) => item.id === updated.id ? { ...item, ...updated } : item))
+      setSelectedRequest((current) => current?.id === updated.id ? { ...current, ...updated } : current)
+      setAssigning(null)
+    } catch (err) {
+      setFormError(describeStatusUpdateError(err))
+    } finally {
+      setFormSaving(false)
+    }
+  }
+
+  const addWalkIn = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    const form = new FormData(event.currentTarget)
+    if (!walkInTable) {
+      setFormError("Vui lòng chọn bàn cho khách.")
+      return
+    }
+    setFormSaving(true)
+    setFormError("")
+    try {
+      const created = await createTableBookingRequest({
+        customerName: String(form.get("customerName") ?? "").trim(),
+        customerPhone: String(form.get("customerPhone") ?? "").trim(),
+        note: String(form.get("note") ?? "").trim(),
+        arrivalAt: new Date().toISOString(),
+        guestCount: Number(form.get("guestCount") ?? 1),
+        customerType: "WALK_IN",
+        tableNumber: walkInTable,
+      })
+      // Khách vãng lai ngồi bàn ngay: chuyển thẳng sang Đang phục vụ.
+      if (created.id) await updateTableBookingRequestStatus(String(created.id), "SERVING", walkInTable)
+      setWalkInOpen(false)
+      await loadRequests()
+    } catch (err) {
+      setFormError(err instanceof Error ? err.message : "Không thể thêm khách vãng lai.")
+    } finally {
+      setFormSaving(false)
+    }
+  }
+
   const handleStatusChange = async (
     request: TableBookingRequestRecord,
     status: TableBookingStatus,
   ) => {
     if (status === request.status) return
+    if (status === "CONFIRMED") {
+      openAssign(request)
+      return
+    }
 
     const previousStatus = request.status
     setUpdatingId(request.id)
@@ -148,34 +249,47 @@ export default function AdminTableBookingRequestsPage() {
   return (
     <AdminRoomLayout
       eyebrow="TIẾP NHẬN · ĐẶT BÀN"
-      title="Tiếp nhận yêu cầu đặt bàn"
-      subtitle="Các yêu cầu được gửi từ nút Đặt bàn hoặc mục Đặt bàn trên trang Liên hệ. Danh sách được lấy trực tiếp từ hệ thống."
+      title="Tiếp nhận đặt bàn"
+      subtitle="Khách đặt bàn trên website và khách vãng lai đến quán. Xếp bàn khi xác nhận để theo dõi số khách và số bàn trong ngày."
       primaryAction={
-        <button
-          className="admin-primary-button"
-          type="button"
-          onClick={() => void loadRequests()}
-          disabled={loading}
-        >
-          {loading ? "Đang tải..." : "↻ Làm mới"}
-        </button>
+        <div className="admin-table-booking-actions">
+          <button
+            className="admin-secondary-button"
+            type="button"
+            onClick={() => void loadRequests()}
+            disabled={loading}
+          >
+            {loading ? "Đang tải..." : "↻ Làm mới"}
+          </button>
+          <button
+            className="admin-primary-button"
+            type="button"
+            onClick={() => {
+              setFormError("")
+              setWalkInTable(TABLE_NUMBERS.find((table) => !busyTables.has(table)) ?? "")
+              setWalkInOpen(true)
+            }}
+          >
+            + Thêm khách vãng lai
+          </button>
+        </div>
       }
     >
       <section className="admin-s2-stats admin-table-booking-stats">
         <article>
-          <span>TỔNG YÊU CẦU ĐẶT BÀN</span>
-          <strong>{requests.length}</strong>
-          <small>Tất cả yêu cầu khách đã gửi</small>
+          <span>KHÁCH HÔM NAY</span>
+          <strong>{todayGuests}</strong>
+          <small>{todayRequests.length - todayWalkIns} lượt đặt trước · {todayWalkIns} lượt vãng lai</small>
+        </article>
+        <article>
+          <span>BÀN ĐANG DÙNG</span>
+          <strong>{busyTables.size}/{TABLE_NUMBERS.length}</strong>
+          <small>Đã xếp bàn, chưa hoàn tất</small>
         </article>
         <article>
           <span>CHỜ TIẾP NHẬN</span>
           <strong>{pendingCount}</strong>
           <small>Đang chờ xác nhận</small>
-        </article>
-        <article>
-          <span>KẾT QUẢ ĐANG HIỂN THỊ</span>
-          <strong>{filteredRequests.length}</strong>
-          <small>Sau khi áp dụng tìm kiếm</small>
         </article>
       </section>
 
@@ -183,8 +297,7 @@ export default function AdminTableBookingRequestsPage() {
         <div className="admin-s2-section-heading admin-table-booking-heading">
           <div>
             <span>FORM KHÁCH HÀNG · ĐẶT BÀN</span>
-            <h2>Danh sách yêu cầu đặt bàn</h2>
-            <p>Thông tin ngày giờ và số lượng khách (nếu có) được lưu trong phần ghi chú khách hàng.</p>
+            <h2>Danh sách khách đặt bàn và vãng lai</h2>
           </div>
           <label className="admin-table-booking-search">
             <span>Tìm theo tên, số điện thoại, email hoặc nội dung</span>
@@ -227,8 +340,10 @@ export default function AdminTableBookingRequestsPage() {
                   <th>Mã yêu cầu</th>
                   <th>Khách hàng</th>
                   <th>Liên hệ</th>
-                  <th>Ghi chú đặt bàn</th>
-                  <th>Ngày gửi</th>
+                  <th>Thời gian đến</th>
+                  <th>Số khách</th>
+                  <th>Bàn</th>
+                  <th>Ghi chú</th>
                   <th>Trạng thái</th>
                   <th>Chi tiết</th>
                 </tr>
@@ -238,26 +353,29 @@ export default function AdminTableBookingRequestsPage() {
                   <tr key={request.id}>
                     <td>
                       <strong>{formatRequestCode(request.id)}</strong>
+                      <small>Gửi {formatDateTime(request.createdAt)}</small>
                     </td>
                     <td>
                       <strong>{request.customerName || "—"}</strong>
+                      <span className={`admin-table-booking-type type-${request.customerType === "WALK_IN" ? "walk-in" : "booked"}`}>
+                        {customerTypeLabel(request)}
+                      </span>
                     </td>
                     <td>
                       <strong>{request.customerPhone || "—"}</strong>
                       {request.customerPhone && (
-                        <a
-                          className="admin-table-booking-call"
-                          href={`tel:${request.customerPhone}`}
-                        >
+                        <CallCustomerLink className="admin-table-booking-call" phone={request.customerPhone}>
                           Gọi khách
-                        </a>
+                        </CallCustomerLink>
                       )}
                       <small>{request.customerEmail || "Không có email"}</small>
                     </td>
+                    <td>{request.arrivalAt ? formatDateTime(request.arrivalAt) : "—"}</td>
+                    <td>{request.guestCount ?? "—"}</td>
+                    <td><strong>{request.tableNumber ?? "—"}</strong></td>
                     <td className="admin-table-booking-note">
-                      {request.note?.trim() || "Khách không để lại ghi chú."}
+                      {request.note?.trim() || "—"}
                     </td>
-                    <td>{formatDateTime(request.createdAt)}</td>
                     <td>
                       <div className="admin-table-booking-status-control">
                         {request.status === "COMPLETED" || request.status === "CANCELLED" ? (
@@ -316,22 +434,104 @@ export default function AdminTableBookingRequestsPage() {
           <div className="admin-table-booking-detail-panel">
             <div className="admin-table-booking-detail-grid">
               <div><span>Họ và tên</span><strong>{selectedRequest.customerName || "—"}</strong></div>
+              <div><span>Loại khách</span><strong>{customerTypeLabel(selectedRequest)}</strong></div>
+              <div><span>Thời gian đến</span><strong>{selectedRequest.arrivalAt ? formatDateTime(selectedRequest.arrivalAt) : "—"}</strong></div>
+              <div><span>Số khách</span><strong>{selectedRequest.guestCount ?? "—"}</strong></div>
+              <div><span>Bàn</span><strong>{selectedRequest.tableNumber ?? "Chưa xếp bàn"}</strong></div>
               <div><span>Số điện thoại</span><strong>{selectedRequest.customerPhone || "—"}</strong></div>
               <div><span>Email</span><strong>{selectedRequest.customerEmail || "—"}</strong></div>
               <div><span>Thời gian gửi</span><strong>{formatDateTime(selectedRequest.createdAt)}</strong></div>
               <div><span>Trạng thái</span><strong>{statusLabel(selectedRequest.status)}</strong></div>
             </div>
             <div className="admin-table-booking-detail-note">
-              <span>Ghi chú / thời gian mong muốn</span>
+              <span>Ghi chú của khách</span>
               <p>{selectedRequest.note?.trim() || "Khách không để lại ghi chú."}</p>
             </div>
             {selectedRequest.customerPhone && (
-              <a className="admin-primary-button admin-table-booking-call-button" href={`tel:${selectedRequest.customerPhone}`}>
+              <CallCustomerLink className="admin-primary-button admin-table-booking-call-button" phone={selectedRequest.customerPhone}>
                 Gọi khách hàng
-              </a>
+              </CallCustomerLink>
             )}
           </div>
         )}
+      </AdminFormModal>
+
+      <AdminFormModal
+        open={Boolean(assigning)}
+        eyebrow="XÁC NHẬN ĐẶT BÀN"
+        title={assigning ? `Xếp bàn cho ${assigning.customerName || formatRequestCode(assigning.id)}` : "Xếp bàn"}
+        onClose={() => !formSaving && setAssigning(null)}
+      >
+        {assigning && (
+          <form className="admin-s2-form admin-s2-form--modal" onSubmit={confirmWithTable}>
+            <p className="admin-s2-full">
+              {assigning.arrivalAt ? `Khách đến lúc ${formatDateTime(assigning.arrivalAt)}` : "Khách chưa chọn thời gian đến"}
+              {assigning.guestCount ? ` · ${assigning.guestCount} khách` : ""}. Chọn bàn trước khi xác nhận.
+            </p>
+            <label className="admin-s2-full">
+              <span>Bàn *</span>
+              <select required value={assignTable} onChange={(event) => setAssignTable(event.target.value)}>
+                <option value="" disabled>Chọn bàn</option>
+                {TABLE_NUMBERS.map((table) => (
+                  <option key={table} value={table} disabled={busyTables.has(table) && table !== assigning.tableNumber}>
+                    {table}{busyTables.has(table) && table !== assigning.tableNumber ? " · đang có khách" : ""}
+                  </option>
+                ))}
+              </select>
+            </label>
+            {formError && <div className="admin-room-form-notice error admin-s2-full">⚠ {adminMessage(formError)}</div>}
+            <div className="admin-s2-form-actions admin-s2-full">
+              <button className="admin-secondary-button" type="button" onClick={() => setAssigning(null)} disabled={formSaving}>Hủy</button>
+              <button className="admin-primary-button" type="submit" disabled={formSaving || !assignTable}>
+                {formSaving ? "Đang lưu..." : "Xác nhận và xếp bàn"}
+              </button>
+            </div>
+          </form>
+        )}
+      </AdminFormModal>
+
+      <AdminFormModal
+        open={walkInOpen}
+        eyebrow="KHÁCH VÃNG LAI · NHÀ HÀNG"
+        title="Thêm khách vãng lai"
+        onClose={() => !formSaving && setWalkInOpen(false)}
+      >
+        <form className="admin-s2-form admin-s2-form--modal" onSubmit={addWalkIn}>
+          <label>
+            <span>Tên khách *</span>
+            <input required name="customerName" placeholder="Nhập tên khách" />
+          </label>
+          <label>
+            <span>Số điện thoại *</span>
+            <input required name="customerPhone" type="tel" maxLength={15} pattern="[0-9 +\(\)\-.]{9,15}" placeholder="09xx xxx xxx" />
+          </label>
+          <label>
+            <span>Số khách *</span>
+            <input required name="guestCount" type="number" min="1" max="50" defaultValue="2" />
+          </label>
+          <label>
+            <span>Bàn *</span>
+            <select required value={walkInTable} onChange={(event) => setWalkInTable(event.target.value)}>
+              <option value="" disabled>Chọn bàn</option>
+              {TABLE_NUMBERS.map((table) => (
+                  <option key={table} value={table} disabled={busyTables.has(table) && table !== ""}>
+                    {table}{busyTables.has(table) && table !== "" ? " · đang có khách" : ""}
+                  </option>
+                ))}
+            </select>
+          </label>
+          <label className="admin-s2-full">
+            <span>Ghi chú</span>
+            <textarea name="note" rows={3} placeholder="Yêu cầu của khách..." />
+          </label>
+          {formError && <div className="admin-room-form-notice error admin-s2-full">⚠ {adminMessage(formError)}</div>}
+          <div className="admin-s2-form-actions admin-s2-full">
+            <button className="admin-secondary-button" type="button" onClick={() => setWalkInOpen(false)} disabled={formSaving}>Hủy</button>
+            <button className="admin-primary-button" type="submit" disabled={formSaving}>
+              {formSaving ? "Đang lưu..." : "Nhận khách vào bàn"}
+            </button>
+          </div>
+        </form>
       </AdminFormModal>
     </AdminRoomLayout>
   )

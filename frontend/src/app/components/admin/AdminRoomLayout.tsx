@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from "react"
-import { BedDouble, Utensils, ClipboardList, ChartNoAxesCombined, CalendarDays, ContactRound, Phone, Images, Star, BriefcaseBusiness, Tags, ArrowUpRight, LogOut, Menu, X, UserRound } from "lucide-react"
+import { BedDouble, Utensils, ClipboardList, ChartNoAxesCombined, CalendarDays, Phone, Images, Star, BriefcaseBusiness, Tags, ArrowUpRight, ChevronDown, LogOut, Menu, X, UserRound } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { routes } from "@/app/config/routes"
 import { getAuthenticatedUser, logoutAdmin } from "@/app/utils/adminAuth"
@@ -96,16 +96,10 @@ export default function AdminRoomLayout({
                 <CalendarDays aria-hidden="true" /> Tiếp nhận đặt bàn
               </a>
               <a
-                className={path === routes.adminRoomBookings ? "active" : ""}
+                className={path === routes.adminRoomBookings || path === routes.adminWalkIns ? "active" : ""}
                 href={routes.adminRoomBookings}
               >
                 <BedDouble aria-hidden="true" /> Tiếp nhận đặt phòng
-              </a>
-              <a
-                className={path === routes.adminWalkIns ? "active" : ""}
-                href={routes.adminWalkIns}
-              >
-                <ContactRound aria-hidden="true" /> Tiếp nhận khách vãng lai
               </a>
               <a
                 className={path === routes.adminContact ? "active" : ""}
@@ -152,7 +146,7 @@ export default function AdminRoomLayout({
           )}
 
           <details className="admin-website-links">
-          <summary>Xem website <ArrowUpRight aria-hidden="true" /></summary>
+          <summary>Xem website <ChevronDown aria-hidden="true" /></summary>
           <a href={routes.rooms}>
             <ArrowUpRight aria-hidden="true" /> Xem trang phòng
           </a>
