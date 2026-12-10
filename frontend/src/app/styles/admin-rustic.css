@@ -389,7 +389,7 @@
 .admin-room-nav a { min-height: 40px; padding: 9px 12px; border-radius: 6px; font-size: .75rem; color: var(--rustic-muted); gap: 10px; }
 .admin-room-nav a svg { width: 17px; height: 17px; flex: 0 0 17px; stroke-width: 1.7; }
 .admin-room-nav a:hover { color: var(--rustic-leaf); background: var(--rustic-leaf-soft); transform: none; }
-.admin-room-nav a.active { color: var(--rustic-leaf); background: var(--rustic-leaf-soft); box-shadow: inset 3px 0 var(--rustic-leaf); font-weight: 600; transform: none; }
+.admin-room-nav a.active { color: var(--rustic-leaf); background: var(--rustic-leaf-soft); box-shadow: none; font-weight: 600; transform: none; }
 .admin-room-logout { color: var(--rustic-muted); border: 1px solid var(--rustic-line); border-radius: 6px; flex-shrink: 0; }
 .admin-room-logout:hover { color: var(--rustic-red); background: var(--rustic-paper); }
 .admin-room-main { width: 100%; max-width: 1500px; padding: 0 36px 60px; box-sizing: border-box; }
@@ -400,7 +400,8 @@
 .admin-workspace-user strong { font-size: .72rem; font-weight: 500; color: var(--rustic-ink); }
 .admin-room-topbar { align-items: center; margin-bottom: 26px; gap: 20px; }
 .admin-room-topbar h1 { color: var(--rustic-ink); font-size: 2rem; letter-spacing: 0; line-height: 1.25; }
-.admin-room-eyebrow { color: var(--rustic-leaf); letter-spacing: 0; font-size: .65rem; margin-bottom: 6px; }
+.admin-room-eyebrow { color: var(--rustic-leaf); letter-spacing: 0; font-size: .8125rem; margin-bottom: 6px; }
+.admin-room-result-count { color: var(--rustic-muted); }
 .admin-room-topbar > div:first-child > p:last-child { color: var(--rustic-muted); font-family: "Montserrat", sans-serif; font-size: .78rem; max-width: 640px; line-height: 1.7; }
 .admin-primary-button, .admin-secondary-button, .admin-danger-button { border-radius: 6px; min-height: 40px; font-size: .75rem; box-shadow: none; white-space: normal; }
 .admin-primary-button { background: var(--rustic-red); border-color: var(--rustic-red); color: var(--rustic-on-dark); }
@@ -525,3 +526,14 @@
 .admin-table-booking-type { display: inline-block; margin-top: 4px; padding: 2px 8px; border-radius: 999px; font-size: .72rem; font-weight: 600; }
 .admin-table-booking-type.type-booked { background: #e7f1fb; color: #23487a; }
 .admin-table-booking-type.type-walk-in { background: #f9eeda; color: #8a5a12; }
+
+/* Độ dễ đọc: chữ phụ đạt tương phản 4.5:1, nhãn và nút không nhỏ hơn 12px. */
+.admin-room-app :is(.admin-order-cell-subtext, .admin-revenue-footnote, .admin-table-booking-footnote, .admin-revenue-section-heading > span, .admin-promotion-status.ended) { color: var(--rustic-muted); }
+.admin-room-app :is(
+  .admin-order-cell-subtext, .admin-revenue-footnote, .admin-table-booking-footnote, .admin-revenue-section-heading > span,
+  .admin-revenue-section-heading p, .admin-revenue-tab, .admin-room-nav > p, .admin-room-stats small, .admin-s2-stats small,
+  .admin-s2-section-heading > div > span, .admin-order-filters label > span, .admin-revenue-filter-grid label > span,
+  .admin-room-booking-search > span, .admin-table-booking-search > span, .admin-table-booking-detail,
+  .admin-room-booking-call, .admin-table-booking-call, .admin-room-status, .admin-room-booking-status,
+  .admin-table-booking-status, .admin-table-booking-type, .admin-promotion-status, .admin-promotion-type
+) { font-size: .75rem; }
