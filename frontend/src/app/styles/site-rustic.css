@@ -128,3 +128,12 @@ body:has(.rustic-site:not(:has(.rustic-home))) .site-header { box-shadow: none; 
     text-wrap: balance;
   }
 }
+
+/* Trang Ưu đãi: ưu đãi nổi bật gọn lại, hình chiếm khoảng 40% bề ngang. */
+@media (min-width: 701px) {
+  .rustic-site .offer-featured { grid-template-columns: 2fr 3fr; min-height: 320px; }
+  .rustic-site .offer-featured .offer-card-image { min-height: 320px; }
+  .rustic-site .offer-featured .offer-card-content { padding: clamp(28px, 3vw, 44px); }
+}
+/* Ưu đãi chưa có ảnh: nền nhạt thay cho khoảng trắng. */
+.rustic-site .offer-card-image .offer-image-placeholder { height: 100%; background: var(--rustic-leaf-soft); }
