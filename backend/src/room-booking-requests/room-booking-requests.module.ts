@@ -5,11 +5,13 @@ import { RoomBookingLogger } from './room-booking-requests.logger';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { RoomBookingRequest } from './entities/room-booking-request.entity';
 import { AuthModule } from '../auth/auth.module';
+import { MailModule } from '../mail/mail.module';
 
 @Module({
   imports: [
     TypeOrmModule.forFeature([RoomBookingRequest]),
-    AuthModule
+    AuthModule,
+    MailModule
   ],
 
   controllers: [RoomBookingRequestsController],

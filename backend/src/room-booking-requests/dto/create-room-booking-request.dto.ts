@@ -36,10 +36,10 @@ export class CreateRoomBookingRequestDto {
   @MaxLength(15)
   customerPhone: string;
 
-  @IsOptional()
   @IsEmail()
+  @IsNotEmpty()
   @MaxLength(255)
-  customerEmail?: string;
+  customerEmail: string;
 
   @IsString()
   @IsNotEmpty()
