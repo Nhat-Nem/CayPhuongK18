@@ -6,11 +6,12 @@ import { CreateTableBookingRequestDto } from './dto/create-table-booking-request
 import { TableBookingLogger } from './table-booking-requests.logger';
 import { UpdateTableBookingStatusDto } from './dto/update-table-booking-status.dto';
 import { QueryTableBookingRequestDto } from './dto/query-table-booking-request.dto';
-
+import { MailService } from '../mail/mail.service';
 @Injectable()
 export class TableBookingRequestsService {
     constructor(
         private readonly tableBookingLogger: TableBookingLogger,
+        private readonly mailService: MailService,
 
         @InjectRepository(TableBookingRequest)
         private readonly tableBookingRequestRepository: Repository<TableBookingRequest>
@@ -56,6 +57,15 @@ export class TableBookingRequestsService {
         const result = await this.tableBookingRequestRepository.save(request)
 
         this.tableBookingLogger.log(`Create Table Booking Request ID ${result.id} successfully at ${this.getCurrentTime()}`)
+
+        // Send mail
+        try {
+            if (result.customerEmail) {
+                await this.mailService.sendHotelBookingConfirmation(result.customerEmail, result.customerName)
+            }
+        } catch (error) {
+            this.tableBookingLogger.log(`Failed to send booking email: ${error instanceof Error ? error.message : String(error)}`)
+        }
 
         return result
     }
