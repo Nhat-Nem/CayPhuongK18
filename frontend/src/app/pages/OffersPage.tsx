@@ -5,8 +5,15 @@ import {
   formatPromotionDate,
   getCustomerPromotions,
   promotionApplyTypeLabel,
+  promotionDaysLeft,
   type PromotionRecord,
 } from "@/app/services/promotionStore"
+
+function remainingLabel(daysLeft: number | null) {
+  if (daysLeft === null) return "Sắp diễn ra"
+  if (daysLeft === 0) return "Kết thúc hôm nay"
+  return daysLeft <= 3 ? `Sắp hết hạn · còn ${daysLeft} ngày` : `Còn ${daysLeft} ngày`
+}
 
 export default function OffersPage() {
   const [category, setCategory] = useState("Tất cả")
@@ -72,9 +79,16 @@ export default function OffersPage() {
           </div>
         ) : filteredOffers.length > 0 ? (
           <div className="offers-showcase">
-            {filteredOffers.map((offer, index) => (
+            {filteredOffers.map((offer, index) => {
+              const daysLeft = promotionDaysLeft(offer)
+              const hasFeatured = category === "Tất cả"
+              const featured = hasFeatured && index === 0
+              // Thẻ lẻ cuối lưới 2 cột: trải hết bề ngang thay vì để trống nửa hàng.
+              const gridCount = filteredOffers.length - (hasFeatured ? 1 : 0)
+              const wide = !featured && index === filteredOffers.length - 1 && gridCount % 2 === 1
+              return (
               <article
-                className={`offer-card ${category === "Tất cả" && index === 0 ? "offer-featured" : ""}`}
+                className={`offer-card${featured ? " offer-featured" : ""}${wide ? " offer-wide" : ""}`}
                 key={offer.id}
               >
                 <div className="offer-card-image">
@@ -91,15 +105,22 @@ export default function OffersPage() {
                     {formatPromotionDate(offer.startDate)} – {formatPromotionDate(offer.endDate)}
                   </p>
                   <h3>{offer.name}</h3>
-                  <p>
-                    Giảm {offer.discountPercent}% cho dịch vụ {promotionApplyTypeLabel(offer.applyType).toLocaleLowerCase("vi")} trong thời gian chương trình.
+                  <p className={`offer-remaining${daysLeft !== null && daysLeft <= 3 ? " is-ending" : ""}`}>
+                    {remainingLabel(daysLeft)}
                   </p>
+                  <a
+                    className="offer-book-link"
+                    href={offer.applyType === 1 ? "/lien-he?type=room#yeu-cau-truc-tuyen" : "/lien-he?type=table#yeu-cau-truc-tuyen"}
+                  >
+                    {offer.applyType === 1 ? "Đặt phòng" : "Đặt bàn"} <span>→</span>
+                  </a>
                   <a href={`/uu-dai/chi-tiet?id=${encodeURIComponent(offer.id)}`}>
                     Xem chi tiết ưu đãi <span>→</span>
                   </a>
                 </div>
               </article>
-            ))}
+              )
+            })}
           </div>
         ) : (
           <div className="offers-empty">
