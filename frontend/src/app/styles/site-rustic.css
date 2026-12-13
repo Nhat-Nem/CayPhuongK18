@@ -90,8 +90,8 @@ body:has(.rustic-site:not(:has(.rustic-home))) .site-header { box-shadow: none; 
 .rustic-site .menu-reservation-note > a span {
   color: var(--rustic-on-dark);
 }
-.rustic-site .menu-reservation-note > a { background: var(--rustic-red); border-radius: 6px; text-transform: none; font-size: .85rem; }
-.rustic-site .menu-reservation-note > a:hover { background: var(--rustic-red-hover); }
+.rustic-site :is(.menu-reservation-note, .careers-cta) > a { background: var(--rustic-red); border-radius: 6px; text-transform: none; font-size: .85rem; }
+.rustic-site :is(.menu-reservation-note, .careers-cta) > a:hover { background: var(--rustic-red-hover); }
 .rustic-site :is(.menu-identity, .careers-cta, .story-closing) :is(.eyebrow, .script, p, strong, a:not(.button-link)) { color: var(--rustic-on-dark); }
 .rustic-site .hero:not(.home-hero) :is(h1, p, .hero-kicker) { color: var(--rustic-on-dark); }
 .rustic-site .hero:not(.home-hero) .hero-overlay { background: linear-gradient(180deg, color-mix(in oklab, var(--rustic-ink) 28%, transparent), var(--rustic-photo-shade)); }
@@ -135,5 +135,12 @@ body:has(.rustic-site:not(:has(.rustic-home))) .site-header { box-shadow: none; 
   .rustic-site .offer-featured .offer-card-image { min-height: 320px; }
   .rustic-site .offer-featured .offer-card-content { padding: clamp(28px, 3vw, 44px); }
 }
-/* Ưu đãi chưa có ảnh: nền nhạt thay cho khoảng trắng. */
+/* Ưu đãi chưa có ảnh: khung thấp, mức giảm in to ở giữa thay cho khoảng trống. */
 .rustic-site .offer-card-image .offer-image-placeholder { height: 100%; background: var(--rustic-leaf-soft); }
+.rustic-site .offer-card-image:has(.offer-image-placeholder) { height: 170px; min-height: 0; }
+.rustic-site .offer-card-image:has(.offer-image-placeholder) .offer-discount-badge { inset: 50% auto auto 50%; transform: translate(-50%, -50%); min-width: 0; min-height: 0; padding: 0; border-radius: 0; background: none; box-shadow: none; color: var(--rustic-leaf); font-family: "Source Serif 4:SemiBold", Georgia, serif; font-size: clamp(2.75rem, 6vw, 4rem); }
+@media (min-width: 701px) {
+  .rustic-site .offer-featured .offer-card-image:has(.offer-image-placeholder) { height: 100%; min-height: 320px; }
+}
+/* Huy hiệu giảm giá theo màu đỏ chủ đạo thay cho xanh navy. */
+.rustic-site .offer-discount-badge { background: var(--rustic-red); box-shadow: 0 8px 22px color-mix(in oklab, var(--rustic-red) 30%, transparent); }
