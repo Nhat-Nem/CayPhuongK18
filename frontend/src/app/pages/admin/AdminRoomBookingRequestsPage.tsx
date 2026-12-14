@@ -31,6 +31,26 @@ function formatDate(value: string) {
   return new Intl.DateTimeFormat("vi-VN").format(date)
 }
 
+/** Thư xác nhận soạn sẵn; nhân viên mở bằng ứng dụng mail của máy rồi bấm gửi. */
+function confirmationMailto(record: RoomBookingRequestRecord) {
+  const details = [
+    record.roomType ? `- Hạng phòng: ${record.roomType}` : "",
+    `- Nhận phòng: ${formatDate(record.checkIn)}`,
+    `- Trả phòng: ${formatDate(record.checkOut)}`,
+    record.guests ? `- Số khách: ${record.guests}` : "",
+  ].filter(Boolean)
+  const body = [
+    `Chào ${record.customerName || "quý khách"},`,
+    "",
+    "Cây Phượng K18 xác nhận đã nhận yêu cầu đặt phòng của quý khách.",
+    ...details,
+    "",
+    "Nếu cần thay đổi, quý khách vui lòng trả lời email này.",
+    "Hẹn gặp quý khách tại Cây Phượng K18.",
+  ].join("\n")
+  return `mailto:${record.customerEmail}?subject=${encodeURIComponent("Xác nhận đặt phòng - Cây Phượng K18")}&body=${encodeURIComponent(body)}`
+}
+
 function formatCreatedAt(value: string) {
   if (!value) return "—"
   const date = new Date(value)
@@ -667,7 +687,11 @@ export default function AdminRoomBookingRequestsPage() {
               <span>Nội dung khách gửi</span>
               <p>{selectedRecord.note?.trim() || "Khách không để lại ghi chú."}</p>
             </div>
-            {selectedRecord.customerPhone && (
+            {selectedRecord.customerEmail ? (
+              <a className="admin-primary-button admin-table-booking-call-button" href={confirmationMailto(selectedRecord)}>
+                Gửi mail xác nhận
+              </a>
+            ) : selectedRecord.customerPhone && (
               <CallCustomerLink className="admin-primary-button admin-table-booking-call-button" phone={selectedRecord.customerPhone}>
                 Gọi khách hàng
               </CallCustomerLink>

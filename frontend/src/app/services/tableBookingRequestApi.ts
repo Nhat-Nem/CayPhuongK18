@@ -1,5 +1,6 @@
 // @ts-nocheck -- imported legacy code written for looser compiler settings
 import { apiRequest, apiRequestAll } from "@/app/services/api"
+import { splitBookingDetails } from "@/app/services/contactFormsApi"
 
 export type TableBookingStatus =
   | "PENDING"
@@ -51,6 +52,16 @@ type BackendTableBookingRequest = {
 }
 
 function normalizeRecord(row: BackendTableBookingRequest): TableBookingRequestRecord {
+  // Trường backend trả về được ưu tiên; phần ghi kèm trong ghi chú chỉ dùng khi backend chưa lưu.
+  const { note, details } = splitBookingDetails(row.note)
+  row = {
+    ...row,
+    note,
+    arrivalAt: row.arrivalAt ?? row.arrival_at ?? details.arrivalAt,
+    guestCount: row.guestCount ?? row.guest_count ?? details.guestCount,
+    tableNumber: row.tableNumber ?? row.table_number ?? details.tableNumber,
+    customerType: row.customerType ?? row.customer_type ?? details.customerType,
+  }
   return {
     id: String(row.id ?? ""),
     customerName: String(row.customerName ?? row.customer_name ?? ""),
