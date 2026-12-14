@@ -63,10 +63,25 @@ export class RoomBookingRequestsService {
         // Send mail
         try {
             if (result.customerEmail) {
-                await this.mailService.sendHotelBookingConfirmation(result.customerEmail, result.customerName)
+                await this.mailService.sendHotelBookingConfirmation(
+                    result.customerEmail,
+                    result.customerName,
+                );
+
+                this.roomBookingLogger.log(
+                    `Send hotel booking confirmation email successfully to ${result.customerEmail}`,
+                );
+            } else {
+                this.roomBookingLogger.warn(
+                    `Customer email is empty. Skip sending email for booking ID ${result.id}`,
+                );
             }
         } catch (error) {
-            this.roomBookingLogger.log(`Failed to send booking email: ${error instanceof Error ? error.message : String(error)}`)
+            this.roomBookingLogger.error(
+                `Failed to send booking email: ${
+                    error instanceof Error ? error.message : String(error)
+                }`,
+            );
         }
         
         return result
