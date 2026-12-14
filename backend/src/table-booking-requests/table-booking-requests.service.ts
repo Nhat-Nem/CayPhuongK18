@@ -61,10 +61,25 @@ export class TableBookingRequestsService {
         // Send mail
         try {
             if (result.customerEmail) {
-                await this.mailService.sendRestaurantBookingConfirmation(result.customerEmail, result.customerName)
+                await this.mailService.sendRestaurantBookingConfirmation(
+                    result.customerEmail,
+                    result.customerName,
+                );
+
+                this.tableBookingLogger.log(
+                    `Send restaurant booking confirmation email successfully to ${result.customerEmail}`,
+                );
+            } else {
+                this.tableBookingLogger.warn(
+                    `Customer email is empty. Skip sending email for booking ID ${result.id}`,
+                );
             }
         } catch (error) {
-            this.tableBookingLogger.error(`Failed to send booking email: ${error instanceof Error ? error.message : String(error)}`)
+            this.tableBookingLogger.error(
+                `Failed to send booking email: ${
+                    error instanceof Error ? error.message : String(error)
+                }`,
+            );
         }
 
         return result
