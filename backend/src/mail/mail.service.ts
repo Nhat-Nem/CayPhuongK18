@@ -81,9 +81,9 @@ export class MailService {
                 ),
             });
         } catch (error) {
-            throw new InternalServerErrorException(
-                'Không thể gửi email đặt bàn.',
-            );
+            console.log("SMTP Error: ", error)
+
+            throw new InternalServerErrorException('Không thể gửi email đặt bàn.');
         }
     }
 
@@ -99,9 +99,9 @@ export class MailService {
                 ),
             });
         } catch (error) {
-            throw new InternalServerErrorException(
-                'Không thể gửi email xác nhận đặt phòng.',
-            );
+            console.log("SMTP Error: ", error)
+
+            throw new InternalServerErrorException('Không thể gửi email xác nhận đặt phòng.');
         }
     }
 

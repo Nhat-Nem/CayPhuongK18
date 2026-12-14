@@ -61,10 +61,10 @@ export class TableBookingRequestsService {
         // Send mail
         try {
             if (result.customerEmail) {
-                await this.mailService.sendHotelBookingConfirmation(result.customerEmail, result.customerName)
+                await this.mailService.sendRestaurantBookingConfirmation(result.customerEmail, result.customerName)
             }
         } catch (error) {
-            this.tableBookingLogger.log(`Failed to send booking email: ${error instanceof Error ? error.message : String(error)}`)
+            this.tableBookingLogger.error(`Failed to send booking email: ${error instanceof Error ? error.message : String(error)}`)
         }
 
         return result
