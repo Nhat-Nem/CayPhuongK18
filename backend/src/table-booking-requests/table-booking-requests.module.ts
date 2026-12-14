@@ -4,10 +4,12 @@ import { TableBookingRequestsService } from './table-booking-requests.service';
 import { TableBookingLogger } from './table-booking-requests.logger';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { TableBookingRequest } from './entities/table-booking-request.entity';
+import { MailModule } from '../mail/mail.module';
 
 @Module({
   imports: [
-    TypeOrmModule.forFeature([TableBookingRequest])
+    TypeOrmModule.forFeature([TableBookingRequest]),
+    MailModule
   ],
 
   controllers: [TableBookingRequestsController],

@@ -21,6 +21,7 @@ import { ReportsModule } from './reports/reports.module';
 import { RoomStaysModule } from './room-stays/room-stays.module';
 import { UserModule } from './user/user.module';
 import { GalleryModule } from './gallery/gallery.module';
+import { MailModule } from './mail/mail.module';
 
 @Module({
   imports: [
@@ -113,6 +114,8 @@ import { GalleryModule } from './gallery/gallery.module';
     UserModule,
 
     GalleryModule,
+
+    MailModule,
   ],
   controllers: [AppController],
 

@@ -6,11 +6,13 @@ import { CreateRoomBookingRequestDto } from './dto/create-room-booking-request.d
 import { RoomBookingLogger } from './room-booking-requests.logger';
 import { RoomBookingRequestStatus } from './dto/update-room-booking-request-status.dto';
 import { QueryRoomBookingRequestDto } from './dto/query-room-booking-request.dto';
+import { MailService } from '../mail/mail.service';
 
 @Injectable()
 export class RoomBookingRequestsService {
     constructor(
         private readonly roomBookingLogger: RoomBookingLogger,
+        private readonly mailService: MailService,
 
         @InjectRepository(RoomBookingRequest)
         private readonly roomBookingRequestRepository: Repository<RoomBookingRequest>
@@ -57,6 +59,15 @@ export class RoomBookingRequestsService {
         const result = await this.roomBookingRequestRepository.save(request)
 
         this.roomBookingLogger.log(`Create room booking request successfully at ${this.getCurrentTime()}`)
+
+        // Send mail
+        try {
+            if (result.customerEmail) {
+                await this.mailService.sendHotelBookingConfirmation(result.customerEmail, result.customerName)
+            }
+        } catch (error) {
+            this.roomBookingLogger.log(`Failed to send booking email: ${error instanceof Error ? error.message : String(error)}`)
+        }
         
         return result
     }
