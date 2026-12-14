@@ -22,6 +22,25 @@ function formatDateTime(value: string) {
   }).format(date)
 }
 
+/** Thư xác nhận soạn sẵn; nhân viên mở bằng ứng dụng mail của máy rồi bấm gửi. */
+function confirmationMailto(request: TableBookingRequestRecord) {
+  const details = [
+    request.arrivalAt ? `- Thời gian đến: ${formatDateTime(request.arrivalAt)}` : "",
+    request.guestCount ? `- Số khách: ${request.guestCount}` : "",
+    request.tableNumber ? `- Bàn: ${request.tableNumber}` : "",
+  ].filter(Boolean)
+  const body = [
+    `Chào ${request.customerName || "quý khách"},`,
+    "",
+    "Cây Phượng K18 xác nhận đã nhận yêu cầu đặt bàn của quý khách.",
+    ...details,
+    "",
+    "Nếu cần thay đổi, quý khách vui lòng trả lời email này.",
+    "Hẹn gặp quý khách tại Cây Phượng K18.",
+  ].join("\n")
+  return `mailto:${request.customerEmail}?subject=${encodeURIComponent("Xác nhận đặt bàn - Cây Phượng K18")}&body=${encodeURIComponent(body)}`
+}
+
 function statusLabel(value: TableBookingStatus) {
   const status = value.trim().toUpperCase()
   if (status === "PENDING") return "Chờ tiếp nhận"
@@ -447,7 +466,11 @@ export default function AdminTableBookingRequestsPage() {
               <span>Ghi chú của khách</span>
               <p>{selectedRequest.note?.trim() || "Khách không để lại ghi chú."}</p>
             </div>
-            {selectedRequest.customerPhone && (
+            {selectedRequest.customerEmail ? (
+              <a className="admin-primary-button admin-table-booking-call-button" href={confirmationMailto(selectedRequest)}>
+                Gửi mail xác nhận
+              </a>
+            ) : selectedRequest.customerPhone && (
               <CallCustomerLink className="admin-primary-button admin-table-booking-call-button" phone={selectedRequest.customerPhone}>
                 Gọi khách hàng
               </CallCustomerLink>

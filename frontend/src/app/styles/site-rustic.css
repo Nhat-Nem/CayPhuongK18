@@ -90,8 +90,9 @@ body:has(.rustic-site:not(:has(.rustic-home))) .site-header { box-shadow: none; 
 .rustic-site .menu-reservation-note > a span {
   color: var(--rustic-on-dark);
 }
-.rustic-site .menu-reservation-note > a { background: var(--rustic-red); border-radius: 6px; text-transform: none; font-size: .85rem; }
-.rustic-site .menu-reservation-note > a:hover { background: var(--rustic-red-hover); }
+.rustic-site :is(.menu-reservation-note > a, .careers-cta > a, .dish-order-link) { background: var(--rustic-red); border-radius: 6px; text-transform: none; font-size: .85rem; }
+.rustic-site :is(.menu-reservation-note > a, .careers-cta > a, .dish-order-link):hover { background: var(--rustic-red-hover); }
+.rustic-site .dish-order-link, .rustic-site .dish-order-link:hover { color: var(--rustic-on-dark); }
 .rustic-site :is(.menu-identity, .careers-cta, .story-closing) :is(.eyebrow, .script, p, strong, a:not(.button-link)) { color: var(--rustic-on-dark); }
 .rustic-site .hero:not(.home-hero) :is(h1, p, .hero-kicker) { color: var(--rustic-on-dark); }
 .rustic-site .hero:not(.home-hero) .hero-overlay { background: linear-gradient(180deg, color-mix(in oklab, var(--rustic-ink) 28%, transparent), var(--rustic-photo-shade)); }
@@ -135,5 +136,29 @@ body:has(.rustic-site:not(:has(.rustic-home))) .site-header { box-shadow: none; 
   .rustic-site .offer-featured .offer-card-image { min-height: 320px; }
   .rustic-site .offer-featured .offer-card-content { padding: clamp(28px, 3vw, 44px); }
 }
-/* Ưu đãi chưa có ảnh: nền nhạt thay cho khoảng trắng. */
+/* Ưu đãi chưa có ảnh: khung thấp, mức giảm in to ở giữa thay cho khoảng trống. */
 .rustic-site .offer-card-image .offer-image-placeholder { height: 100%; background: var(--rustic-leaf-soft); }
+.rustic-site .offer-card-image:has(.offer-image-placeholder) { height: 170px; min-height: 0; }
+.rustic-site .offer-card-image:has(.offer-image-placeholder) .offer-discount-badge { inset: 50% auto auto 50%; transform: translate(-50%, -50%); min-width: 0; min-height: 0; padding: 0; border-radius: 0; background: none; box-shadow: none; color: var(--rustic-leaf); font-family: "Source Serif 4:SemiBold", Georgia, serif; font-size: clamp(2.75rem, 6vw, 4rem); }
+@media (min-width: 701px) {
+  .rustic-site .offer-featured .offer-card-image:has(.offer-image-placeholder) { height: 100%; min-height: 320px; }
+}
+/* Huy hiệu giảm giá theo màu đỏ chủ đạo thay cho xanh navy. */
+.rustic-site .offer-discount-badge { background: var(--rustic-red); box-shadow: 0 8px 22px color-mix(in oklab, var(--rustic-red) 30%, transparent); }
+/* Ảnh ưu đãi thường có chữ: hiện trọn ảnh, phần dư tô nền nhạt. */
+.rustic-site .offer-card-image:has(img) { background: var(--rustic-leaf-soft); }
+.rustic-site .offer-card-image img { object-fit: contain; }
+/* Số ngày còn lại thay cho câu mô tả lặp lại mức giảm. */
+.rustic-site .offer-card-content .offer-remaining { margin: 6px 0 16px; color: var(--rustic-leaf); font-family: "Montserrat:SemiBold", sans-serif; font-size: .8125rem; }
+.rustic-site .offer-card-content .offer-remaining.is-ending { color: var(--rustic-red); }
+.rustic-site .offer-card-content > a.offer-book-link { align-self: flex-start; gap: 10px; margin-top: auto; padding: 11px 18px; border: 0; border-radius: 6px; background: var(--rustic-red); color: var(--rustic-on-dark); font-size: .85rem; text-transform: none; }
+.rustic-site .offer-card-content > a.offer-book-link:hover { background: var(--rustic-red-hover); color: var(--rustic-on-dark); }
+.rustic-site .offer-card-content > a.offer-book-link + a { margin-top: 20px; }
+/* Thẻ lẻ cuối hàng (.offer-wide): trải hết bề ngang, ảnh bên trái như ưu đãi nổi bật. */
+@media (min-width: 701px) {
+  .rustic-site .offer-wide { grid-column: 1 / -1; display: grid; grid-template-columns: 2fr 3fr; min-height: 280px; }
+  .rustic-site .offer-wide .offer-card-image { height: 100%; min-height: 280px; }
+  .rustic-site :is(.offer-featured, .offer-wide) .offer-card-image img { position: absolute; inset: 0; }
+  .rustic-site :is(.offer-featured, .offer-wide) .offer-card-content { justify-content: center; }
+  .rustic-site :is(.offer-featured, .offer-wide) .offer-card-content > a.offer-book-link { margin-top: 0; }
+}

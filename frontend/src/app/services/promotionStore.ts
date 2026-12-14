@@ -137,6 +137,15 @@ export function promotionStatus(item: PromotionRecord) {
   return "active" as const
 }
 
+/** Số ngày lịch còn lại tới ngày kết thúc (0 = kết thúc hôm nay); null khi chưa bắt đầu. */
+export function promotionDaysLeft(item: PromotionRecord, now = new Date()) {
+  const today = new Date(now)
+  today.setHours(0, 0, 0, 0)
+  if (today < new Date(`${item.startDate}T00:00:00`)) return null
+  const end = new Date(`${item.endDate}T00:00:00`)
+  return Math.round((end.getTime() - today.getTime()) / 86400000)
+}
+
 export function promotionStatusLabel(item: PromotionRecord) {
   if (item.backendStatus === "INACTIVE") return "Đã tắt"
 

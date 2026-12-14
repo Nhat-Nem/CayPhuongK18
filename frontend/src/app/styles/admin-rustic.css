@@ -483,7 +483,7 @@
 .admin-room-app :is(.admin-room-form-heading, .admin-s2-section-heading) h2,
 .admin-room-modal h2, .admin-menu-category-summary h2 { font-family: "Montserrat", sans-serif; font-weight: 600; font-size: 1.125rem; }
 .admin-room-cell strong { font-size: .9375rem; }
-.admin-room-cell span, .admin-s2-table td small { color: var(--rustic-muted); font-size: .8125rem; }
+.admin-room-cell span, .admin-s2-table td small, .admin-room-app .admin-recruitment-table td small { color: var(--rustic-muted); font-size: .8125rem; }
 .admin-room-empty { font-size: .875rem; }
 .admin-room-empty strong { font-size: 1rem; }
 .admin-room-form-notice.error, .admin-room-booking-message.error, .admin-room-booking-modal-error, .admin-table-booking-message.is-error, .admin-room-app .booking-form-error { color: var(--rustic-red-hover); background: var(--rustic-paper); border-color: var(--rustic-line); font-family: "Montserrat", sans-serif; font-size: .875rem; overflow-wrap: anywhere; }

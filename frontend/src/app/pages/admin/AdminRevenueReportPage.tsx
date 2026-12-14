@@ -358,7 +358,7 @@ export default function AdminRevenueReportPage() {
   // Bảng chi tiết hiện 10 dòng mỗi trang; file Excel vẫn xuất đủ.
   const foodPager = usePagination(foodRows)
   const hotelPager = usePagination(paidRoomStays)
-  const totalPager = usePagination(totalDailyRows)
+  const totalPager = usePagination(useMemo(() => [...totalDailyRows].reverse(), [totalDailyRows]))
 
   const foodQuantity = foodRows.reduce((sum, row) => sum + row.quantitySold, 0)
   const uniqueRooms = new Set(paidRoomStays.map((stay) => String(stay.roomId))).size
@@ -580,7 +580,7 @@ export default function AdminRevenueReportPage() {
           </div>
         ) : (
           <div className="admin-revenue-bars">
-            {activeTrend.slice(-14).map((row) => (
+            {activeTrend.slice(-14).reverse().map((row) => (
               <div className="admin-revenue-bar-row" key={row.date}>
                 <span>{formatDate(row.date)}</span>
                 <div className="admin-revenue-bar-track">
