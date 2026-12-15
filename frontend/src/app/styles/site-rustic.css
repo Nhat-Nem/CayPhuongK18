@@ -90,9 +90,9 @@ body:has(.rustic-site:not(:has(.rustic-home))) .site-header { box-shadow: none; 
 .rustic-site .menu-reservation-note > a span {
   color: var(--rustic-on-dark);
 }
-.rustic-site :is(.menu-reservation-note > a, .careers-cta > a, .dish-order-link) { background: var(--rustic-red); border-radius: 6px; text-transform: none; font-size: .85rem; }
-.rustic-site :is(.menu-reservation-note > a, .careers-cta > a, .dish-order-link):hover { background: var(--rustic-red-hover); }
-.rustic-site .dish-order-link, .rustic-site .dish-order-link:hover { color: var(--rustic-on-dark); }
+.rustic-site :is(.menu-reservation-note > a, .careers-cta > a, .dish-order-link, .career-detail-content aside > a, .offer-detail-header > a) { background: var(--rustic-red); border-radius: 6px; text-transform: none; font-size: .85rem; }
+.rustic-site :is(.menu-reservation-note > a, .careers-cta > a, .dish-order-link, .career-detail-content aside > a, .offer-detail-header > a):hover { background: var(--rustic-red-hover); }
+.rustic-site :is(.dish-order-link, .career-detail-content aside > a, .offer-detail-header > a), .rustic-site :is(.dish-order-link, .career-detail-content aside > a, .offer-detail-header > a):hover { color: var(--rustic-on-dark); }
 .rustic-site :is(.menu-identity, .careers-cta, .story-closing) :is(.eyebrow, .script, p, strong, a:not(.button-link)) { color: var(--rustic-on-dark); }
 .rustic-site .hero:not(.home-hero) :is(h1, p, .hero-kicker) { color: var(--rustic-on-dark); }
 .rustic-site .hero:not(.home-hero) .hero-overlay { background: linear-gradient(180deg, color-mix(in oklab, var(--rustic-ink) 28%, transparent), var(--rustic-photo-shade)); }
