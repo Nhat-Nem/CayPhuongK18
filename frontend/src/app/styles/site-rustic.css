@@ -162,3 +162,14 @@ body:has(.rustic-site:not(:has(.rustic-home))) .site-header { box-shadow: none; 
   .rustic-site :is(.offer-featured, .offer-wide) .offer-card-content { justify-content: center; }
   .rustic-site :is(.offer-featured, .offer-wide) .offer-card-content > a.offer-book-link { margin-top: 0; }
 }
+/* Ba vùng nền xanh đậm #a8b89a còn lại từ giao diện cũ: chữ phải đậm hơn để đạt 4.5:1. */
+.rustic-site :is(.room-list, .story-journey, .careers-culture) :is(.room-description, .room-price-preview :is(span, small), .room-facts :is(span, strong), .room-index, article > p, .careers-values > div > p) { color: var(--rustic-ink); }
+.rustic-site :is(.story-journey, .careers-culture) :is(article > span, .careers-values > div > span) { color: #4a3222; }
+/* Chữ phụ xám #676d70 trên nền kem/xanh nhạt suýt đạt chuẩn: dùng màu phụ của giao diện. */
+.rustic-site :is(.story-experience-card p, .careers-intro > p, .offers-heading > p) { color: var(--rustic-muted); }
+/* Chữ gợi ý trong ô nhập đủ đọc (4.5:1). */
+.rustic-site :is(input, textarea)::placeholder { color: #7a6f63; opacity: 1; }
+/* Chữ chức năng tối thiểu 12px, chữ nội dung tối thiểu 14px (trang Liên hệ, Thực đơn). */
+.rustic-site :is(.request-option-copy small, .form-heading-kicker, .map-card > span, .menu-catalog-nav > .eyebrow) { font-size: .75rem; }
+.rustic-site .form-submit > p { font-size: .875rem; }
+.rustic-site .request-options label.active .request-option-copy small { color: var(--rustic-on-dark); }

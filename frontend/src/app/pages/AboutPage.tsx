@@ -58,7 +58,6 @@ export default function AboutPage() {
 
       <section className="story-journey">
         <div className="story-section-heading">
-          <p className="eyebrow">HÀNH TRÌNH CỦA CHÚNG TÔI</p>
           <h2>Ba điều làm nên Cây Phượng K18</h2>
         </div>
         <div className="story-steps">
@@ -118,7 +117,6 @@ export default function AboutPage() {
       <section className="story-closing">
         <img src={closingImage} alt="Không gian Cây Phượng K18" />
         <div>
-          <p className="eyebrow">LỜI HẸN TỪ CÂY PHƯỢNG</p>
           <h2>Chúng tôi luôn dành sẵn cho bạn một chỗ ngồi</h2>
           <p>
             Dù bạn đến để nghỉ một đêm, dùng một bữa cơm hay chỉ ghé qua ngắm

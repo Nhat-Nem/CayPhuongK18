@@ -179,7 +179,6 @@ export default function HomePage() {
       <section className="section white centered">
         <div className="home-section-heading home-title-reveal">
           <div>
-            <p className="eyebrow">ƯU ĐÃI</p>
             <h2>Ưu đãi dành riêng cho bạn</h2>
           </div>
           <p>
@@ -192,7 +191,6 @@ export default function HomePage() {
       <section className="section olive centered">
         <div className="home-section-heading home-title-reveal">
           <div>
-            <p className="eyebrow">LƯU TRÚ KẾT HỢP</p>
             <h2>Nghỉ lại giữa không gian xanh</h2>
           </div>
           <p>
@@ -242,7 +240,6 @@ export default function HomePage() {
       <section id="dia-diem-du-lich" className="section pearl centered">
         <div className="home-section-heading home-title-reveal">
           <div>
-            <p className="eyebrow">KHÁM PHÁ ĐỊA PHƯƠNG</p>
             <h2>ĐỊA ĐIỂM DU LỊCH TÂY NINH</h2>
           </div>
           <p>

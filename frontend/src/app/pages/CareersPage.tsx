@@ -63,7 +63,6 @@ export default function CareersPage() {
       <section className="careers-openings">
         <div className="careers-openings-heading">
           <div>
-            <p className="eyebrow">CƠ HỘI ĐANG MỞ</p>
             <h2>Tìm vị trí dành cho bạn</h2>
           </div>
           <p>
@@ -110,7 +109,6 @@ export default function CareersPage() {
       </section>
       <section className="careers-cta">
         <div>
-          <p className="eyebrow">BẮT ĐẦU HÀNH TRÌNH MỚI</p>
           <h2>Gửi hồ sơ và kể chúng tôi nghe về bạn</h2>
           <p>
             Hồ sơ có thể gửi trực tiếp qua email. Đội ngũ sẽ phản hồi khi kinh

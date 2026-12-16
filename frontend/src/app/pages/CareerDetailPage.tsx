@@ -47,7 +47,6 @@ export default function CareerDetailPage() {
         {item && (
           <>
             <div>
-              <p className="eyebrow">THÔNG TIN VỊ TRÍ</p>
               <h2>Mô tả công việc</h2>
               <p>{item.description}</p>
             </div>

@@ -127,3 +127,11 @@ body:has(.rustic-site) .social-toggle { background: #b2412b; }
 body:has(.rustic-site) .footer-social a { background: #b2412b; border-color: #b2412b; }
 body:has(.rustic-site) .footer-social a:hover { background: #8f3220; border-color: #ffd9a8; }
 body:has(.rustic-site) .footer-social img { filter: brightness(0) invert(1) sepia(.25); }
+/* Chữ chức năng tối thiểu 12px, chữ phụ đủ tương phản 4.5:1. */
+body:has(.rustic-site) .quick-phone-copy small { font-size: .75rem; }
+.rustic-home :is(.rh-story .vietnamese-about-image > span, .testimonial-avatar, .verified-guest) { font-size: .75rem; }
+.rustic-home .testimonial-author span { color: var(--rustic-muted); }
+/* Album ảnh không tự chạy: khách tự kéo ngang, bản sao dùng cho vòng lặp được ẩn. */
+.rustic-home .guest-album-track { animation: none; }
+.rustic-home .guest-album-row { overflow-x: auto; scrollbar-width: thin; }
+.rustic-home .guest-album-sequence[aria-hidden="true"] { display: none; }

@@ -95,7 +95,7 @@ export default function MenuDetailPage() {
         {related.length > 0 && (
           <section className="related-dishes">
             <div className="related-heading">
-              <div><p className="eyebrow">GỢI Ý CHO BẠN</p><h2>Khám phá thêm món ngon</h2></div>
+              <div><h2>Khám phá thêm món ngon</h2></div>
               <a href="/menu">Xem toàn bộ thực đơn <span>→</span></a>
             </div>
             <div className="related-dish-grid">
