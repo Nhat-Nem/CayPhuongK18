@@ -44,7 +44,6 @@ export default function MenuPage() {
       <section className="section menu-section">
         <div className="menu-heading">
           <div>
-            <p className="eyebrow">THỰC ĐƠN CÂY PHƯỢNG K18</p>
             <h2>
               Chọn một món ngon,
               <br />

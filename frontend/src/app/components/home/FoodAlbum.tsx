@@ -37,7 +37,6 @@ export default function FoodAlbum() {
     <section id="trai-nghiem" className="section food-album-section">
       <div className="food-album-heading home-title-reveal">
         <div>
-          <p className="eyebrow">ẨM THỰC</p>
           <h2>Hương vị trong từng trang</h2>
         </div>
         <p>

@@ -48,7 +48,6 @@ export default function ActivityAlbumMarquee() {
   return (
     <section className="guest-album-section">
       <div className="guest-gallery-heading home-title-reveal">
-        <p className="eyebrow">KHOẢNH KHẮC CÂY PHƯỢNG K18</p>
         <h2>Không gian &amp; ẩm thực</h2>
       </div>
       {loading ? (

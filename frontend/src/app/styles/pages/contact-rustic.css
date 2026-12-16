@@ -408,7 +408,7 @@
 
 .rustic-site .contact-page .contact-method > div:nth-child(2) > span {
   color: var(--rustic-red);
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   font-weight: 700;
 }
 
@@ -423,7 +423,7 @@
 
 .rustic-site .contact-page .contact-method small {
   color: var(--rustic-muted);
-  font-size: 0.72rem;
+  font-size: 0.875rem;
   line-height: 1.45;
 }
 
@@ -544,7 +544,7 @@
   border-radius: 999px;
   background: var(--rustic-red);
   color: var(--rustic-on-dark);
-  font-size: 0.66rem;
+  font-size: 0.75rem;
   white-space: nowrap;
 }
 

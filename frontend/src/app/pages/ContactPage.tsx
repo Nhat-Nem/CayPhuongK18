@@ -536,7 +536,6 @@ export default function ContactPage() {
       <section className="contact-overview">
         <div className="contact-overview-heading">
           <div>
-            <p className="eyebrow">THÔNG TIN LIÊN HỆ</p>
             <h2>
               Kết nối với
               <br />
