@@ -15,7 +15,10 @@ export type RoomStayRecord = {
   checkInAt: string
   checkOutAt: string | null
   roomPrice: string | number
+  /** Tiền phòng sau khi trừ ưu đãi, chưa gồm VAT. */
   totalAmount: string | number
+  /** Chỉ có khi backend đã hỗ trợ ưu đãi cho lượt lưu trú (kể cả khi bằng 0). */
+  discountAmount?: string | number
   paymentStatus: "PAID" | "UNPAID" | string
   paymentMethod: RoomStayPaymentMethod | null
   status: "CHECKED_IN" | "CHECKED_OUT" | string
@@ -45,12 +48,13 @@ export function checkInRoomStay(payload: CheckInRoomStayPayload) {
 export function checkOutRoomStay(
   id: string | number,
   paymentMethod: RoomStayPaymentMethod,
+  promotionId?: string,
 ) {
   return apiRequest<RoomStayRecord>(
     `/api/v1/room-stays/${encodeURIComponent(String(id))}/checkout`,
     {
       method: "POST",
-      body: JSON.stringify({ paymentMethod }),
+      body: JSON.stringify(promotionId ? { paymentMethod, promotionId } : { paymentMethod }),
     },
   )
 }

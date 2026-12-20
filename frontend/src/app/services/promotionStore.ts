@@ -117,6 +117,19 @@ export function promotionApplyTypeLabel(type: PromotionApplyType) {
 }
 
 
+export function promotionDiscountLabel(type: string | null | undefined, value: number) {
+  return type === "FIXED_AMOUNT"
+    ? `-${new Intl.NumberFormat("vi-VN").format(value)} VNĐ`
+    : `-${value}%`
+}
+
+/** Số tiền được giảm, tính giống backend của đơn món: làm tròn 2 số lẻ, không vượt quá số tiền gốc. */
+export function promotionDiscount(item: PromotionRecord | null, amount: number) {
+  if (!item) return 0
+  const discount = item.discountType === "FIXED_AMOUNT" ? item.discountPercent : amount * item.discountPercent / 100
+  return Number(Math.max(0, Math.min(discount, amount)).toFixed(2))
+}
+
 export function formatPromotionDate(value: string) {
   const normalized = dateOnly(value)
   const [year, month, day] = normalized.split("-")

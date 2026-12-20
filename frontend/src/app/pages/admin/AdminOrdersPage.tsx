@@ -29,6 +29,7 @@ import {
 import { defaultContactSettings, getContactSettings } from "@/app/services/contactApi"
 import {
   getPromotions,
+  promotionDiscountLabel,
   promotionStatus,
   type PromotionRecord,
 } from "@/app/services/promotionStore"
@@ -60,12 +61,6 @@ function canEditOrder(order: OrderRecord) {
     order.status !== "CANCELLED" &&
     order.paymentStatus !== "PAID"
   )
-}
-
-function promotionDiscountLabel(type: string | null | undefined, value: number) {
-  return type === "FIXED_AMOUNT"
-    ? `-${new Intl.NumberFormat("vi-VN").format(value)} VNĐ`
-    : `-${value}%`
 }
 
 type DraftOrderItem = {
