@@ -537,3 +537,6 @@
   .admin-room-booking-call, .admin-table-booking-call, .admin-room-status, .admin-room-booking-status,
   .admin-table-booking-status, .admin-table-booking-type, .admin-promotion-status, .admin-promotion-type
 ) { font-size: .75rem; }
+
+/* Nút xác nhận nhận/trả phòng đang bị khóa phải nhìn ra là không bấm được. */
+.admin-room-booking-action-form .admin-primary-button:disabled { opacity: .5; cursor: not-allowed; }

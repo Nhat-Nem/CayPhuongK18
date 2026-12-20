@@ -3,9 +3,11 @@ import { useEffect, useMemo, useState, type FormEvent } from "react"
 import AdminFormModal from "@/app/components/admin/AdminFormModal"
 import AdminPagination, { usePagination } from "@/app/components/admin/AdminPagination"
 import AdminRoomLayout from "@/app/components/admin/AdminRoomLayout"
+import RoomPromotionField from "@/app/components/admin/RoomPromotionField"
 import { vatOf } from "@/app/utils/vat"
 import DateField from "@/app/components/common/DateField"
 import type { RoomPrototype } from "@/app/data/roomPrototype"
+import { promotionDiscount, type PromotionRecord } from "@/app/services/promotionStore"
 import { getRooms } from "@/app/services/roomApi"
 import {
   checkInRoomStay,
@@ -69,6 +71,7 @@ export default function AdminWalkInPage({ embedded = false, createSignal = 0 }: 
   const [activeRoomAction, setActiveRoomAction] = useState<WalkInRoomAction | null>(null)
   const [selectedRoomId, setSelectedRoomId] = useState("")
   const [paymentMethod, setPaymentMethod] = useState<RoomStayPaymentMethod>("CASH")
+  const [promotion, setPromotion] = useState<PromotionRecord | null>(null)
   const [actionLoading, setActionLoading] = useState(false)
   const [actionError, setActionError] = useState("")
 
@@ -214,6 +217,7 @@ export default function AdminWalkInPage({ embedded = false, createSignal = 0 }: 
     }
 
     setPaymentMethod("CASH")
+    setPromotion(null)
     setActionError("")
     setActiveRoomAction({ kind: "check-out", record, stay })
   }
@@ -242,7 +246,7 @@ export default function AdminWalkInPage({ embedded = false, createSignal = 0 }: 
           walkInVisitId: String(activeRoomAction.record.id),
         })
       } else {
-        await checkOutRoomStay(activeRoomAction.stay.id, paymentMethod)
+        await checkOutRoomStay(activeRoomAction.stay.id, paymentMethod, promotion?.id)
       }
 
       setActiveRoomAction(null)
@@ -268,7 +272,11 @@ export default function AdminWalkInPage({ embedded = false, createSignal = 0 }: 
   const checkoutAmount = activeRoomAction?.kind === "check-out"
     ? nightsSince(activeRoomAction.stay.checkInAt) * Number(activeRoomAction.stay.roomPrice)
     : 0
-  const checkoutVat = vatOf(checkoutAmount)
+  const checkoutDiscount = promotionDiscount(promotion, checkoutAmount)
+  const checkoutNet = checkoutAmount - checkoutDiscount
+  const checkoutVat = vatOf(checkoutNet)
+  // Backend chưa có discountAmount sẽ bỏ qua ưu đãi và ghi doanh thu nguyên giá, nên chặn xác nhận.
+  const promotionSupported = activeRoomAction?.kind === "check-out" && activeRoomAction.stay.discountAmount !== undefined
 
   const content = (
     <>
@@ -527,17 +535,29 @@ export default function AdminWalkInPage({ embedded = false, createSignal = 0 }: 
             <p className="admin-room-booking-modal-note admin-s2-full">
               {activeRoomAction.stay.room?.name || `Phòng #${activeRoomAction.stay.roomId}`} · {formatMoney(Number(activeRoomAction.stay.roomPrice))}/đêm. Hệ thống tính tiền theo số đêm lưu trú và ghi doanh thu sau khi xác nhận thanh toán.
             </p>
+            <RoomPromotionField
+              promotion={promotion}
+              onChange={setPromotion}
+              supported={promotionSupported}
+              disabled={actionLoading}
+            />
             <div className="admin-order-payment-summary admin-s2-full">
               <p>
                 <span>Tiền phòng ({nightsSince(activeRoomAction.stay.checkInAt)} đêm)</span>
                 <span>{formatMoney(checkoutAmount)}</span>
               </p>
+              {promotion && (
+                <p className="admin-order-payment-discount">
+                  <span>Ưu đãi {promotion.name}</span>
+                  <span>-{formatMoney(checkoutDiscount)}</span>
+                </p>
+              )}
               <p>
                 <span>VAT 8%</span>
                 <span>+{formatMoney(checkoutVat)}</span>
               </p>
               <p className="admin-order-payment-total">
-                Thành tiền dự kiến: <strong>{formatMoney(checkoutAmount + checkoutVat)}</strong>
+                Thành tiền dự kiến: <strong>{formatMoney(checkoutNet + checkoutVat)}</strong>
               </p>
             </div>
             <label className="admin-s2-full">
@@ -551,7 +571,7 @@ export default function AdminWalkInPage({ embedded = false, createSignal = 0 }: 
             {actionError && <div className="admin-room-booking-modal-error admin-s2-full" role="alert">{adminMessage(actionError)}</div>}
             <div className="admin-s2-form-actions admin-s2-full">
               <button className="admin-secondary-button" type="button" onClick={() => setActiveRoomAction(null)} disabled={actionLoading}>Hủy</button>
-              <button className="admin-primary-button" type="submit" disabled={actionLoading}>
+              <button className="admin-primary-button" type="submit" disabled={actionLoading || (promotion !== null && !promotionSupported)}>
                 {actionLoading ? "Đang lưu thanh toán..." : "Xác nhận trả phòng"}
               </button>
             </div>
