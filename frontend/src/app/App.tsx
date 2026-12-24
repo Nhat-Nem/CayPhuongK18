@@ -1,5 +1,5 @@
 // @ts-nocheck -- imported legacy code written for looser compiler settings
-import { useEffect, useState, type ReactNode } from "react"
+import { lazy, Suspense, useEffect, useState, type ReactNode } from "react"
 import LanguageContext, { type Language } from "@/app/i18n/LanguageContext"
 import usePageTranslation from "@/app/hooks/usePageTranslation"
 import { routes } from "@/app/config/routes"
@@ -16,24 +16,26 @@ import OffersPage from "@/app/pages/OffersPage"
 import OfferDetailPage from "@/app/pages/OfferDetailPage"
 import RoomDetailPage from "@/app/pages/RoomDetailPage"
 import MenuDetailPage from "@/app/pages/MenuDetailPage"
-import AdminRoomsPage from "@/app/pages/admin/AdminRoomsPage"
-import AdminRoomCreatePage from "@/app/pages/admin/AdminRoomCreatePage"
-import AdminRoomEditPage from "@/app/pages/admin/AdminRoomEditPage"
-import AdminMenuPage from "@/app/pages/admin/AdminMenuPage"
-import AdminOrdersPage from "@/app/pages/admin/AdminOrdersPage"
-import AdminRevenueReportPage from "@/app/pages/admin/AdminRevenueReportPage"
-import AdminReviewsPage from "@/app/pages/admin/AdminReviewsPage"
-import AdminGalleryPage from "@/app/pages/admin/AdminGalleryPage"
-import AdminRoomBookingRequestsPage from "@/app/pages/admin/AdminRoomBookingRequestsPage"
-import AdminTableBookingRequestsPage from "@/app/pages/admin/AdminTableBookingRequestsPage"
-import AdminContactPage from "@/app/pages/admin/AdminContactPage"
-import AdminLoginPage from "@/app/pages/admin/AdminLoginPage"
-import AdminRecruitmentsPage from "@/app/pages/admin/AdminRecruitmentsPage"
-import AdminRecruitmentCreatePage from "@/app/pages/admin/AdminRecruitmentCreatePage"
-import AdminRecruitmentEditPage from "@/app/pages/admin/AdminRecruitmentEditPage"
-import AdminPromotionsPage from "@/app/pages/admin/AdminPromotionsPage"
 import NotFoundPage from "@/app/pages/NotFoundPage"
 import { getAuthenticatedUser, isAdminAuthenticated } from "@/app/utils/adminAuth"
+
+// Trang quản trị chỉ tải khi mở /admin, để khách không phải tải kèm.
+const AdminRoomsPage = lazy(() => import("@/app/pages/admin/AdminRoomsPage"))
+const AdminRoomCreatePage = lazy(() => import("@/app/pages/admin/AdminRoomCreatePage"))
+const AdminRoomEditPage = lazy(() => import("@/app/pages/admin/AdminRoomEditPage"))
+const AdminMenuPage = lazy(() => import("@/app/pages/admin/AdminMenuPage"))
+const AdminOrdersPage = lazy(() => import("@/app/pages/admin/AdminOrdersPage"))
+const AdminRevenueReportPage = lazy(() => import("@/app/pages/admin/AdminRevenueReportPage"))
+const AdminReviewsPage = lazy(() => import("@/app/pages/admin/AdminReviewsPage"))
+const AdminGalleryPage = lazy(() => import("@/app/pages/admin/AdminGalleryPage"))
+const AdminRoomBookingRequestsPage = lazy(() => import("@/app/pages/admin/AdminRoomBookingRequestsPage"))
+const AdminTableBookingRequestsPage = lazy(() => import("@/app/pages/admin/AdminTableBookingRequestsPage"))
+const AdminContactPage = lazy(() => import("@/app/pages/admin/AdminContactPage"))
+const AdminLoginPage = lazy(() => import("@/app/pages/admin/AdminLoginPage"))
+const AdminRecruitmentsPage = lazy(() => import("@/app/pages/admin/AdminRecruitmentsPage"))
+const AdminRecruitmentCreatePage = lazy(() => import("@/app/pages/admin/AdminRecruitmentCreatePage"))
+const AdminRecruitmentEditPage = lazy(() => import("@/app/pages/admin/AdminRecruitmentEditPage"))
+const AdminPromotionsPage = lazy(() => import("@/app/pages/admin/AdminPromotionsPage"))
 
 export default function App() {
   const [language, setLanguage] = useState<Language>(() => {
@@ -252,7 +254,7 @@ export default function App() {
 
   return (
     <LanguageContext.Provider value={{ language, toggleLanguage }}>
-      {page}
+      <Suspense fallback={null}>{page}</Suspense>
     </LanguageContext.Provider>
   )
 }

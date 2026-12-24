@@ -16,6 +16,7 @@ import {
 } from "@/app/services/contactApi"
 import { getPublicRooms } from "@/app/services/roomApi"
 import type { RoomPrototype } from "@/app/data/roomPrototype"
+import { vietnamDate } from "@/app/utils/vietnamDate"
 
 type RequestType = "Đặt bàn" | "Đặt phòng" | "Feedback"
 
@@ -187,7 +188,7 @@ export default function ContactPage() {
         }
         const arrivalAt = `${arrivalDate}T${arrivalTime}:00+07:00`
         if (new Date(arrivalAt).getTime() < Date.now()) {
-          throw new Error("Thời gian đến phải sau thời điểm hiện tại.")
+          throw new Error("Vui lòng chọn thời gian đến sau thời điểm hiện tại.")
         }
 
         const booking = await createTableBookingRequest({
@@ -407,7 +408,7 @@ export default function ContactPage() {
                           required
                           name="checkIn"
                           value={checkIn}
-                          min={new Date().toISOString().slice(0, 10)}
+                          min={vietnamDate()}
                           onChange={(value) => {
                             setCheckIn(value)
                             setFormError("")
@@ -442,7 +443,7 @@ export default function ContactPage() {
                         required
                         name="arrivalDate"
                         value={arrivalDate}
-                        min={new Date().toISOString().slice(0, 10)}
+                        min={vietnamDate()}
                         onChange={(value) => {
                           setArrivalDate(value)
                           setFormError("")

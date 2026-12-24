@@ -17,7 +17,7 @@ export default function CareersPage() {
         setCareerOpenings(result.items)
         setError("")
       })
-      .catch((err: Error) => setError(err.message))
+      .catch(() => setError("Danh sách tuyển dụng tạm thời chưa tải được. Vui lòng thử lại sau."))
       .finally(() => setLoading(false))
   }, [])
 

@@ -1,6 +1,7 @@
 // @ts-nocheck -- imported legacy code written for looser compiler settings
 import { apiRequest, apiRequestAll } from "@/app/services/api"
 import { splitBookingDetails } from "@/app/services/contactFormsApi"
+import { vietnamDate } from "@/app/utils/vietnamDate"
 
 export type TableBookingStatus =
   | "PENDING"
@@ -91,6 +92,27 @@ function normalizeStatus(value?: string): TableBookingStatus {
 export async function getTableBookingRequests(): Promise<TableBookingRequestRecord[]> {
   const rows = await apiRequestAll<BackendTableBookingRequest>("/api/v1/table-booking-requests")
   return rows.map(normalizeRecord)
+}
+
+/** Ngày khách đến; yêu cầu cũ chưa có thời gian đến thì tính theo lúc gửi. */
+export function visitDate(request: TableBookingRequestRecord) {
+  return request.arrivalAt ?? request.createdAt
+}
+
+/**
+ * Các bàn đã có khách trong một ngày (YYYY-MM-DD). Khách đang ngồi luôn giữ bàn trong hôm nay.
+ * shortcut: tính theo cả ngày, không theo giờ; khi quán cần xếp một bàn cho cả trưa và tối thì so thêm giờ đến.
+ */
+export function busyTablesOn(requests: TableBookingRequestRecord[], day: string, today = vietnamDate()) {
+  return new Set(
+    requests
+      .filter((request) => request.tableNumber && (
+        request.status === "SERVING"
+          ? day === today
+          : request.status === "CONFIRMED" && vietnamDate(visitDate(request)) === day
+      ))
+      .map((request) => request.tableNumber as string),
+  )
 }
 
 /** Khi xác nhận hoặc nhận khách tại bàn thì gửi kèm số bàn đã xếp. */

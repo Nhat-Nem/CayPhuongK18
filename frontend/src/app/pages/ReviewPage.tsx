@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react"
 import Hero from "@/app/components/common/Hero"
 import Shell from "@/app/components/layout/Shell"
+import { requestMessage } from "@/app/components/common/requestMessage"
 import { createReview } from "@/app/services/contactFormsApi"
 
 type ReviewFormState = {
@@ -50,11 +51,7 @@ export default function ReviewPage() {
 
       setReviewCode(result.id ? `DG-${String(result.id).padStart(6, "0")}` : "")
     } catch (submitError) {
-      setError(
-        submitError instanceof Error
-          ? submitError.message
-          : "Không thể gửi đánh giá. Vui lòng thử lại.",
-      )
+      setError(requestMessage(submitError, "Chưa thể gửi đánh giá lúc này. Vui lòng thử lại sau."))
     } finally {
       setSubmitting(false)
     }

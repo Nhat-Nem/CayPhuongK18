@@ -98,6 +98,21 @@ function normalizeRecord(
   }
 }
 
+/** Các đơn khác đã xác nhận hoặc đang ở, cùng hạng phòng và trùng ít nhất một đêm. */
+export function findOverlappingBookings(
+  record: RoomBookingRequestRecord,
+  records: RoomBookingRequestRecord[],
+) {
+  const roomType = record.roomType.trim().toLocaleLowerCase("vi")
+  return records.filter((item) =>
+    item.id !== record.id &&
+    (item.status === "CONFIRMED" || item.status === "SERVING") &&
+    item.roomType.trim().toLocaleLowerCase("vi") === roomType &&
+    item.checkIn < record.checkOut &&
+    record.checkIn < item.checkOut,
+  )
+}
+
 export async function createRoomBookingRequest(
   payload: CreateRoomBookingRequestPayload,
 ) {

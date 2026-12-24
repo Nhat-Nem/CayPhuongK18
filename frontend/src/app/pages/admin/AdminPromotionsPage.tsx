@@ -141,8 +141,8 @@ export default function AdminPromotionsPage() {
       setError("Vui lòng chọn đầy đủ ngày bắt đầu và ngày kết thúc.")
       return
     }
-    if (form.endDate <= form.startDate) {
-      setError("Ngày kết thúc phải sau ngày bắt đầu.")
+    if (form.endDate < form.startDate) {
+      setError("Ngày kết thúc không được trước ngày bắt đầu.")
       return
     }
 
