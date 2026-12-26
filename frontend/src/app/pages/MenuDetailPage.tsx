@@ -19,11 +19,14 @@ export default function MenuDetailPage() {
 
     Promise.all([getMenuDishById(id), getMenuDishes()])
       .then(([current, all]) => {
-        if (!current) throw new Error("Không tìm thấy món ăn.")
+        if (!current) {
+          setError("Không tìm thấy món ăn.")
+          return
+        }
         setDish(current)
         setRelated(all.filter((item) => item.id !== current.id).slice(0, 3))
       })
-      .catch((err: Error) => setError(err.message))
+      .catch(() => setError("Thông tin món ăn tạm thời chưa tải được. Vui lòng thử lại sau hoặc liên hệ để được tư vấn."))
       .finally(() => setLoading(false))
   }, [id])
 
@@ -41,7 +44,7 @@ export default function MenuDetailPage() {
       <Shell>
         <Hero image="06f7b.png" title="ẨM THỰC" />
         <section className="section centered">
-          <h2>Không tìm thấy món ăn</h2>
+          <h2>Chưa xem được món ăn này</h2>
           <p>{error}</p>
           <a className="button-link" href="/menu">Quay lại thực đơn</a>
         </section>

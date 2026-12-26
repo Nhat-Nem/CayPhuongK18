@@ -13,6 +13,7 @@ import type { RoomPrototype } from "@/app/data/roomPrototype"
 import { promotionDiscount, type PromotionRecord } from "@/app/services/promotionStore"
 import { getRooms } from "@/app/services/roomApi"
 import {
+  findOverlappingBookings,
   getRoomBookingRequests,
   updateRoomBookingRequestStatus,
   type RoomBookingRequestRecord,
@@ -97,22 +98,21 @@ function roomChoicesForRequest(
   const available = rooms.filter((room) =>
     room.status === "AVAILABLE" && !occupiedRoomIds.has(String(room.id)),
   )
-  const requested = record.roomType.trim().toLocaleLowerCase("vi")
-  const matching = available.filter((room) =>
-    [room.name, room.type, room.code].some((value) =>
-      value.trim().toLocaleLowerCase("vi") === requested,
-    ),
-  )
+  const matching = matchingRooms(record, available)
 
   return matching.length ? matching : available
 }
 
-/** Phòng khớp hạng khách đã chọn (form khách lưu tên phòng vào roomType). */
-function roomForRequest(record: RoomBookingRequestRecord, rooms: RoomPrototype[]) {
+/** Các phòng khớp hạng khách đã chọn (form khách lưu tên phòng vào roomType). */
+function matchingRooms(record: RoomBookingRequestRecord, rooms: RoomPrototype[]) {
   const requested = record.roomType.trim().toLocaleLowerCase("vi")
-  return rooms.find((room) =>
+  return rooms.filter((room) =>
     [room.name, room.type, room.code].some((value) => value.trim().toLocaleLowerCase("vi") === requested),
   )
+}
+
+function roomForRequest(record: RoomBookingRequestRecord, rooms: RoomPrototype[]) {
+  return matchingRooms(record, rooms)[0]
 }
 
 function bookedNights(record: RoomBookingRequestRecord) {
@@ -205,6 +205,17 @@ export default function AdminRoomBookingRequestsPage() {
     status: RoomBookingStatus,
   ) => {
     if (status === record.status) return
+
+    if (status === "CONFIRMED") {
+      const overlapping = findOverlappingBookings(record, records)
+      const roomCount = Math.max(1, matchingRooms(record, rooms).filter((room) => room.status === "AVAILABLE").length)
+      if (overlapping.length >= roomCount) {
+        const list = overlapping
+          .map((item) => `- DP-${item.id.padStart(6, "0")} · ${item.customerName} · ${formatDate(item.checkIn)} – ${formatDate(item.checkOut)}`)
+          .join("\n")
+        if (!window.confirm(`“${record.roomType}” đã có khách trong những ngày này:\n${list}\n\nVẫn xác nhận đơn này?`)) return
+      }
+    }
 
     const previousStatus = record.status
     setUpdatingId(record.id)

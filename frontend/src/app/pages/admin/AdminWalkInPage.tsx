@@ -376,14 +376,17 @@ export default function AdminWalkInPage({ embedded = false, createSignal = 0 }: 
                           {getActiveStay(item) ? "Trả phòng & thanh toán" : "Thiếu lượt lưu trú"}
                         </button>
                       )}
-                      <button
-                        className="admin-icon-button danger"
-                        type="button"
-                        onClick={() => void removeRow(item.id)}
-                        title="Xóa"
-                      >
-                        ⌫
-                      </button>
+                      {/* Xóa khách đang ở thì phòng bị giữ mãi vì không còn chỗ bấm trả phòng. */}
+                      {!(item.status === "Đang phục vụ" && (roomDataError || getActiveStay(item))) && (
+                        <button
+                          className="admin-icon-button danger"
+                          type="button"
+                          onClick={() => void removeRow(item.id)}
+                          title="Xóa"
+                        >
+                          ⌫
+                        </button>
+                      )}
                     </div>
                   </td>
                 </tr>

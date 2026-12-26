@@ -19,7 +19,7 @@ export default function CareerDetailPage() {
 
     getRecruitmentById(id)
       .then((result) => setItem(result.item))
-      .catch((err: Error) => setError(err.message))
+      .catch(() => setError("Thông tin tuyển dụng tạm thời chưa tải được. Vui lòng thử lại sau."))
       .finally(() => setLoading(false))
   }, [id])
 
@@ -38,7 +38,7 @@ export default function CareerDetailPage() {
             </p>
           </>
         ) : (
-          <h1>Không tìm thấy vị trí tuyển dụng</h1>
+          <h1>Chưa xem được vị trí tuyển dụng này</h1>
         )}
       </section>
 

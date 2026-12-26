@@ -6,11 +6,14 @@ import AdminRoomLayout from "@/app/components/admin/AdminRoomLayout"
 import CallCustomerLink from "@/app/components/admin/CallCustomerLink"
 import { createTableBookingRequest } from "@/app/services/contactFormsApi"
 import {
+  busyTablesOn,
   getTableBookingRequests,
   updateTableBookingRequestStatus,
+  visitDate,
   type TableBookingStatus,
   type TableBookingRequestRecord,
 } from "@/app/services/tableBookingRequestApi"
+import { vietnamDate } from "@/app/utils/vietnamDate"
 
 function formatDateTime(value: string) {
   if (!value) return "—"
@@ -68,11 +71,6 @@ function isToday(value: string | null) {
   if (!value) return false
   const date = new Date(value)
   return !Number.isNaN(date.getTime()) && date.toDateString() === new Date().toDateString()
-}
-
-/** Ngày khách đến; yêu cầu cũ chưa có thời gian đến thì tính theo lúc gửi. */
-function visitDate(request: TableBookingRequestRecord) {
-  return request.arrivalAt ?? request.createdAt
 }
 
 function customerTypeLabel(request: TableBookingRequestRecord) {
@@ -159,20 +157,19 @@ export default function AdminTableBookingRequestsPage() {
   )
   const todayGuests = todayRequests.reduce((sum, request) => sum + (request.guestCount ?? 0), 0)
   const todayWalkIns = todayRequests.filter((request) => request.customerType === "WALK_IN").length
-  const busyTables = new Set(
-    requests
-      .filter((request) => (request.status === "CONFIRMED" || request.status === "SERVING") && request.tableNumber)
-      .map((request) => request.tableNumber as string),
-  )
+  const busyTables = busyTablesOn(requests, vietnamDate())
+  // Xếp bàn cho đơn đặt trước thì xét bàn trống của đúng ngày khách đến.
+  const assignBusyTables = assigning ? busyTablesOn(requests, vietnamDate(visitDate(assigning))) : busyTables
 
   const openAssign = (request: TableBookingRequestRecord) => {
     setFormError("")
-    setAssignTable(request.tableNumber ?? TABLE_NUMBERS.find((table) => !busyTables.has(table)) ?? "")
+    const busy = busyTablesOn(requests, vietnamDate(visitDate(request)))
+    setAssignTable(request.tableNumber ?? TABLE_NUMBERS.find((table) => !busy.has(table)) ?? "")
     setAssigning(request)
   }
 
   // Backend chưa trả lại số bàn, nên giữ số bàn vừa chọn trên màn hình.
-  const keepTable = (updated: TableBookingRequestRecord, tableNumber: string) => ({
+  const keepTable = (updated: TableBookingRequestRecord, tableNumber: string | null) => ({
     ...updated,
     tableNumber: updated.tableNumber ?? tableNumber,
   })
@@ -248,9 +245,9 @@ export default function AdminTableBookingRequestsPage() {
     try {
       const updated = await updateTableBookingRequestStatus(request.id, status)
       setRequests((current) => current.map((item) =>
-        item.id === updated.id ? updated : item,
+        item.id === updated.id ? keepTable(updated, item.tableNumber) : item,
       ))
-      setSelectedRequest((current) => current?.id === updated.id ? updated : current)
+      setSelectedRequest((current) => current?.id === updated.id ? keepTable(updated, current.tableNumber) : current)
     } catch (updateError) {
       setRequests((current) => current.map((item) =>
         item.id === request.id ? { ...item, status: previousStatus } : item,
@@ -496,8 +493,8 @@ export default function AdminTableBookingRequestsPage() {
               <select required value={assignTable} onChange={(event) => setAssignTable(event.target.value)}>
                 <option value="" disabled>Chọn bàn</option>
                 {TABLE_NUMBERS.map((table) => (
-                  <option key={table} value={table} disabled={busyTables.has(table) && table !== assigning.tableNumber}>
-                    {table}{busyTables.has(table) && table !== assigning.tableNumber ? " · đang có khách" : ""}
+                  <option key={table} value={table} disabled={assignBusyTables.has(table) && table !== assigning.tableNumber}>
+                    {table}{assignBusyTables.has(table) && table !== assigning.tableNumber ? " · đã có khách" : ""}
                   </option>
                 ))}
               </select>

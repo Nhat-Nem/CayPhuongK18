@@ -370,6 +370,8 @@
   box-shadow: 0 16px 34px #8f322033;
 }
 
+.admin-login-submit:disabled { opacity: .6; cursor: wait; transform: none; }
+
 /* Compact, legible workspace shared by both roles; no data or permission changes. */
 .admin-room-app {
   grid-template-columns: 264px minmax(0, 1fr);

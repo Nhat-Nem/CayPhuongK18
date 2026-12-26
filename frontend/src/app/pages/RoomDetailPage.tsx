@@ -22,13 +22,14 @@ export default function RoomDetailPage() {
     getRoomById(roomId)
       .then((data) => {
         if (data.status !== "AVAILABLE") {
-          throw new Error("Phòng hiện không được mở bán.")
+          setError("Phòng hiện không được mở bán.")
+          return
         }
 
         setRoom(data)
         setActive(0)
       })
-      .catch((err: Error) => setError(err.message))
+      .catch(() => setError("Thông tin phòng tạm thời chưa tải được. Vui lòng thử lại sau hoặc liên hệ để được tư vấn."))
       .finally(() => setLoading(false))
   }, [roomId])
 
@@ -48,7 +49,7 @@ export default function RoomDetailPage() {
       <Shell>
         <Hero image="06f7b.png" title="HẠNG PHÒNG" />
         <section className="section centered">
-          <h2>Không tìm thấy phòng</h2>
+          <h2>Chưa xem được phòng này</h2>
           <p>{error}</p>
           <a className="button-link" href="/phong">
             Quay lại danh sách phòng

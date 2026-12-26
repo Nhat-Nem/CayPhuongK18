@@ -63,6 +63,11 @@ const statusFromApi: Record<WalkInStatusApi, GuestStatus> = {
   COMPLETED: "Hoàn tất",
 }
 
+/** Backend chỉ nhận 10 chữ số liền nhau bắt đầu bằng 0: bỏ dấu cách/chấm và đổi đầu 84 thành 0. */
+export function normalizePhone(phone: string) {
+  return phone.replace(/\D/g, "").replace(/^84(?=\d{9}$)/, "0")
+}
+
 function mapRecord(row: WalkInApiRecord): WalkInRecord {
   return {
     id: Number(row.id),
@@ -97,7 +102,7 @@ export async function createWalkIn(
       method: "POST",
       body: JSON.stringify({
         customerName: payload.fullName.trim(),
-        customerPhone: payload.phone.trim(),
+        customerPhone: normalizePhone(payload.phone),
         serviceType,
         guestCount: payload.guests,
 

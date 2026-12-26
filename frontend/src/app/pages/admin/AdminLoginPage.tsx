@@ -17,6 +17,7 @@ export default function AdminLoginPage({
   const [password, setPassword] = useState("")
   const [showPassword, setShowPassword] = useState(false)
   const [error, setError] = useState("")
+  const [submitting, setSubmitting] = useState(false)
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -27,6 +28,7 @@ export default function AdminLoginPage({
       return
     }
 
+    setSubmitting(true)
     try {
       const user = await loginAdmin(username, password)
 
@@ -44,6 +46,7 @@ export default function AdminLoginPage({
 
       window.location.assign(safeRedirect)
     } catch (err) {
+      setSubmitting(false)
       setError(
         err instanceof Error
           ? err.message
@@ -126,8 +129,8 @@ export default function AdminLoginPage({
 
             {error && <p className="admin-login-error">{adminMessage(error)}</p>}
 
-            <button className="admin-login-submit" type="submit">
-              Đăng nhập
+            <button className="admin-login-submit" type="submit" disabled={submitting}>
+              {submitting ? "Đang đăng nhập..." : "Đăng nhập"}
               <span>→</span>
             </button>
           </form>
